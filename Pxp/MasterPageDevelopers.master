@@ -1,0 +1,130 @@
+<%@ Master Language="C#" AutoEventWireup="true"
+    Inherits="MasterPageDevelopers" Codebehind="MasterPageDevelopers.master.cs" %>
+<%@ Register Src="FormPanels/wucNav.ascx" TagName="wucNav" TagPrefix="uc1" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Untitled Page</title>
+    <asp:placeholder id="ph" runat="server"></asp:placeholder>
+    <asp:contentplaceholder id="cphHeader" runat="server"></asp:contentplaceholder>
+
+    <script type="text/javascript" language="javascript">
+       document.onkeydown = ShortcutKeys;
+       document.onkeyup = ShortcutKeys; 
+
+      function ShortcutKeys() 
+      {      
+        var CTRL = window.event.ctrlKey;       
+        var ALT = window.event.altKey;
+
+        if(CTRL && ALT)
+        {
+           if (window.event.keyCode == 73)
+               document.getElementById('ctl00_lnkIntegrationGuide').trigger("click");
+
+           if (event.keyCode == 83)
+               document.getElementById('ctl00_lnkSampleCode').trigger("click");
+        }
+      }  
+
+    </script>
+
+</head>
+<body id="mps-interior">
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server">
+        </asp:ScriptManager>
+        <div id="mps-siteContain">
+            <div id="mps-header">
+                <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                    <tr>
+                        <td>
+                            <asp:HyperLink ID="lnkLogo" runat="server" NavigateUrl="~/frmLogin.aspx">
+                                <asp:Image ID="imgLogo" runat="server" ImageUrl="~/Images/logo.jpg" /></asp:HyperLink>
+                        </td>
+                        <td align="right">
+                            <table border="0" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td align="right">
+                                        <asp:Label ID="lblTitle" runat="server" Text="" Font-Size="12px"></asp:Label>
+                                    </td>
+                                    <td>
+                                        <div id="mps-primaryNavigation">
+                                            <ul>
+                                                <li>
+                                                    <asp:HyperLink ID="lnkGetPassword" runat="server" NavigateUrl="~/GetPassword.aspx">Forgot Password?</asp:HyperLink></li>
+                                                <li>
+                                                    <asp:LinkButton ID="lnkLogout" runat="server" CausesValidation="false" OnClick="lnkLogout_Click">Logout</asp:LinkButton></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                            <div id="mps-secondaryNavigation">
+                                <ul>
+                                    <li>
+                                        <asp:LinkButton ID="lnkHome" runat="server" CausesValidation="false" OnClick="lnkHome_Click">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Login</asp:LinkButton></li>
+                                    <li>
+                                        <asp:HyperLink ID="lnkDevelopers" NavigateUrl="~/frmDevelopers.aspx" runat="server">Developers</asp:HyperLink></li>
+                                    <li>
+                                        <asp:HyperLink ID="lnkResources" NavigateUrl="~/frmResources.aspx" runat="server">Resources</asp:HyperLink></li>
+                                    <li>
+                                        <asp:HyperLink ID="lnkNews" NavigateUrl="~/FormHome/frmNews.aspx" Visible="false"
+                                            runat="server">News</asp:HyperLink></li>
+                                    <li>
+                                        <asp:HyperLink ID="lnkAlerts" NavigateUrl="~/FormHome/frmAlerts.aspx" Visible="false"
+                                            runat="server">Alerts</asp:HyperLink></li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div id="mps-content" class="mps-clearfix">
+                <div id="mps-interiorNavigation">
+                    <asp:Panel ID="pnlMenu" runat="server" Height="" Width="">
+                        <h5>
+                            Developers</h5>
+                        <asp:HyperLink ID="lnkIntegrationGuide" NavigateUrl="~/NotLoggedIn/frmDevelopers.aspx" runat="server"
+                            ToolTip="Press Ctrl + Alt + I"><u>I</u>ntegration Guide</asp:HyperLink>
+                        <asp:HyperLink ID="lnkSampleCode" NavigateUrl="~/frmSampeCode.aspx" runat="server"
+                            ToolTip="Press Ctrl + Alt + S"><u>S</u>ample Code</asp:HyperLink>
+                    </asp:Panel>
+                </div>
+                
+                <div id="mps-primaryContent" class="roundBottom">
+                    <span class="mps-clearfix roundTop section-title">
+                    <asp:Label ID="lblPageTitle" runat="server" Text="Label"></asp:Label>
+                </span>
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+            </div>
+            <div id="mps-footer" class="mps-clearfix">
+                <center>
+                    Version 3.1&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; <span class="defaultmenu">
+                        <asp:HyperLink ID="lnkTermofUse" NavigateUrl="~/TermofUse.htm" Target="_blank" runat="server">Terms of Use</asp:HyperLink></span>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+                    <span class="defaultmenu">
+                        <asp:HyperLink ID="lnkPrivacy" NavigateUrl="https://www.paysafe.com/en/paysafegroup/comprehensive-privacy-policy/" Target="_blank"
+                            runat="server">Privacy Notice</asp:HyperLink></span>
+                </center>
+            </div>
+        </div>
+    </form>
+
+    <script type="text/javascript">
+
+          var _gaq = _gaq || [];
+          _gaq.push(['_setAccount', 'UA-31490092-1']);
+          _gaq.push(['_trackPageview']);
+
+          (function() {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+          })();
+
+    </script>
+
+</body>
+</html>

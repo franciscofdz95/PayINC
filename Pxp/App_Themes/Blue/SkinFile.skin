@@ -1,0 +1,31 @@
+<%--
+Default skin template. The following skins are provided as examples only.
+
+1. Named control skin. The SkinId should be uniquely defined because
+   duplicate SkinId's per control type are not allowed in the same theme.
+
+<asp:GridView runat="server" SkinId="gridviewSkin" BackColor="White" >
+   <AlternatingRowStyle BackColor="Blue" />
+</asp:GridView>
+
+2. Default skin. The SkinId is not defined. Only one default 
+   control skin per control type is allowed in the same theme.
+
+<asp:Image runat="server" ImageUrl="~/images/image1.jpg" />
+--%>
+
+<asp:Image runat="server" SkinID="SaveExcel" ImageUrl="~/App_Themes/Blue/Images/save_excel.png" />
+<asp:Image runat="server" SkinID="SavePDF" ImageUrl="~/App_Themes/Blue/Images/save_html.png" />
+<asp:Image runat="server" SkinID="PrintReceipt" ImageUrl="~/App_Themes/Blue/Images/Imagesprint.png" />
+<asp:Image runat="server" SkinID="Close" ImageUrl="~/Images/16_close.gif" />
+<asp:Image runat="server" SkinID="New" ImageUrl="~/App_Themes/Blue/Images/new.png" />
+<asp:Image runat="server" SkinID="Recurring" ImageUrl="~/App_Themes/Blue/Images/Recurring.gif" />
+<asp:Image runat="server" SkinID="Redo" ImageUrl="~/App_Themes/Blue/Images/redo.png" />
+<asp:Image runat="server" SkinID="Required" ImageUrl="~/Images/required3.gif" ImageAlign="Middle" />
+<asp:Image runat="server" SkinID="Information" ImageUrl="~/Images/information.gif" />
+
+<asp:Label ForeColor="red" SkinID="ErrorLabel" Font-Size="Large" Font-Bold="True" runat="server" Text="" />
+
+<asp:TextBox runat="server" SkinID="ReadOnly" BackColor="gainsboro" />
+
+<asp:ValidationSummary runat="server" CssClass="errorSummary" />

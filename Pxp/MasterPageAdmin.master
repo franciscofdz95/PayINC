@@ -1,0 +1,108 @@
+<%@ Master Language="C#" AutoEventWireup="true"
+    Inherits="MasterPageAdmin" Codebehind="MasterPageAdmin.master.cs" %>
+<%@ Register Src="FormPanels/wucNav.ascx" TagName="wucNav" TagPrefix="uc1" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Untitled Page</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=11" />
+
+    <script>
+    function show(element)
+    {
+		var listElement = $(element.parentNode);
+		
+		$(".mps-nested-level").fadeOut();
+		
+		listElement.find(".mps-nested-level").fadeIn();
+    }
+    </script>
+
+    <asp:placeholder id="ph" runat="server"></asp:placeholder>
+    <asp:contentplaceholder id="cphHeader" runat="server"></asp:contentplaceholder>
+</head>
+<body id="mps-interior">
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server">
+        </asp:ScriptManager>
+        <div id="mps-siteContain">
+            <div id="mps-header">
+                <div id="mps-logo">
+                    <asp:HyperLink ID="HyperLink1" NavigateUrl="~/FormHome/frmDesktop.aspx" runat="server">
+                        <asp:Image ID="imgLogo" runat="server" ImageUrl="~/Images/logodarkblue.gif" /></asp:HyperLink>
+                </div>
+                <div id="mps-right-header">
+                    <table border="0" cellpadding="0" cellspacing="0">
+                        <tr>
+                            <td align="right">
+                            </td>
+                            <td>
+                                <div id="mps-primaryNavigation">
+                                    <ul>
+                                        <li>
+                                            <asp:HyperLink ID="lnkSelectMerchant" NavigateUrl="~/FormProfile/frmSelectMerchant.aspx"
+                                                runat="server" Visible="false">Merchants</asp:HyperLink></li>
+                                        <li>
+                                            <asp:LinkButton ID="lnkLogout" runat="server" CausesValidation="false" OnClick="lnkLogout_Click">Logout</asp:LinkButton></li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div>
+                <asp:Panel runat="Server" ID="pnlMain">
+                    <div id="mps-secondaryNavigation">
+                        &nbsp;
+                        <div id="divTestMode" runat="server" visible="false" style="float: right; padding: 10px;
+                            color: #fafafa; font-weight: bold; background: #666; margin-top: 8px; margin-right: 10px;">
+                            Test Mode
+                        </div>
+                    </div>
+                </asp:Panel>
+            </div>
+            <div id="mps-content" class="mps-clearfix">
+                <div id="mps-interiorNavigation" class="menublock">
+                    <asp:Panel ID="pnlMenu" runat="server" Height="" Width="">
+                        <h5 class="mhead">
+                            Merchants</h5>
+                        <asp:HyperLink ID="lnkMerchants" NavigateUrl="~/FormProfile/frmSelectMerchant.aspx"
+                            runat="server">Merchants</asp:HyperLink>
+                        <asp:HyperLink ID="lnkAddUserCorporate" NavigateUrl="~/FormProfile/frmAddUserCorp.aspx"
+                            runat="server">Add Users</asp:HyperLink>
+                        <h5 class="mhead">
+                            Reports</h5>
+                        <asp:HyperLink ID="lnkReportTD" NavigateUrl="~/FormProfile/frmReportTD.aspx" runat="server">Transaction Detail</asp:HyperLink>
+                        <asp:HyperLink ID="lnkReportRL" NavigateUrl="~/FormProfile/frmReportRL.aspx" runat="server">ACH Return List</asp:HyperLink>
+                        <asp:HyperLink ID="lnkReportBS" NavigateUrl="~/FormProfile/frmReportBS.aspx" runat="server">Batch Summary</asp:HyperLink>
+                    </asp:Panel>
+                </div>
+                <div id="mps-primaryContent" class="roundBottom">
+                    <span class="mps-label">
+                        <asp:Label ID="lblPageTitle" runat="server" Text="Label"></asp:Label>
+                    </span>
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <script type="text/javascript">
+
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-31490092-1']);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+
+    </script>
+
+</body>
+</html>

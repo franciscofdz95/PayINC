@@ -1,0 +1,20 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MasterPageMFA.master.cs" Inherits="pxp.MasterPageMFA" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <link href="css/MFA.css?v1.2" rel="stylesheet" />
+    <title></title>
+</head>
+<body>
+    
+    <form id="form1" runat="server">
+         
+        <div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>

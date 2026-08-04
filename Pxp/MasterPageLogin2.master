@@ -1,0 +1,117 @@
+<%@ Master Language="C#" AutoEventWireup="true"
+    Inherits="MasterPageLogin2" Codebehind="MasterPageLogin2.master.cs" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Untitled Page</title>
+
+    <script type="text/javascript" src="scripts/prototype.js"></script>
+
+    <script type="text/javascript" src="scripts/menu.js"></script>
+
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+            <div class="wrapper">
+                <div class="page">
+                    <div class="header-container">
+                        <div class="header">
+                            <h1 class="logo">
+                                <strong>Payment XP</strong><a href="http://livedemo00.template-help.com/magento_35545/"
+                                    title="Magento Commerce"><img src="images/logo.gif" alt="Magento Commerce"></a></h1>
+                            <div class="quick-access">
+                                <p class="welcome-msg">
+                                    Welcome!</p>
+                                <ul class="links">
+                                    <li class="first"><a href="http://livedemo00.template-help.com/magento_35545/customer/account/"
+                                        title="My Account">Forgot Password</a></li>
+                                    <li class=" last"><a href="http://livedemo00.template-help.com/magento_35545/customer/account/login/"
+                                        title="Log In">Log In</a></li>
+                                </ul>
+                            </div>
+                            <div class="nav-container">
+                                <ul id="nav">
+                                    <li id="" class="level0 nav-1 level-top first">
+                                        <asp:HyperLink ID="lnkDevelopers" CssClass="level-top" NavigateUrl="~/frmDevelopers.aspx"
+                                            runat="server">Developers</asp:HyperLink>
+                                        <ul class="level0">
+                                            <li id="Li1" class="level1 nav-5-1 first">
+                                                <asp:HyperLink ID="lnkIntegrationGuide" NavigateUrl="~/frmDevelopers.aspx" runat="server">Integration Guide</asp:HyperLink></li>
+                                            <li id="Li2" class="level1 nav-5-2">
+                                                <asp:HyperLink ID="lnkSampleCode" NavigateUrl="~/frmSampeCode.aspx" runat="server">Sample Code</asp:HyperLink></li>
+                                        </ul>
+                                    </li>
+                                    <li id="Li3" class="level0 nav-2 level-top">
+                                        <asp:HyperLink ID="lnkResources" CssClass="level-top" NavigateUrl="~/frmResources.aspx"
+                                            runat="server">Resources</asp:HyperLink>
+                                        <ul class="level0">
+                                            <li id="Li5" class="level1 nav-5-1 first">
+                                                <asp:HyperLink ID="lnkPaymentGateway" NavigateUrl="~/frmPaymentGateway.aspx" runat="server">Payment Gateway</asp:HyperLink></li>
+                                            <li id="Li6" class="level1 nav-5-2">
+                                                <asp:HyperLink ID="lnkRecurringBilling" NavigateUrl="~/frmRecurringBilling.aspx"
+                                                    runat="server">Recurring Billing</asp:HyperLink></li>
+                                            <li id="Li7" class="level1 nav-5-3">
+                                                <asp:HyperLink ID="lnkCustomerVault" NavigateUrl="~/frmCustomerVault.aspx" runat="server">Customer Vault</asp:HyperLink></li>
+                                            <li id="Li4" class="level1 nav-5-3">
+                                                <asp:HyperLink ID="lnkFraudXP" NavigateUrl="~/frmFraudXP.aspx" runat="server">Fraud XP</asp:HyperLink></li>
+                                            <li id="Li8" class="level1 nav-5-3">
+                                                <asp:HyperLink ID="lnkDataFlow" NavigateUrl="~/frmResources.aspx" runat="server">Data Flow Diagram</asp:HyperLink></li>
+                                            <li id="Li9" class="level1 nav-5-4 last">
+                                                <asp:HyperLink ID="lnkGlossary" NavigateUrl="~/frmGlossary.aspx" runat="server">Glossary</asp:HyperLink></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="form-search">
+                                enter something here
+                            </div>
+                        </div>
+                    </div>
+                    <%--style="behavior: url('<%= WebUtil.GetBaseUrl() %>border-radius.htc')"--%>
+                    <div class="main-container col1-layout">
+                        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                        </asp:ContentPlaceHolder>
+                    </div>
+                    <div class="footer-container">
+                        <div class="footer">
+                            <div class="left_foot">
+                                <ul>
+                                    <li><a href="http://livedemo00.template-help.com/magento_35545/about-magento-demo-store">
+                                        Terms of Use</a></li>
+                                    <li><a href="https://www.paysafe.com/en/paysafegroup/comprehensive-privacy-policy/">
+                                        Privacy Notice</a></li>
+                                    <li><a href="http://livedemo00.template-help.com/magento_35545/about-magento-demo-store">
+                                        Developers</a></li>
+                                    <li class="last"><a href="http://livedemo00.template-help.com/magento_35545/customer-service">
+                                        Resources</a></li>
+                                </ul>
+                                <div class="clear">
+                                </div>
+                                <address>
+                                    © 2011 Payment XP. All Rights Reserved.<br />
+                                </address>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <script type="text/javascript">
+
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-31490092-1']);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+
+    </script>
+
+</body>
+</html>

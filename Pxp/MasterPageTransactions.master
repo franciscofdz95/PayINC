@@ -1,0 +1,585 @@
+<%@ Master Language="C#" AutoEventWireup="true"
+    Inherits="MasterPageTransactions" CodeBehind="MasterPageTransactions.master.cs" %>
+
+<%@ Register Src="FormPanels/wucWelcome.ascx" TagName="wucWelcome" TagPrefix="uc3" %>
+<%@ Register Src="FormPanels/wucMainMenu.ascx" TagName="wucMainMenu" TagPrefix="uc2" %>
+<%@ Register Src="FormPanels/wucNav.ascx" TagName="wucNav" TagPrefix="uc1" %>
+<%@ Register Src="~/FormPanels/wucFooter.ascx" TagPrefix="uc" TagName="Footer" %>
+<%@ Reference Control="~/FormPanels/wucMainMenu.ascx" %>
+<%@ Register src="FormPanels/wucDBInfo.ascx" tagname="wucDBInfo" tagprefix="uc4" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <!-- force ie to use version 8. anything above will break the swiper ActiveX code. keep at top of head -->
+
+    <title>Untitled Page</title>
+    <asp:PlaceHolder ID="ph" runat="server"></asp:PlaceHolder>
+    <asp:ContentPlaceHolder ID="cphHeader" runat="server"></asp:ContentPlaceHolder>
+        <script type="text/javascript">
+            /* thank you!! http://www.sixteensmallstones.org/ie-javascript-bugs-overriding-internet-explorers-documentgetelementbyid-to-be-w3c-compliant-exposes-an-additional-bug-in-getattributes/ */
+            if (/msie/i.test(navigator.userAgent)) //only override IE
+            {
+                document.nativeGetElementById = document.getElementById;
+                document.getElementById = function (id) {
+                    var elem = document.nativeGetElementById(id);
+                    if (elem) {
+                        //make sure that it is a valid match on id
+                        if (elem.attributes['id'].value == id) {
+                            return elem;
+                        }
+                        else {
+                            //otherwise find the correct element
+                            for (var i = 1; i < document.all[id].length; i++) {
+                                if (document.all[id][i].attributes['id'].value == id) {
+                                    return document.all[id][i];
+                                }
+                            }
+                        }
+                    }
+                    return null;
+                };
+            }
+        </script>
+</head>
+<body id="mps-interior">
+    <% if (ReaderFlag)
+       { %>
+    
+    
+    
+    <script language="VBScript" type="text/vbscript">
+		<!--
+            document.getElementById()
+
+		    'msgbox("Inside VBScript for swipe and pinpad.")
+			dim blnPinPad
+						    
+			Sub window_onLoad()				    	
+			    'msgbox("window_onLoad()")
+			    Err.Clear
+			    On Error Resume Next
+			    
+			    dim reader			    
+			    reader = <%=ReaderFlag %>			    
+			    blnPinPad = <% =PinPadFlag %>
+
+			    
+			    'msgbox("PinPad - " & blnPinPad)
+			    
+			    If (blnPinPad = "True") Then
+'			        If Not(IsObject(CreateObject("ActiveXperts.Comport"))) Then
+'			           'msgbox("objComport - ActiveXperts.Comport CREATED")
+'			           Set objComport = CreateObject("ActiveXperts.Comport")
+'			        Else			    
+'    			       'msgbox("objComport - ActiveXperts.Comport EXISTS")
+'			        End If
+			    End If
+			    
+			    If Not(IsObject(CreateObject("ctlUSBHID.USBHID"))) Then				       
+			    Else			       	               			     
+			    	USBHID.PortOpen = True                    			    	
+			    	If Not(USBHID.PortOpen) Then
+			    	   If reader="True" Then
+							'MsgBox "Your account is currently enabled for a card reader.  However a card reader was not detected.  Please make sure that it is properly connected. ",48,"Card Reader Error"
+					   End If
+					End If				
+			    End If
+			   		 
+				If Err.Number <> 0 Then					
+					 If reader="True" Then
+			            'MsgBox "You must select Install or Run to activate the card reader."			             			            
+			         End If
+				End If
+				
+				
+			   
+			    On Error GoTo 0
+			End Sub
+'-------------------------------------------------------            
+			Sub window_onUnload()
+			   'msgbox("window_onUnload()")
+			   Err.Clear
+			  On Error Resume Next
+			  If USBHID.PortOpen Then
+				USBHID.PortOpen = False
+			  End If
+			  On Error GoTo 0
+			End Sub
+'-------------------------------------------------------
+			Sub USBHID_CardDataChanged()	
+			
+			   ' msgbox("hi")			            
+'                If (blnPinPad = "True" And CrdType = "Debit") Then			        
+'			        If (Document.aspnetForm.amt.value = "") Then
+'			             msgbox ("Please enter valid amount and then swap the card again.")
+'			             Document.aspnetForm.amt.focus()
+'			             Exit Sub
+'			        End If			        
+'			        If (Document.aspnetForm.txtCashBackAmount.value = "") Then
+'			            Document.aspnetForm.txtCashBackAmount.value = "0.00"
+'			        End If				        			        
+'			    End If				    
+				    
+				Err.Clear
+			    On Error Resume Next
+			    
+                dim MyString
+                dim sdata
+                
+		        sdata = USBHID.GetTrack(2)
+                MyString = USBHID.GetTrack(2)
+                
+                'msgbox("before sdata: " & sdata)
+                'msgbox("before MyString: " & MyString)
+                
+                dim sExp
+                
+                If MyString="" Then                            
+                  
+                  MyString=USBHID.GetTrack(1)
+                  
+		          MyString=Replace(MyString,"%B","")
+                  dim idx
+                    idx=InStr(MyString,"^")
+                    sExp = Mid(MyString,idx+1,len(MyString))
+                   
+                    idx=idx-1
+                    
+                    If idx>1 Then
+                        MyString=Mid(MyString,1,idx)
+                    Else
+                        MyString=""
+                    End If
+                   
+  		            idx = InStr(sExp,"^")
+                   		   
+                    If idx>1 Then
+                        sExp=Mid(sExp,idx+1,4)
+                        sExp =Mid(sExp,3,2)& Mid(sExp,1,2)
+                    Else
+                        sExp=""
+                    End If                    
+                  
+                Else
+                
+                  MyString=Replace(MyString,";","")
+                  dim ix 
+                  ix=InStr(MyString,"=")
+                                    
+                  ix=ix-1
+                  If ix>1 Then
+                      sExp = Mid(MyString,ix+2,4)
+                      sExp =Mid(sExp,3,2)& Mid(sExp,1,2)
+                      MyString=Mid(MyString,1,ix)
+                      
+                  Else
+                      sExp=""
+                      MyString=""
+                  End If
+                  
+                   ' msgbox("after sdata: " & sdata)
+                   ' msgbox("after MyString: " & MyString)
+                  
+                End If  
+                'msgbox "hi"
+                'msgbox("has focus: " & Len(Document.aspnetForm.tbxTest.value))
+                
+'                If Len(Document.aspnetForm.tbxTest.value) > 0 Then                    
+'                    If Document.aspnetForm.tbxTest.value = "tbxSplitMember1" Then
+'                        Document.aspnetForm.tbxSplitMember1.value = MyString
+'                    ElseIf Document.aspnetForm.tbxTest.value = "tbxSplitMember2" Then
+'                        Document.aspnetForm.tbxSplitMember2.value = MyString
+'                    ElseIf Document.aspnetForm.tbxTest.value = "tbxSplitMember3" Then
+'                        Document.aspnetForm.tbxSplitMember3.value = MyString
+'                    ElseIf Document.aspnetForm.tbxTest.value = "tbxSplitMember4" Then
+'                        Document.aspnetForm.tbxSplitMember4.value = MyString
+'                    End If                          
+'                Else                
+
+
+                    Document.getElementById("ContentPlaceHolder1_pnlCC_CardNumber").value = MyString
+				    Document.getElementById("ContentPlaceHolder1_pnlCC_CardExpDate").value = sExp
+				    Document.getElementById("ContentPlaceHolder1_pnlCC_CustomerName").value = trim(USBHID.GetFName() & " " & USBHID.GetLName() )
+				    Document.getElementById("ContentPlaceHolder1_pnlCC_BillingFirstName").value = USBHID.GetFName() 
+				    Document.getElementById("ContentPlaceHolder1_pnlCC_BillingLastName").value = USBHID.GetLName() 
+				    'Document.aspnetForm.CardNumber.value = 
+				    'MsgBox sdata    
+				    'Document.aspnetForm.tbxTransDateTime.value = CStr(Date) + " " + CStr(Time)				
+				    'Document.aspnetForm.hfTransDatetime.value = CStr(Date) + " " + CStr(Time)
+'                End If                
+
+				'Need to check for debit card transaction.
+				If (blnPinPad = "True" And CrdType = "Debit") Then
+	                'Verify the device is working fine.				    
+	                'msgbox("Main.master -> call to checkDevices()")
+
+	                call checkDevices()				    
+	                'msgbox("Main.master -> end call to checkDevices()")
+	                'Call the Pin pad device to accept pin number.
+	                
+	                dim iAmount	                
+	                'iAmount = FormatNumber(Document.aspnetForm.amt.value,2,,,0)  
+	                iAmount = Document.aspnetForm.amt.value
+	                
+	                'validate amount field here...		                
+	                If ValidateAmount(iAmount, False) = True Then		                    		                    
+	                    
+	                    dim iCashBackAmount		                    		                
+	                    'iCashBackAmount = FormatNumber(Document.aspnetForm.txtCashBackAmount.value,2,,,0)  
+	                    iCashBackAmount = Document.aspnetForm.txtCashBackAmount.value
+	                    
+	                    If ValidateAmount(iCashBackAmount, True) Then
+	                        'msgbox("Main.master -> call to PinPad()")
+	                        Call PinPad(MyString,iAmount, iCashBackAmount ,Document.aspnetForm.KeySerialNumber, Document.aspnetForm.PinData)
+	                        'msgbox("Main.master -> end call to PinPad()")
+	                    Else
+	                        msgbox "Cash Back Amount field is not valid. Please make sure the amount is between 0.00 - 99999.99", 0, "Invalid Cash Back Amount"
+	                        Document.aspnetForm.txtCashBackAmount.focus()		                    
+	                        Exit Sub
+	                    End If		
+	                                        		            		                    		                		                    
+	                Else		                
+	                    msgbox "Amount field is required. Please make sure the amount is between 0.01 - 99999.99", 0, "Invalid Amount"
+	                    Document.aspnetForm.amt.focus()
+	                    Exit Sub		                		                
+	                End If		   	                
+		            
+	                'Need to send account no. only and total amount.
+	                'set the number in some hidden variable.				        				    
+				End If
+				
+				'msgbox("after sdata: " & sdata)
+				'msgbox("before track data: " & Document.aspnetForm.HiddenTrackData.value)
+				
+				If sdata="" Then
+				    Document.getElementById("ContentPlaceHolder1_pnlCC_HiddenTrackData").value= USBHID.GetTrack(1)
+				Else
+				    Document.getElementById("ContentPlaceHolder1_pnlCC_HiddenTrackData").value= USBHID.GetTrack(2)
+				End If
+				
+				'msgbox("after track data: " & Document.getElementById("ctl00_ContentPlaceHolder1_pnlCC_HiddenTrackData").value)			  
+			   			
+				USBHID.ClearBuffer()
+
+                ' Supressing this on production. Uncomment when debugging.
+				'If Err.Number <> 0 Then
+                '     MsgBox Err.Number
+				'	 MsgBox Err.Description
+				'End If
+				
+			    On Error GoTo 0
+			End Sub 
+
+		-->
+    </script>
+    <object id="USBHID" classid="CLSID:22571E97-956A-4CDD-AF8D-AE9C26597683" codebase="https://www.magtek.com/support/software/downloads/sw/99510060.CAB#version=1,6,0,2">
+    </object>
+    <script type="text/javascript">
+        if (typeof (window.ActiveXObject) == "undefined") {
+            //alert("ActiveX Object not supported");
+            // if activeX is not supported then we hide the USBHID, therefore we remove the USBHID
+            // object from the DOM.
+            var myobj = $('#USBHID');
+            myobj.remove();
+        } else {
+            //alert("ActiveX Object supported");
+        }
+    </script>
+   
+    <% } %>
+        
+    <%--<form id="form1" runat="server" onsubmit="return false" autocomplete="off">--%>
+    <form id="form1" runat="server" autocomplete="off">
+        <asp:ScriptManager ID="ScriptManager1" runat="server">
+        </asp:ScriptManager>
+        <uc4:wucDBInfo ID="wucDBInfo1" runat="server" />
+        <script type="text/javascript" language="javascript">
+
+            // the tbSwipe bind event is stored in this variable.
+            stored_click = "";
+
+            function resetswipe() {
+
+                //alert('resetting. wiping:' + $('#tbSwipe').val());
+
+                $('#clickMessage').attr('style', 'display:visible');
+                $('#clickLoading').attr('style', 'display:none');
+
+                //clear the value of our box in case accidental characters get put in there
+                $('#tbSwipe').val("");
+
+                // remove the binding first. if you don't, this causes unpredictable problems. trust me.
+                $('#tbSwipe').off('keypress');
+
+                // re-add the binding. this is a fix i ran into when testing with firefox. the keypress
+                // event would get erased, and it would not register a 2nd swipe. this fixes it.
+                $('#tbSwipe').on("keypress", stored_click);
+
+                // always put the focus on the textbox
+                $('#tbSwipe').focus();
+
+                // for debugging: this pulls out the event function
+                //var mystore = $("#tbSwipe").data('events').keypress[0].handler;
+
+            }
+
+
+        </script>
+        <div id="mps-siteContain">
+            <div id="mps-header">
+                <div id="mps-logo">
+                    <asp:HyperLink ID="HyperLink1" NavigateUrl="~/FormHome/frmDesktop.aspx" runat="server">
+                        <asp:Image ID="imgLogo" runat="server" ImageUrl="~/Images/logodarkblue.gif" />
+                    </asp:HyperLink>
+                </div>
+                <div id="mps-right-header">
+                    <table border="0" cellpadding="0" cellspacing="0">
+                        <tr>
+                            <td align="right">
+                                <uc3:wucWelcome ID="WucWelcome1" runat="server" />
+                            </td>
+                            <td>
+                                <div id="mps-primaryNavigation">
+                                    <ul>
+                                        <li>
+                                            <asp:HyperLink ID="lnkSelectMerchant" NavigateUrl="~/FormProfile/frmSelectMerchant.aspx"
+                                                runat="server" Visible="false">Merchants</asp:HyperLink></li>
+                                        <li>
+                                            <asp:LinkButton ID="lnkLogout" CssClass="logout-button" runat="server" CausesValidation="false"
+                                                OnClick="lnkLogout_Click">Logout</asp:LinkButton></li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div>
+                    <asp:Panel runat="Server" ID="pnlMain">
+                        <div id="mps-secondaryNavigation">
+                            <div id="divTestMode" runat="server" visible="false" style="float: right; padding: 10px; color: #fafafa; font-weight: bold; background: #666; margin-top: 8px; margin-right: 10px;">
+                                Test Mode
+                           
+                            </div>
+                            <ul>
+                                <li>
+                                    <asp:HyperLink ID="lnkHome" NavigateUrl="~/FormHome/frmDesktop.aspx" runat="server">
+                                        <asp:Image ID="Image1" ImageUrl="~/Images/navbardesktop.gif" runat="server" />
+                                    </asp:HyperLink></li>
+                                <li>
+                                    <asp:HyperLink ID="lnkAlerts" NavigateUrl="~/FormHome/frmAlerts.aspx" runat="server">
+                                        <asp:Image ID="Image2" ImageUrl="~/Images/navbaralerts.gif" runat="server" />
+                                    </asp:HyperLink></li>
+                                <li>
+                                    <asp:HyperLink ID="HyperLink2" NavigateUrl="~/FormHome/frmProducts.aspx" runat="server">
+                                        <asp:Image ID="Image3" ImageUrl="~/Images/products_nav2.gif" runat="server" />
+                                    </asp:HyperLink></li>
+                            
+
+                            
+                            </ul>
+                            <div style="clear: both">
+                            </div>
+                        </div>
+                    </asp:Panel>
+                </div>
+            </div>
+            <div id="mps-content" class="mps-clearfix">
+                <asp:HiddenField ID="hdnValue" runat="server" />
+                <div id="mps-interiorNavigation1">
+                    <uc2:wucMainMenu ID="WucMainMenu1" runat="server" />
+                </div>
+                <div id="mps-primaryContent" class="roundBottom">
+                    <span class="mps-label">
+                        <asp:Label ID="lblPageTitle" runat="server" Text="Label"></asp:Label>
+                    </span>
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+            </div>
+            <uc:Footer ID="ucFooter" runat="server" PrivacyPolicyUrl="https://www.paysafe.com/en/paysafegroup/comprehensive-privacy-policy/" TermsOfUseUrl="~/TermofUse.htm" />
+        </div>
+        <% if (ReaderFlag)
+           { %>
+        <script type="text/javascript">
+
+
+
+            $(document).ready(function () {
+
+                
+                var prev_timestamp = -1;
+
+                var buffer = [];             // our array to capture
+                var index = 0;               // buffer index
+
+
+                //////////////////////
+
+                // $('#ctl00_ContentPlaceHolder1_pnlCC_pnlDetails .lockedfields').unbind('keydown');
+
+                //                $('#ctl00_ContentPlaceHolder1_pnlCC_pnlDetails .lockedfields').bind("keydown", function (event) {
+                //                    alert('test 123');
+                //                    $('#spSwiped').attr('style', 'display:none');
+                //                    $('#ctl00_ContentPlaceHolder1_pnlCC_HiddenTrackData').val("");
+                //                    $(this).css('background-color', 'white');
+                //                });
+
+                ////////////////////
+
+
+                var swipefunction = function (event) {
+
+                    //console.log('in tbswipe: ' + event.which);
+                    //alert('in tbswipe: ' + event.which);
+
+                    var in_swipe = false;
+
+                    var delta = Number(event.timeStamp) - Number(prev_timestamp);
+
+                    if (delta > 100) {
+                        // for this keystroke, if the last keystroke was over 1 millisecond, then it was not fast enough to be swipe.
+                        buffer = [];
+                        index = 0;
+                        in_swipe = false;
+                        //console.log('swiping false');
+                        $('#clickMessage').attr('style', 'display:visible');
+                        $('#clickLoading').attr('style', 'display:none');
+                    } else {
+                        in_swipe = true;
+                        //console.log('swiping true');
+                        $('#clickMessage').attr('style', 'display:none');
+                        $('#clickLoading').attr('style', 'display:visible');
+                    }
+
+                    prev_timestamp = event.timeStamp;
+
+                    buffer[index++] = String.fromCharCode(event.which);
+
+                    if (event.which == 47 && in_swipe) {
+                        // necesssay for firefox. firefox opens up the search on "/", this will prevent it from happening.
+                        //buffer[index++] = '/';
+                        event.preventDefault();
+                    }
+
+                    if (event.which == 13 && in_swipe)  // new line
+                    {
+
+                        oWebDialogWindow3 = $find('ContentPlaceHolder1_pnlCC_dwSwipe');
+                        oWebDialogWindow3.set_windowState($IG.DialogWindowState.Hidden);
+
+
+                        //console.log('in enter with swipe');
+
+                        var cardnumber = buffer.join("");
+
+                        //alert(cardnumber);
+
+                        // NOTE: for swipers that run on keyboard mode, if an error is detected (ie, lazy swipe, partial swipe) then it
+                        // will display in "E?".. if we detect that at any point, then don't parse and display an error message.
+
+                        if (cardnumber.indexOf('E?') == -1) {
+                            // good card, continue
+
+                            var p = new CCParser.Parse(cardnumber);
+                            //alert(p.dump());
+
+                            $('#ContentPlaceHolder1_pnlCC_CardNumber').val(p.account);
+                            $('#ContentPlaceHolder1_pnlCC_CardExpDate').val(p.exp_month + p.exp_year.toString().substring(2));
+                            $('#ContentPlaceHolder1_pnlCC_CustomerName').val(p.account_name);
+                            $('#ContentPlaceHolder1_pnlCC_BillingFirstName').val(p.firstname);
+                            $('#ContentPlaceHolder1_pnlCC_BillingLastName').val(p.surname);
+
+                            if (p.hasTrack2) {
+                                $('#ContentPlaceHolder1_pnlCC_HiddenTrackData').val(p.track2);
+                            } else if (p.hasTrack1) {
+                                $('#ContentPlaceHolder1_pnlCC_HiddenTrackData').val(p.track1);
+                            } else {
+                                $('#ContentPlaceHolder1_pnlCC_HiddenTrackData').val("");
+                            }
+
+                            //alert("track1: " + p.track1 + "\ntrack2: " + p.track2);
+
+                        } else {
+                            // detected errors
+
+                            alert("Errors were detected. Please swipe card again.");
+                        }
+
+
+
+                        $('#tbSwipe').val('');
+
+
+
+                        $('#clickMessage').attr('style', 'display:visible');
+                        $('#clickLoading').attr('style', 'display:none');
+
+                        // clear buffer            
+                        index = 0;
+                        buffer = [];
+
+                        //                        $('#spSwiped').attr('style', 'display:visible');
+                        //                        $('#ctl00_ContentPlaceHolder1_pnlCC_pnlDetails .lockedfields').css('background-color', 'yellow');
+
+                    }
+                };
+                
+
+                stored_click = swipefunction;
+
+                //alert(stored_click);
+                /*
+                $("#tbSwipe").on('keypress', (function (event) {
+
+
+                    
+
+
+                }));
+
+                // the entire keypress event is stored in a variable with the intent that it's going to be rebound later.
+
+                alert($("#tbSwipe").data('events'));
+
+                if ($("#tbSwipe").data('events')) {
+                    alert('storing the click');
+                    alert(stored_click);
+                    stored_click = $("#tbSwipe").data('events').keypress[0].handler;
+                }
+                */
+
+
+
+
+            });
+
+        </script>
+        <% } %>
+        <script type="text/javascript">
+            $(document).ready(function () {
+
+                $(".highlight input[type='text']").on("focus blur", function (e) {
+                    var el = $(this);
+                    setTimeout(function () {
+                        el.toggleClass("focused", el.is(":focus"));
+                    }, 0);
+                });
+
+            });
+
+
+            var _gaq = _gaq || [];
+            _gaq.push(['_setAccount', 'UA-31490092-1']);
+            _gaq.push(['_trackPageview']);
+
+            (function () {
+                var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+                ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+                var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+            })();
+
+        </script>
+    </form>
+</body>
+</html>

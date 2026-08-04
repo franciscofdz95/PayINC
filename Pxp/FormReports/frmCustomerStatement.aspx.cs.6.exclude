@@ -1,0 +1,90 @@
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using System.Data.SqlClient;
+
+using Infragistics.WebUI.UltraWebGrid;
+using PaymentXP.BusinessObjects;
+using PaymentXP.Facade;
+
+public partial class frmCustomerStatement : frmBaseSearch
+{
+    
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (!this.IsPostBack)
+        {
+
+            lblCustomerID.Text = Request["CustomerID"];
+            lblCustomerName.Text = Request["CustomerName"];
+
+            this.LoadStatements();
+        }
+
+    }
+
+    public override void Search(bool IsOnLoad)
+    {
+        
+
+        
+    }
+
+    private void LoadStatements()
+    {
+
+        AchMerchantFacade facade = new AchMerchantFacade();
+        DataSet ds = facade.GetStatementCustomer(UserSessions.CurrentMerchant.AchID, Request["CustomerID"]);
+        //DataSet ds = facade.GetStatementCustomer(UserSessions.CurrentMerchant.AchID, Request["CustomerID"]);
+        grd.DataSource = ds;
+        grd.DataBind();
+
+        if (grd.Rows.Count > 0)
+        {
+            UltraGridRow row = grd.Rows[grd.Rows.Count - 1];
+            row.Cells.FromKey("Description").Style.Font.Bold = true;
+            row.Cells.FromKey("Amount").Value = null;
+            row.Cells.FromKey("Balance").Style.Font.Bold = true;
+        }
+
+
+       
+
+    }
+
+    protected void grd_InitializeLayout(object sender, Infragistics.WebUI.UltraWebGrid.LayoutEventArgs e)
+    {
+        e.Layout.RowAlternateStyleDefault.BackColor = System.Drawing.Color.WhiteSmoke;
+        e.Layout.SelectedRowStyleDefault.BackColor = System.Drawing.Color.LemonChiffon;
+        e.Layout.SelectedRowStyleDefault.ForeColor = System.Drawing.Color.Black;
+
+
+        e.Layout.ScrollBarView = ScrollBarView.Vertical;
+        e.Layout.GroupByBox.Hidden = true;
+        e.Layout.StationaryMargins = Infragistics.WebUI.UltraWebGrid.StationaryMargins.HeaderAndFooter;
+        e.Layout.AutoGenerateColumns = false;
+        e.Layout.AllowAddNewDefault = Infragistics.WebUI.UltraWebGrid.AllowAddNew.No;
+        e.Layout.AllowDeleteDefault = Infragistics.WebUI.UltraWebGrid.AllowDelete.No;
+        e.Layout.AllowUpdateDefault = Infragistics.WebUI.UltraWebGrid.AllowUpdate.No;
+        //e.Layout.SelectTypeRowDefault = Infragistics.WebUI.UltraWebGrid.SelectType.Single;
+        e.Layout.CellClickActionDefault = Infragistics.WebUI.UltraWebGrid.CellClickAction.RowSelect;
+        e.Layout.AllowColSizingDefault = Infragistics.WebUI.UltraWebGrid.AllowSizing.Fixed;
+        e.Layout.AllowColumnMovingDefault = Infragistics.WebUI.UltraWebGrid.AllowColumnMoving.None;
+    }
+
+
+
+
+
+    protected void btnBack_Click(object sender, EventArgs e)
+    {
+        Response.Redirect("~/FormReports/frmCustomerBalance.aspx");
+    }
+}

@@ -1,0 +1,150 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" Inherits="MasterPageLogin" CodeBehind="MasterPageLogin.master.cs" %>
+
+<%@ Register Src="~/FormPanels/wucFooter.ascx" TagPrefix="uc" TagName="Footer" %>
+<%@ Register Src="FormPanels/wucMessage.ascx" TagName="wucMessage" TagPrefix="uc2" %>
+<%@ Register Src="FormPanels/wucNav.ascx" TagName="wucNav" TagPrefix="uc1" %>
+<%@ Register Src="~/FormPanels/wucTopNavigationNotLoggedIn.ascx" TagName="TopNav"
+    TagPrefix="uc" %>
+<%@ Register Src="FormPanels/wucDBInfo.ascx" TagName="wucDBInfo" TagPrefix="uc3" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head runat="server">
+    <title>Untitled Page</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=11" />
+    <asp:PlaceHolder ID="ph" runat="server"></asp:PlaceHolder>
+    <asp:ContentPlaceHolder ID="cphHeader" runat="server"></asp:ContentPlaceHolder>
+    <!-- stylesheets includes -->
+    <link href="css/customstyle.css?v=123123" rel="stylesheet" />
+    <link href="css/jquerycustom.css" rel="stylesheet" />
+     <!-- OneTrust Cookies Consent Notice start -->
+    <script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript" charset="UTF-8" data-domain-script="1f395798-6480-4123-9fdd-0cf98b0c6b6e-test"></script>
+    <script type="text/javascript">
+        function OptanonWrapper() { }
+    </script>
+    <!-- OneTrust Cookies Consent Notice end -->
+
+     <%--PXP-12078 Start by Sanidhya Kumar--%>
+    <!-- javascript includes -->
+    <script type="text/javascript" src="js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="js/jquery-migrate-3.4.0.min.js"></script>
+    <%--PXP-12078 End by Sanidhya Kumar--%>
+
+    <script type="text/javascript" language="javascript">
+        ///// COOKIE DETECTION BEGIN
+
+        var cookieEnabled = (navigator.cookieEnabled) ? true : false
+
+        //if not IE4+ nor NS6+
+        if (typeof navigator.cookieEnabled == "undefined" && !cookieEnabled) {
+            document.cookie = "testcookie"
+            cookieEnabled = (document.cookie.indexOf("testcookie") != -1) ? true : false
+        }
+
+        if (cookieEnabled) {
+            //if cookies are enabled on client's browser
+        } else {
+            alert('Cookies are currently disabled. This website requires cookies to be enabled.');
+        }
+
+        ///// COOKIE DETECTION END
+
+    </script>
+
+</head>
+<body id="mps-interior" class="loginBody">
+    <form id="form1" runat="server" autocomplete="off">
+        <asp:ScriptManager ID="ScriptManager1" runat="server">
+        </asp:ScriptManager>
+
+        <%-- Update design for PXP-6983 By Anuj Kumar --%>
+        <div class="login-flow-container">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-lg-12 col-12">
+                        <div class="header clearfix">
+                            <asp:HyperLink ID="lnkLogo" runat="server" NavigateUrl="~/frmLogin.aspx">
+                                <asp:Image CssClass="linkLogo" ID="imgLogo" runat="server" ImageUrl="~/Images/KortLogo.png?v=2"/>
+                            </asp:HyperLink>
+
+                             <div class="language-selector">
+                                 <asp:HyperLink CssClass="form-control nested-link no-display" ID="HyperLink18" NavigateUrl="~/NotLoggedIn/frmDemoAccount.aspx"
+                                runat="server">Getting Started</asp:HyperLink> 
+                                 <%--|--%> 
+                                 <asp:HyperLink runat="server" ID="hypWebhost" NavigateUrl="https://kort-payments.gitbook.io/pxp-development-center/">API</asp:HyperLink>
+                               </div>
+                               
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container page-main">
+                <div class="row">
+                    <uc2:wucMessage ID="WucMessage1" Visible="false" runat="server" />
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+            </div>
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-lg-12 col-12">
+                        <div class="footer">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="row">
+                                        <div class="col-lg-6 text-left">
+                                            &copy;<span id="footerMessage" runat="server"></span>
+                                        </div>
+                                        <div class="col-lg-13 text-right no-display">
+                                            <asp:HyperLink runat="server" NavigateUrl="~/NotLoggedIn/frmTermsOfUse.aspx" ID="hypTerms">Terms of Use</asp:HyperLink>
+                                        </div>
+                                        <div class="col-lg-13 text-right">
+                                            <asp:HyperLink runat="server" NavigateUrl="https://kortpayments.com/privacy-policy/" ID="hypPrivacy">Privacy Notice</asp:HyperLink>
+                                        </div>
+                                        <div class="col-lg-13 text-right no-display">
+                                            <asp:HyperLink runat="server" ID="hypCookiePolicy" NavigateUrl="https://www.paysafe.com/paysafegroup/cookie-policy/">Cookie Notice</asp:HyperLink>
+                                        </div>
+                                         <div class="col-lg-13 text-right no-display">
+                                            <!-- OneTrust Cookies Settings button start -->                                          
+                                            <a class="optanon-show-settings">Cookie Settings</a>
+                                            <!-- OneTrust Cookies Settings button end -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <%-- END Update design for PXP-6983 By Anuj Kumar--%>
+        <%--  <uc3:wucDBInfo ID="wucDBInfo1" Visible="false" runat="server" />--%>
+        <div id="mps-siteContain">
+            <div id="mps-header">
+                <div id="mps-logo">
+                </div>
+                <div id="mps-right-header" style="margin-top: 0">
+                </div>
+
+            </div>
+
+        </div>
+    </form>
+
+    <script type="text/javascript">
+
+        var _gaq = _gaq || [];
+        _gaq.push(['_setAccount', 'UA-31490092-1']);
+        _gaq.push(['_trackPageview']);
+
+        (function () {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true"
+    Inherits="MasterPageNotLoggedIn" Codebehind="MasterPageNotLoggedIn.master.cs" %>
+<%@ Register Src="FormPanels/wucNav.ascx" TagName="wucNav" TagPrefix="uc1" %>
+<%@ Register Src="~/FormPanels/wucFooter.ascx" TagPrefix="uc" TagName="Footer" %>
+<%@ Reference Control="~/FormPanels/wucMainMenu.ascx" %>
+<%@ Register Src="~/FormPanels/wucTopNavigationNotLoggedIn.ascx" TagName="TopNav"
+    TagPrefix="uc" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Untitled Page</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=11" />
+    <asp:contentplaceholder id="cphHead" runat="server"></asp:contentplaceholder>
+    <asp:placeholder id="ph" runat="server"></asp:placeholder>
+</head>
+<body id="mps-interior">
+    <form id="form1" runat="server">
+        <div id="mps-not-logged-in">
+            <div id="mps-siteContain">
+                <div id="mps-header">
+                   <div id="mps-logo">
+                        <asp:HyperLink ID="lnkDesktop" NavigateUrl="~/FormHome/frmDesktop.aspx"  runat="server">
+                             <!--PXP-7229:PaymentXP Logo and meritus word changes by Sanidhya Kumar-->
+                            <asp:Image ID="imgLogo" runat="server" ImageUrl="~/Images/PaysafeLogo_New.PNG" /></asp:HyperLink>
+                    </div>
+                    <div id="mps-right-header" style="margin-top: 0">
+                        <asp:HyperLink ID="HyperLink6" NavigateUrl="~/NotLoggedIn/frmDemoAccount.aspx" runat="server">
+						<div id="mps-need-a-demo-account">
+							Need A Demo Account?
+						</div>
+                        </asp:HyperLink>
+                    </div>
+                    <div>
+                        <asp:Panel runat="Server" ID="pnlMain">
+                            <uc:TopNav runat="server" />
+                        </asp:Panel>
+                         <div style="clear: both">
+                            </div>
+                    </div>
+                </div>
+                <div id="mps-content" class="mps-clearfix">
+                    <asp:HiddenField ID="hdnValue" runat="server" />
+                    <div id="mps-interiorNavigation">
+                        <asp:Panel ID="pnlMenu" runat="server" Height="" Width="" class="menublock">
+                            <h5 class="mhead" id="h5Products" runat="server">
+                                Products</h5>
+                            <asp:HyperLink ID="hlPaymentGateway" NavigateUrl="~/NotLoggedIn/frmPaymentGateway.aspx?selected=Products&item=Payment Gateway"
+                                runat="server">Payment Gateway</asp:HyperLink>
+                            <asp:HyperLink ID="hlRecurringBilling" NavigateUrl="~/NotLoggedIn/frmRecurringBilling.aspx?selected=Products&item=Recurring Billing"
+                                runat="server">Recurring Billing</asp:HyperLink>
+                            <asp:HyperLink ID="hlTokenization" NavigateUrl="~/NotLoggedIn/frmTokenization.aspx?selected=Products&item=Tokenization"
+                                runat="server">Tokenization</asp:HyperLink>
+                            <asp:HyperLink ID="hlCustomerVault" NavigateUrl="~/NotLoggedIn/frmCustomerVault.aspx?selected=Products&item=Customer Vault"
+                                runat="server">Customer Vault</asp:HyperLink>
+                            <asp:HyperLink ID="hlFraudProtection" NavigateUrl="~/NotLoggedIn/frmFraudXP.aspx?selected=Products&item=Fraud XP"
+                                runat="server">Fraud XP</asp:HyperLink>
+                            <asp:HyperLink ID="hlReporting" NavigateUrl="~/NotLoggedIn/frmReporting.aspx?selected=Products&item=Reporting"
+                                runat="server">Reporting</asp:HyperLink>
+                            <asp:HyperLink ID="hlGlobalProcessing" NavigateUrl="~/NotLoggedIn/frmGlobalProcessing.aspx?selected=Products&item=Global Processing"
+                                runat="server">Global Processing</asp:HyperLink>
+                                <asp:HyperLink ID="hlCBMS" NavigateUrl="~/NotLoggedIn/frmChargebackManagement.aspx?selected=Products&item=Chargeback Management"
+                                runat="server">Chargeback Management</asp:HyperLink>   
+                             <asp:HyperLink ID="hlUpdateXP" NavigateUrl="~/NotLoggedIn/frmUpdateXP.aspx?selected=Products&item=Update XP"
+                                runat="server">Update XP</asp:HyperLink>                             
+                            <h5 class="mhead" id="h5Services" runat="server">
+                                Services
+                            </h5>
+                            <asp:HyperLink ID="hlRiskManagement" NavigateUrl="~/NotLoggedIn/frmRiskManagement.aspx?selected=Services&item=Risk Management"
+                                runat="server">Risk Management</asp:HyperLink>
+                            <asp:HyperLink ID="hlPCIDDSCompliance" NavigateUrl="~/NotLoggedIn/frmPCIDDSCompliance.aspx?selected=Services&item=PCI DSS Compliance"
+                                runat="server">PCI DSS Compliance</asp:HyperLink>
+                            <asp:HyperLink ID="hlClientServices" NavigateUrl="~/NotLoggedIn/frmClientServices.aspx?selected=Services&item=Client Services"
+                                runat="server">Client Services</asp:HyperLink>
+                            <h5 class="mhead" id="h5Resources" runat="server">
+                                Resources
+                            </h5>
+                            <asp:HyperLink ID="hlContactUs" NavigateUrl="~/NotLoggedIn/frmSupport.aspx?selected=Resources&item=Contact Us"
+                                Text="Contact Us" runat="server" />
+                            <asp:HyperLink ID="hlDevelopers" NavigateUrl="~/NotLoggedIn/frmDevelopers.aspx?selected=Resources&item=Developers"
+                                Text="Developers" runat="server" />
+                        </asp:Panel>
+                        <asp:ContentPlaceHolder ID="cphSideMenu" runat="server"></asp:ContentPlaceHolder>
+                    </div>
+                    <div id="mps-primaryContent" class="roundBottom">
+                        <div id="mps-breadcrumb">
+                            <asp:ContentPlaceHolder ID="cphBreadCrumbs" runat="server">
+                            </asp:ContentPlaceHolder>
+                        </div>
+                        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                        </asp:ContentPlaceHolder>
+                    </div>
+                </div>
+                <uc:Footer ID="ucFooter" runat="server" PrivacyPolicyUrl="https://www.paysafe.com/en/paysafegroup/comprehensive-privacy-policy/" TermsOfUseUrl="~/NotLoggedIn/frmTermsOfUse.aspx" />
+            </div>
+        </div>
+    </form>
+
+    <script type="text/javascript">
+
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-31490092-1']);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+
+    </script>
+
+</body>
+</html>

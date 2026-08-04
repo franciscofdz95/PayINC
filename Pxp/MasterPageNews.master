@@ -1,0 +1,94 @@
+<%@ Master Language="C#" AutoEventWireup="true"
+    Inherits="MasterPageNews" Codebehind="MasterPageNews.master.cs" %>
+<%@ Register Src="~/FormPanels/wucFooter.ascx" TagPrefix="uc" TagName="Footer" %>
+<%@ Register Src="FormPanels/wucWelcome.ascx" TagName="wucWelcome" TagPrefix="uc3" %>
+<%@ Register Src="FormPanels/wucMeritusNews.ascx" TagName="wucMeritusNews" TagPrefix="uc2" %>
+<%@ Register Src="FormPanels/wucNav.ascx" TagName="wucNav" TagPrefix="uc1" %>
+<%@ Register Src="~/FormPanels/wucTopNavigationNotLoggedIn.ascx" TagName="TopNav"
+    TagPrefix="uc" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Untitled Page</title>
+    <asp:placeholder id="ph" runat="server"></asp:placeholder>
+    <asp:contentplaceholder id="cphHeader" runat="server"></asp:contentplaceholder>
+</head>
+<body id="mps-interior">
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server">
+        </asp:ScriptManager>
+        <div id="mps-siteContain">
+            <div id="mps-header">
+                <div id="mps-logo">
+                    <asp:HyperLink ID="HyperLink1" NavigateUrl="~/FormHome/frmDesktop.aspx" runat="server">
+                        <asp:Image ID="imgLogo" runat="server" ImageUrl="~/Images/logodarkblue.gif" /></asp:HyperLink>
+                </div>
+                <div id="mps-right-header">
+                    <table border="0" cellpadding="0" cellspacing="0">
+                        <tr>
+                            <td align="right">
+                                <uc3:wucWelcome ID="WucWelcome2" runat="server" />
+                            </td>
+                            <td>
+                                <div id="mps-primaryNavigation">
+                                    <ul>
+                                        <li>
+                                            <asp:HyperLink ID="lnkSelectMerchant" NavigateUrl="~/FormProfile/frmSelectMerchant.aspx"
+                                                runat="server" Visible="false">Merchants</asp:HyperLink></li>
+                                        <li>
+                                            <asp:LinkButton ID="lnkLogout" runat="server" CausesValidation="false" OnClick="lnkLogout_Click">Logout</asp:LinkButton></li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div>
+                    <asp:Panel runat="Server" ID="pnlMain">
+                        <uc:TopNav runat="server" />
+                    </asp:Panel>
+                </div>
+            </div>
+            <div id="mps-content" class="mps-clearfix">
+                <div id="mps-interiorNavigation" class="menublock">
+                    <asp:Panel ID="pnlMenu" runat="server" Height="" Width="">
+                        <h5 class="mhead">
+                            News</h5>
+                        <ul class="news-item-left">
+                            <asp:Repeater ID="rptNewsItems" runat="server">
+                                <ItemTemplate>
+                                    <li>
+                                        <asp:HyperLink NavigateUrl='<%# string.Concat("~/NotLoggedIn/frmNews.aspx?NewsUID=", Eval("UID")) %>'
+                                            runat="server">
+										<%# Eval("Subject") %>
+                                        </asp:HyperLink></li>
+                                </ItemTemplate>
+                            </asp:Repeater>
+                        </ul>
+                    </asp:Panel>
+                </div>
+                <div id="mps-primaryContent" class="roundBottom">
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+            </div>
+            <uc:Footer ID="ucFooter" runat="server" />
+        </div>
+    </form>
+
+    <script type="text/javascript">
+
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-31490092-1']);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+
+    </script>
+
+</body>
+</html>

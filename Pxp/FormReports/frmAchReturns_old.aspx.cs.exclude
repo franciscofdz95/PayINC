@@ -1,0 +1,202 @@
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using Infragistics.WebUI.UltraWebGrid;
+
+
+using System.Globalization;
+
+using PaymentXP.BusinessObjects;
+using PaymentXP.Facade;
+
+public partial class frmAchReturns_old : frmBaseSearch
+{
+
+    //Procedure below creates a new InitializeDataSource event handler for the leads grid
+    override protected void OnInit(EventArgs e)
+    {
+        grd.InitializeDataSource += new Infragistics.WebUI.UltraWebGrid.InitializeDataSourceEventHandler(this.grd_InitializeDataSource);
+        grd2.InitializeDataSource += new Infragistics.WebUI.UltraWebGrid.InitializeDataSourceEventHandler(this.grd2_InitializeDataSource);
+        base.OnInit(e);
+    }
+
+    //Procedure below is required to enable AJAX
+    private void grd_InitializeDataSource(object sender, Infragistics.WebUI.UltraWebGrid.UltraGridEventArgs e)
+    {
+        //Bind grid
+        grd.DataSource = UserSessions.SearchResultsDataView;
+        grd.DataBind();
+
+        //Select the fist row if row count is > 0
+        if (grd.Rows.Count > 0)
+        {
+            grd.Rows[0].Selected = true;
+            grd.DisplayLayout.ActiveRow = grd.Rows[0];
+        }
+    }
+    private void grd2_InitializeDataSource(object sender, Infragistics.WebUI.UltraWebGrid.UltraGridEventArgs e)
+    {
+        //Bind grid
+        grd2.DataSource = UserSessions.SearchResultsDataView2;
+        grd2.DataBind();
+
+        //Select the fist row if row count is > 0
+        if (grd2.Rows.Count > 0)
+        {
+            grd2.Rows[0].Selected = true;
+            grd2.DisplayLayout.ActiveRow = grd2.Rows[0];
+        }
+    }
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (!this.IsPostBack)
+        {
+            //this.Search(true);
+        }
+
+    }
+
+    public override void Search(bool IsOnLoad)
+    {
+   
+
+        //hash table is use to store parameters which will be passed to the stored procedure
+        Hashtable prms = new Hashtable();
+
+        prms.Add("@TransTypeList", "26,36");
+
+        //Save search fields in session variable
+
+        this.LoadSales(prms);
+        this.LoadCredits(prms);
+    }
+
+
+    private void LoadSales(Hashtable prms)
+    {
+        AchTransactionFacade facade = new AchTransactionFacade();
+        DataSet ds = facade.GetAchReturns(UserSessions.CurrentMerchant.ID, prms);
+
+        DataView dv = ds.Tables[0].DefaultView;
+        dv.Sort = this.SortOrder;
+        UserSessions.SearchResultsDataView = dv;
+        //lblRecordCount.Text = "Total Record(s) Found: " + dv.Table.Rows.Count.ToString();
+        if (dv.Table.Rows.Count > 0)
+            grd.Height = new Unit("200px");
+        else
+            grd.Height = new Unit("0");
+
+        this.grd_InitializeDataSource(grd, new UltraGridEventArgs());
+
+        grd.DisplayLayout.Pager.CurrentPageIndex = 1;
+
+    }
+
+    private void LoadCredits(Hashtable prms)
+    {
+        AchTransactionFacade facade = new AchTransactionFacade();
+        prms["@TransTypeList"] = "21,31";
+        DataSet ds = facade.GetAchReturns(UserSessions.CurrentMerchant.ID, prms);
+
+        DataView dv = ds.Tables[0].DefaultView;
+        dv.Sort = this.SortOrder;
+        UserSessions.SearchResultsDataView2 = dv;
+        //lblRecordCount.Text = "Total Record(s) Found: " + dv.Table.Rows.Count.ToString();
+        if (dv.Table.Rows.Count > 0)
+            grd2.Height = new Unit("200px");
+        else
+            grd2.Height = new Unit("0");
+
+        this.grd2_InitializeDataSource(grd, new UltraGridEventArgs());
+
+        grd2.DisplayLayout.Pager.CurrentPageIndex = 1;
+
+    }
+
+    protected void Number_Init(object sender, EventArgs e)
+    {
+        WebNumericEdit txt = (WebNumericEdit)sender;
+        NumberFormatInfo numInfo = new NumberFormatInfo();
+        numInfo.NumberGroupSeparator = "";
+        txt.NumberFormat = numInfo;
+
+    }
+    protected void btnSearch_Click(object sender, EventArgs e)
+    {
+        this.Search(false);
+
+    }
+    protected void btnExport_Click(object sender, EventArgs e)
+    {
+        UltraWebGridExcelExporter1.Export(grd);
+    }
+
+    protected void grd_InitializeRow(object sender, Infragistics.WebUI.UltraWebGrid.RowEventArgs e)
+    {
+        UltraWebGrid grid = (UltraWebGrid)sender;
+
+        if (e.Row.Band.Index == 0)
+        {
+            e.Row.Cells.FromKey("Trans ID").TargetURL = "frmAchTransaction.aspx?TransID=" + e.Row.Cells.FromKey("Trans ID").Value + "&PostBackURL=frmReturnList.aspx";
+
+            TemplatedColumn tc = null;
+            Control ctrl = null;
+
+            tc = (TemplatedColumn)grid.Bands[0].Columns.FromKey("Action");
+            ctrl = (Control)tc.CellItems[e.Row.BandIndex];
+
+            Button btn = (Button)ctrl.FindControl("btnAction");
+            switch (e.Row.Cells.FromKey("Action").Value.ToString())
+            {
+                case "C":
+                    btn.Text = "Credit";
+                    break;
+                case "R":
+                    btn.Text = "Resubmit";
+                    break;
+                case "V":
+                    btn.Text = "Void";
+                    break;
+                default:
+                    btn.Text = "N/A";
+                    btn.Enabled = false;
+                    break;
+            }
+
+        }
+
+    }
+    protected void grd_InitializeLayout(object sender, Infragistics.WebUI.UltraWebGrid.LayoutEventArgs e)
+    {
+        e.Layout.ScrollBarView = ScrollBarView.Vertical;
+        e.Layout.GroupByBox.Hidden = true;
+        e.Layout.StationaryMargins = Infragistics.WebUI.UltraWebGrid.StationaryMargins.HeaderAndFooter;
+        e.Layout.AutoGenerateColumns = false;
+        e.Layout.AllowAddNewDefault = Infragistics.WebUI.UltraWebGrid.AllowAddNew.No;
+        e.Layout.AllowDeleteDefault = Infragistics.WebUI.UltraWebGrid.AllowDelete.No;
+        e.Layout.AllowUpdateDefault = Infragistics.WebUI.UltraWebGrid.AllowUpdate.No;
+        //e.Layout.SelectTypeRowDefault = Infragistics.WebUI.UltraWebGrid.SelectType.Extended;
+        //e.Layout.CellClickActionDefault = Infragistics.WebUI.UltraWebGrid.CellClickAction.RowSelect;
+        e.Layout.AllowColSizingDefault = Infragistics.WebUI.UltraWebGrid.AllowSizing.Fixed;
+        e.Layout.AllowColumnMovingDefault = Infragistics.WebUI.UltraWebGrid.AllowColumnMoving.None;
+    }
+
+    private void FormClear()
+    {
+        this.SearchParameters = null;
+        Search(false);
+        //lblRecordCount.Text = "Total Record(s) Found: 0";
+
+    }
+    protected void btnReset_Click(object sender, EventArgs e)
+    {
+        this.FormClear();
+    }
+}

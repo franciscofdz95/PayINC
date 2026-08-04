@@ -1,0 +1,178 @@
+<%@ Page Language="C#" MasterPageFile="~/MasterPageTransactions.master" AutoEventWireup="true" CodeFile="frmCustomerStatement.aspx.cs" Inherits="frmCustomerStatement" Title="Customer Statement" %>
+
+
+<%@ Register TagPrefix="igtbl" Namespace="Infragistics.WebUI.UltraWebGrid" Assembly="Infragistics2.WebUI.UltraWebGrid.v8.1, Version=8.1.20081.2123, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" %>
+
+
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
+
+<table cellspacing="5">
+<tr><td class="lblLeft"><b>Customer ID:</b></td><td><asp:Label ID="lblCustomerID" runat="server" Text=""></asp:Label></td></tr>
+<tr><td class="lblLeft"><b>Customer Name:</b></td><td><asp:Label ID="lblCustomerName" runat="server" Text=""></asp:Label></td></tr>
+</table>
+<br />
+<div class="bucket">
+	<div class="buckethdr">
+	    <b>Customer ACH Statement</b></div>
+	<div class="bucketbdy">
+        <igtbl:UltraWebGrid ID="grd" runat="server" Width="100%" OnInitializeLayout="grd_InitializeLayout" EnableAppStyling="False" >
+            <Bands>
+                <igtbl:UltraGridBand>
+                    <AddNewRow View="NotSet" Visible="NotSet">
+                    </AddNewRow>
+                    <Columns>
+                        <igtbl:UltraGridColumn BaseColumnName="JournalID" Hidden="True" Key="JournalID">
+                            <Header Caption="JournalID">
+                            </Header>
+                        </igtbl:UltraGridColumn>
+                        <igtbl:UltraGridColumn BaseColumnName="RefID" Hidden="True" Key="RefID">
+                            <Header Caption="RefID">
+                                <RowLayoutColumnInfo OriginX="1" />
+                            </Header>
+                            <Footer>
+                                <RowLayoutColumnInfo OriginX="1" />
+                            </Footer>
+                        </igtbl:UltraGridColumn>
+                        <igtbl:UltraGridColumn BaseColumnName="Date" Format="MM/dd/yy HH:mm" Key="Date">
+                            <Header Caption="Date">
+                                <RowLayoutColumnInfo OriginX="2" />
+                            </Header>
+                            <Footer>
+                                <RowLayoutColumnInfo OriginX="2" />
+                            </Footer>
+                        </igtbl:UltraGridColumn>
+                        
+                        
+                        <igtbl:UltraGridColumn BaseColumnName="Description" Key="Description" Width="200px">
+                            <Header Caption="Description">
+                                <RowLayoutColumnInfo OriginX="3" />
+                            </Header>
+                            <Footer>
+                                <RowLayoutColumnInfo OriginX="3" />
+                            </Footer>
+                        </igtbl:UltraGridColumn>
+                        
+                        <igtbl:UltraGridColumn BaseColumnName="RefID" Key="RefID" Width="200px">
+                            <Header Caption="Reference Number">
+                                <RowLayoutColumnInfo OriginX="4" />
+                            </Header>
+                            <Footer>
+                                <RowLayoutColumnInfo OriginX="4" />
+                            </Footer>
+                        </igtbl:UltraGridColumn>
+                        
+                        <igtbl:UltraGridColumn BaseColumnName="Amount" Format="c"  Key="Amount" Width="100px">
+                            <CellStyle HorizontalAlign="Right">
+                                <Padding Right="5px" />
+                            </CellStyle>
+                            <Header Caption="Amount">
+                                <RowLayoutColumnInfo OriginX="5" />
+                            </Header>
+                            <Footer>
+                                <RowLayoutColumnInfo OriginX="5" />
+                            </Footer>
+                        </igtbl:UltraGridColumn>
+                        
+                        
+                        
+                        <igtbl:UltraGridColumn BaseColumnName="Balance" Format="c" Key="Balance" Width="100px">
+                            <CellStyle HorizontalAlign="Right">
+                                <Padding Right="5px" />
+                            </CellStyle>
+                            <Header Caption="Balance">
+                                <RowLayoutColumnInfo OriginX="6" />
+                            </Header>
+                            <Footer>
+                                <RowLayoutColumnInfo OriginX="6" />
+                            </Footer>
+                        </igtbl:UltraGridColumn>
+                        <igtbl:UltraGridColumn BaseColumnName="Refcode" Hidden="True" Key="Refcode">
+                            <Header Caption="Refcode">
+                                <RowLayoutColumnInfo OriginX="7" />
+                            </Header>
+                            <Footer>
+                                <RowLayoutColumnInfo OriginX="7" />
+                            </Footer>
+                        </igtbl:UltraGridColumn>
+                    </Columns>
+                    <RowEditTemplate>
+                        <br />
+                        <p align="center">
+                            <input id="igtbl_reOkBtn" onclick="igtbl_gRowEditButtonClick(event);" style="width: 50px"
+                                type="button" value="OK" />&nbsp;
+                            <input id="igtbl_reCancelBtn" onclick="igtbl_gRowEditButtonClick(event);" style="width: 50px"
+                                type="button" value="Cancel" /></p>
+                    </RowEditTemplate>
+                    <RowTemplateStyle BackColor="Window" BorderColor="Window" BorderStyle="Ridge">
+                        <BorderDetails WidthBottom="3px" WidthLeft="3px" WidthRight="3px" WidthTop="3px" />
+                    </RowTemplateStyle>
+                </igtbl:UltraGridBand>
+            </Bands>
+            <DisplayLayout AllowColSizingDefault="Free" AllowColumnMovingDefault="OnServer" AllowDeleteDefault="Yes"
+                AllowSortingDefault="OnClient" AllowUpdateDefault="Yes" BorderCollapseDefault="Separate"
+                HeaderClickActionDefault="SortMulti" Name="grd" RowHeightDefault="20px"
+                RowSelectorsDefault="No" SelectTypeRowDefault="Extended"
+                StationaryMarginsOutlookGroupBy="True" TableLayout="Fixed" Version="4.00" ViewType="OutlookGroupBy" AutoGenerateColumns="False">
+                <GroupByBox Hidden="True">
+                    <BoxStyle BackColor="ActiveBorder" BorderColor="Window">
+                    </BoxStyle>
+                </GroupByBox>
+                <GroupByRowStyleDefault BackColor="Control" BorderColor="Window">
+                </GroupByRowStyleDefault>
+                <ActivationObject BorderColor="" BorderWidth="">
+                </ActivationObject>
+                <FooterStyleDefault BackColor="LightGray" BorderStyle="Solid" BorderWidth="1px">
+                    <BorderDetails ColorLeft="White" ColorTop="White" WidthLeft="1px" WidthTop="1px" />
+                </FooterStyleDefault>
+                <RowStyleDefault BackColor="Window" BorderColor="Silver" BorderStyle="Solid" BorderWidth="1px"
+                    Font-Names="Microsoft Sans Serif" Font-Size="8.25pt">
+                    <BorderDetails ColorLeft="Window" ColorTop="Window" />
+                    <Padding Left="3px" />
+                </RowStyleDefault>
+                <FilterOptionsDefault>
+                    <FilterOperandDropDownStyle BackColor="White" BorderColor="Silver" BorderStyle="Solid"
+                        BorderWidth="1px" CustomRules="overflow:auto;" Font-Names="Verdana,Arial,Helvetica,sans-serif"
+                        Font-Size="11px">
+                        <Padding Left="2px" />
+                    </FilterOperandDropDownStyle>
+                    <FilterHighlightRowStyle BackColor="#151C55" ForeColor="White">
+                    </FilterHighlightRowStyle>
+                    <FilterDropDownStyle BackColor="White" BorderColor="Silver" BorderStyle="Solid" BorderWidth="1px"
+                        CustomRules="overflow:auto;" Font-Names="Verdana,Arial,Helvetica,sans-serif"
+                        Font-Size="11px" Height="300px" Width="200px">
+                        <Padding Left="2px" />
+                    </FilterDropDownStyle>
+                </FilterOptionsDefault>
+                <HeaderStyleDefault BackColor="LightGray" BorderStyle="Solid" HorizontalAlign="Left">
+                    <BorderDetails ColorLeft="White" ColorTop="White" WidthLeft="1px" WidthTop="1px" />
+                </HeaderStyleDefault>
+                <EditCellStyleDefault BorderStyle="None" BorderWidth="0px">
+                </EditCellStyleDefault>
+                <FrameStyle BackColor="Window" BorderColor="InactiveCaption" BorderStyle="Solid"
+                    BorderWidth="1px" Font-Names="Microsoft Sans Serif" Font-Size="8.25pt"
+                    Width="100%">
+                </FrameStyle>
+                <Pager MinimumPagesForDisplay="2">
+                    <PagerStyle BackColor="LightGray" BorderStyle="Solid" BorderWidth="1px">
+                        <BorderDetails ColorLeft="White" ColorTop="White" WidthLeft="1px" WidthTop="1px" />
+                    </PagerStyle>
+                </Pager>
+                <AddNewBox Hidden="False">
+                    <BoxStyle BackColor="Window" BorderColor="InactiveCaption" BorderStyle="Solid" BorderWidth="1px">
+                        <BorderDetails ColorLeft="White" ColorTop="White" WidthLeft="1px" WidthTop="1px" />
+                    </BoxStyle>
+                </AddNewBox>
+            </DisplayLayout>
+        </igtbl:UltraWebGrid>
+        
+<br />
+
+	</div> 
+</div> 
+
+<br />
+<center>
+    <asp:Button ID="btnBack" runat="server" Text="Back" OnClick="btnBack_Click" /></center>
+</asp:Content>
+
+

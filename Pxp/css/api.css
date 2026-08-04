@@ -1,0 +1,264 @@
+﻿
+
+/* GridView Styles*/
+
+.mGrid
+{
+    width: 100%;
+    background-color: #fff;
+    margin: 5px 0 10px 0;
+    border: solid 1px #c1c1c1;
+    border-collapse: collapse;
+}
+
+    /* mouseover row style */
+
+    .mGrid tr:hover
+    {
+        background-color: #fffacd;
+    }
+
+    .mGrid td
+    {
+        padding: 2px;
+        border: solid 1px #c1c1c1;
+        color: #000000;
+    }
+
+    .mGrid th a, .mGrid th a:visited, .mGrid th a:hover
+    {
+        color: #000000;
+        text-decoration: none;
+    }
+
+    .mGrid td a, .mGrid td a:visited, .mGrid td a:hover
+    {
+        text-decoration: underline;
+    }
+
+    .mGrid th
+    {
+        height: 11px;
+        padding: 4px 2px;
+        color: #000000;
+        background: #e5e5e5;
+        border: 1px solid #bbbbbb;
+        font-size: 11px;
+        padding-left: 5px;
+        text-align: center;
+    }
+
+    .mGrid .alt
+    {
+        background-color: #f9f9f9;
+    }
+
+    .mGrid .pgr
+    {
+        background-color: #d3d3d3;
+    }
+
+    .mGrid .footer
+    {
+        background-color: #d3d3d3;
+        font-weight: bold;
+        text-align: right;
+    }
+
+    .mGrid .pgr table
+    {
+        margin: 5px 0;
+    }
+
+    .mGrid .pgr td
+    {
+        border-width: 0;
+        padding: 0 6px;
+        font-weight: bold;
+        color: #000000;
+        line-height: 12px;
+        font-size: 12px;
+        text-align: center;
+    }
+
+    .mGrid .pgr a
+    {
+        color: #666;
+        text-decoration: none;
+    }
+
+
+
+.fakebutton
+{
+    display: block;
+    float: right;
+    text-align: center;
+    border: solid 1px;
+    text-decoration: none;
+}
+
+.scroll_fixed {
+    position:absolute;
+    top:266px;  
+}
+.scroll_fixed.fixed {
+    position:fixed;
+    top:0;
+} 
+
+
+#fixedmenu
+{
+    
+    position: fixed;
+    left: 0px;
+    top: 0px;
+    width: 300px;
+}
+    
+
+    #fixedmenu h1
+    {
+        font-size: 29px;
+        margin-left: 14px;
+    }
+
+    #fixedmenu li a:hover
+    {
+        color: red;
+    }
+
+    #fixedmenu li.active a
+    {
+        color: green;
+    }
+
+
+
+.bigspace
+{
+    height: 100px;
+}
+
+#globalapi
+{
+    /*
+    background-image: url('../img/soft-divide-50.jpg');
+    background-repeat:repeat-y;
+        */
+}
+
+    #globalapi table
+    {
+        border: solid 1px #ababab;
+    }
+
+    #globalapi th
+    {
+        font-weight: bold;
+        padding: 5px;
+        text-align: left;
+    }
+
+    #globalapi td
+    {
+        padding: 5px;
+        text-align: left;
+        border: solid 1px #ababab;
+    }
+
+    #globalapi h2
+    {
+        font-size: 22px;
+        font-weight: bold;
+        border-bottom: solid 1px #ababab;
+    }
+
+    #globalapi h3
+    {
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    #globalapi .firstpad
+    {
+        padding-left: 30px;
+    }
+
+.fakeh3
+{
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+    padding-top: 10px;
+}
+
+.mGrid th a
+{
+    text-decoration: underline;
+}
+
+.mGrid th
+{
+    white-space: nowrap;
+}
+
+#liExamples
+{
+    float:right;
+    
+}
+
+#liExamples li
+{
+    float:right;
+    padding:0px 7px;
+    list-style:none;
+}
+
+
+#liExamples li span
+{
+    cursor:pointer;
+}
+
+#liExamples .selected
+{
+    font-weight:bold;
+    color:green;
+}
+
+.coolgrid
+{
+    border-collapse:collapse;
+    border-spacing:0px;
+    border:solid 1px #bbbbbb;
+    width:100%;
+}
+
+.coolgrid th
+{
+    text-align:left;
+    background-color:#e5e5e5;
+    padding:10px;
+}
+
+.coolgrid td
+{
+    text-align:left;
+    padding:10px;
+    border-bottom:solid 1px #bbbbbb;
+}
+
+.docsection
+{
+    margin-bottom:40px;
+}
+
+    .docsection h1
+    {
+        padding-bottom:10px;
+        border-bottom:solid 1px #ababab;
+    }
+

@@ -1,0 +1,173 @@
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using System.Globalization;
+
+
+
+using PaymentXP.BusinessObjects;
+using PaymentXP.Facade;
+public partial class frmAchTransaction : frmBaseDataEntry 
+{
+    protected void Page_Load(object sender, EventArgs e)
+    {
+
+        if (!this.IsPostBack)
+        {
+            AchTransactionFacade facade = new AchTransactionFacade();
+            AchTransaction trans = facade.GetAchTransaction(UserSessions.CurrentMerchant.ID, Convert.ToInt64(Request.QueryString["TransID"]));
+
+            FormBinding.BindObjectToControls(trans, pnlDetails);
+
+            lnkReceipt.NavigateUrl = "../FormTransaction/frmAchReceipt.aspx?TransID=" + trans.TransID.ToString();
+
+            if (Convert.ToInt32(trans.TransTypeID).ToString().Substring(0,1) == "2")
+                lblBankAccountType.Text = "Checking";
+            else
+                lblBankAccountType.Text = "Savings";
+
+            if (Convert.ToInt32(trans.TransTypeID).ToString().Substring(1,1) == "2")
+                lblPaymentType.Text = "Credit";
+            else
+                lblPaymentType.Text = "Sale";
+            //lstTransactionType.SelectedIndex = 0;
+
+            //RoutingNumber.Text = "322271724";
+            //AccountNumber.Text = "12345678912345678";
+            //AccountName.Text = "John Doe";
+            //NextProcessDate.Value = DateTime.Today;
+            //Amount.Value = 123.12;
+            //ReferenceNumber.Text = "45645645";
+            //Description.Text = "Shoes";
+            //Email.Text = "mnguyen@nationalmerchant.com";
+        }
+    }
+    //protected void btnSubmit_Click(object sender, EventArgs e)
+    //{
+    //    AchTransaction trans = new AchTransaction();
+    //    FormBinding.BindControlsToObject(trans, pnlDetails);
+
+    //    AchTransactionFacade facade = new AchTransactionFacade();
+
+    //    if (lstTransactionType.SelectedIndex == 0)
+    //        trans.TransactionType = TransactionType.Sale;        
+    //    else
+    //        trans.TransactionType = TransactionType.Refund;  
+     
+    //    if (cboBankAccountType.SelectedIndex == 0)
+    //        trans.BankAccountType = BankAccountType.Checking;
+    //    else
+    //        trans.BankAccountType = BankAccountType.Saving;
+
+    //    trans.MerchantID = "241738001";
+    //    trans.MerchantKey = "60A5738E-D55F-4667-B323-7C5F6F10882A";
+    //    facade.AddTransaction(trans);
+
+    //}
+    //protected void Number_Init(object sender, EventArgs e)
+    //{
+    //    WebNumericEdit txt = (WebNumericEdit)sender;
+    //    NumberFormatInfo numInfo = new NumberFormatInfo();
+    //    numInfo.NumberGroupSeparator = "";
+    //    txt.NumberFormat = numInfo;
+
+    //}
+
+    private void Back()
+    {
+        //this.ErrorDisplay.Text = FormHandler.LogFormChanged(this.CurrentObject, this.DetailPanel);
+
+        //if (this.ErrorDisplay.Text != string.Empty)
+        //    return;
+
+
+        string url;
+
+        if (Request.QueryString["PostBackURL"] == null)
+            url = string.Empty;
+        else
+            url = Request.QueryString["PostBackURL"].ToString();
+
+        if (!url.Equals(string.Empty))
+            Response.Redirect(url);
+        //else
+        //    Response.Redirect("");
+    }
+
+    protected void btnBack_Click(object sender, EventArgs e)
+    {
+        this.Back();
+    }
+    protected void btnAddRecurring_Click(object sender, EventArgs e)
+    {
+        //UserSessions.SelectedNode = "Post Recurring ACH";
+        Response.Redirect("~/FormTransaction/frmAchRecurringPost.aspx?TransID=" + TransID.Text.ToString());
+    }
+
+    public override Label ErrorDisplay
+    {
+        get { throw new Exception("The method or operation is not implemented."); }
+    }
+
+    public override Label RecordDisplay
+    {
+        get { throw new Exception("The method or operation is not implemented."); }
+    }
+
+    public override Panel DetailPanel
+    {
+        get { throw new Exception("The method or operation is not implemented."); }
+    }
+
+    public override Panel NavigationPanel
+    {
+        get { throw new Exception("The method or operation is not implemented."); }
+    }
+
+    public override void FormShow(string ID)
+    {
+        throw new Exception("The method or operation is not implemented.");
+    }
+
+    public override void FormClear()
+    {
+        throw new Exception("The method or operation is not implemented.");
+    }
+
+    public override bool FormSave()
+    {
+        throw new Exception("The method or operation is not implemented.");
+    }
+
+    public override void FormNew()
+    {
+        throw new Exception("The method or operation is not implemented.");
+    }
+
+    public override bool FormDelete()
+    {
+        throw new Exception("The method or operation is not implemented.");
+    }
+
+    public override bool FormDataCheck()
+    {
+        throw new Exception("The method or operation is not implemented.");
+    }
+
+    public override void FormCancel()
+    {
+        throw new Exception("The method or operation is not implemented.");
+    }
+
+    public override void ToggleButtons()
+    {
+        throw new Exception("The method or operation is not implemented.");
+    }
+}

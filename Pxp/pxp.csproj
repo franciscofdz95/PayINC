@@ -1,0 +1,3548 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{8269659B-FB2A-4B73-A0B3-74021EA29EEE}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>pxp</RootNamespace>
+    <AssemblyName>pxp</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <UseIISExpress>false</UseIISExpress>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>4.0</OldToolsVersion>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <Use64BitIISExpress />
+    <UseGlobalApplicationHostFile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <FilesToIncludeForPublish>OnlyFilesToRunTheApp</FilesToIncludeForPublish>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AjaxControlToolkit, Version=1.0.20229.22334, Culture=neutral, PublicKeyToken=28f01b0e84b6d53e, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Library\ThirdParty\AjaxControlToolkit\AjaxControlToolkit.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Aspose.BarCode, Version=3.3.0.0, Culture=neutral, PublicKeyToken=716fcc553a201e56, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Library\ThirdParty\Aspose\Aspose.BarCode.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Aspose.BarCodeRecognition, Version=3.3.0.0, Culture=neutral, PublicKeyToken=716fcc553a201e56, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Library\ThirdParty\Aspose\Aspose.BarCodeRecognition.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Aspose.Pdf, Version=4.2.1.0, Culture=neutral, PublicKeyToken=716fcc553a201e56, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Library\ThirdParty\Aspose\Aspose.Pdf.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Aspose.Pdf.Kit, Version=4.3.0.0, Culture=neutral, PublicKeyToken=ae9e610db67fc2c1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Library\ThirdParty\Aspose\Aspose.Pdf.Kit.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="CommonUtility, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Library\CommonUtility\bin\Debug\CommonUtility.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus">
+      <HintPath>..\..\Library\ThirdParty\EPPlus\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics45.Web.v19.2, Version=19.2.20192.8, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics45.WebUI.Misc.v19.2, Version=19.2.20192.8, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics45.WebUI.Shared.v19.2, Version=19.2.20192.8, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="Infragistics45.WebUI.UltraWebChart.v19.2, Version=19.2.20192.8, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\Infragistics\NetAdvantage 2011.2\ASP.NET\CLR2.0\Bin\Infragistics2.WebUI.UltraWebChart.v11.2.dll</HintPath>
+    </Reference>
+    <Reference Include="Infragistics45.WebUI.WebDataInput.v19.2, Version=19.2.20192.8, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL" />
+    <Reference Include="itextsharp, Version=4.1.2.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Library\ThirdParty\itextsharp\itextsharp.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="JsonSubTypes, Version=1.9.0.0, Culture=neutral, PublicKeyToken=ee75fc290dbc1176, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\JsonSubTypes.1.9.0\lib\net47\JsonSubTypes.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\..\Library\ThirdParty\log4net-1.2.11\bin\net\4.0\release\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=7.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Bcl.AsyncInterfaces.7.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Extensions.Configuration, Version=6.0.0.1, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.Configuration.6.0.1\lib\net461\Microsoft.Extensions.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Abstractions, Version=6.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.Configuration.Abstractions.6.0.0\lib\net461\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Binder, Version=6.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.Configuration.Binder.6.0.0\lib\net461\Microsoft.Extensions.Configuration.Binder.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.EnvironmentVariables, Version=6.0.0.1, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.Configuration.EnvironmentVariables.6.0.1\lib\net461\Microsoft.Extensions.Configuration.EnvironmentVariables.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.FileExtensions, Version=6.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.Configuration.FileExtensions.6.0.0\lib\net461\Microsoft.Extensions.Configuration.FileExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Configuration.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.Configuration.Json.6.0.0\lib\net461\Microsoft.Extensions.Configuration.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.DependencyInjection.5.0.0\lib\net461\Microsoft.Extensions.DependencyInjection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.5.0.0\lib\net461\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.FileProviders.Abstractions, Version=6.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.FileProviders.Abstractions.6.0.0\lib\net461\Microsoft.Extensions.FileProviders.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.FileProviders.Physical, Version=6.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.FileProviders.Physical.6.0.0\lib\net461\Microsoft.Extensions.FileProviders.Physical.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.FileSystemGlobbing, Version=6.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.FileSystemGlobbing.6.0.0\lib\net461\Microsoft.Extensions.FileSystemGlobbing.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.Logging.5.0.0\lib\net461\Microsoft.Extensions.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.Logging.Abstractions.5.0.0\lib\net461\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options, Version=5.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.Options.5.0.0\lib\net461\Microsoft.Extensions.Options.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Primitives, Version=6.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.Primitives.6.0.0\lib\net461\Microsoft.Extensions.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Abstractions, Version=6.22.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.IdentityModel.Abstractions.6.22.0\lib\net472\Microsoft.IdentityModel.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.JsonWebTokens, Version=6.22.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.IdentityModel.JsonWebTokens.6.22.0\lib\net472\Microsoft.IdentityModel.JsonWebTokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Logging, Version=6.22.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.IdentityModel.Logging.6.22.0\lib\net472\Microsoft.IdentityModel.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Tokens, Version=6.22.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.IdentityModel.Tokens.6.22.0\lib\net472\Microsoft.IdentityModel.Tokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Okta.Sdk, Version=7.0.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Okta.Sdk.7.0.1\lib\netstandard2.0\Okta.Sdk.dll</HintPath>
+    </Reference>
+    <Reference Include="Okta.Sdk.Abstractions, Version=4.0.3.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Okta.Sdk.Abstractions.4.0.4\lib\netstandard2.0\Okta.Sdk.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="PaymentXP.WebControls, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Library\WebControls\bin\Debug\PaymentXP.WebControls.dll</HintPath>
+    </Reference>
+    <Reference Include="paypal_base">
+      <HintPath>..\..\Library\ThirdParty\PayPal\paypal_base.dll</HintPath>
+    </Reference>
+    <Reference Include="Polly, Version=7.0.0.0, Culture=neutral, PublicKeyToken=c8a3ffc3f8f825cc, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Polly.7.2.3\lib\net472\Polly.dll</HintPath>
+    </Reference>
+    <Reference Include="RestSharp, Version=110.2.0.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\RestSharp.110.2.0\lib\net471\RestSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="SecureBlackbox, Version=9.1.212.39749, Culture=neutral, PublicKeyToken=5a62fa96d0ac431a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Library\ThirdParty\SecureBlackbox\SecureBlackbox.dll</HintPath>
+    </Reference>
+    <Reference Include="SecureBlackbox.FTPS, Version=9.1.212.39778, Culture=neutral, PublicKeyToken=5a62fa96d0ac431a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Library\ThirdParty\SecureBlackbox\SecureBlackbox.FTPS.dll</HintPath>
+    </Reference>
+    <Reference Include="SecureBlackbox.PGP, Version=9.1.212.39787, Culture=neutral, PublicKeyToken=5a62fa96d0ac431a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Library\ThirdParty\SecureBlackbox\SecureBlackbox.PGP.dll</HintPath>
+    </Reference>
+    <Reference Include="SecureBlackbox.PKI, Version=9.1.212.39754, Culture=neutral, PublicKeyToken=5a62fa96d0ac431a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Library\ThirdParty\SecureBlackbox\SecureBlackbox.PKI.dll</HintPath>
+    </Reference>
+    <Reference Include="SecureBlackbox.SFTP, Version=9.1.212.39768, Culture=neutral, PublicKeyToken=5a62fa96d0ac431a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Library\ThirdParty\SecureBlackbox\SecureBlackbox.SFTP.dll</HintPath>
+    </Reference>
+    <Reference Include="SecureBlackbox.SFTPCommon, Version=9.1.212.39766, Culture=neutral, PublicKeyToken=5a62fa96d0ac431a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Library\ThirdParty\SecureBlackbox\SecureBlackbox.SFTPCommon.dll</HintPath>
+    </Reference>
+    <Reference Include="SecureBlackbox.SFTPServer, Version=9.1.212.39769, Culture=neutral, PublicKeyToken=5a62fa96d0ac431a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Library\ThirdParty\SecureBlackbox\SecureBlackbox.SFTPServer.dll</HintPath>
+    </Reference>
+    <Reference Include="SecureBlackbox.SSHClient, Version=9.1.212.39762, Culture=neutral, PublicKeyToken=5a62fa96d0ac431a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Library\ThirdParty\SecureBlackbox\SecureBlackbox.SSHClient.dll</HintPath>
+    </Reference>
+    <Reference Include="SecureBlackbox.SSHCommon, Version=9.1.212.39760, Culture=neutral, PublicKeyToken=5a62fa96d0ac431a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Library\ThirdParty\SecureBlackbox\SecureBlackbox.SSHCommon.dll</HintPath>
+    </Reference>
+    <Reference Include="SecureBlackbox.SSLCommon, Version=9.1.212.39772, Culture=neutral, PublicKeyToken=5a62fa96d0ac431a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Library\ThirdParty\SecureBlackbox\SecureBlackbox.SSLCommon.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=5.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Diagnostics.DiagnosticSource.5.0.0\lib\net46\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IdentityModel.Tokens.Jwt, Version=6.22.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.IdentityModel.Tokens.Jwt.6.22.0\lib\net472\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Interactive.Async, Version=5.0.0.0, Culture=neutral, PublicKeyToken=94bc3704cddfc263, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Interactive.Async.5.0.0\lib\net461\System.Interactive.Async.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.IO.4.3.0\lib\net462\System.IO.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Linq.Async, Version=5.0.0.0, Culture=neutral, PublicKeyToken=94bc3704cddfc263, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Linq.Async.5.0.0\lib\net461\System.Linq.Async.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Runtime.4.3.0\lib\net462\System.Runtime.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Algorithms, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Security.Cryptography.Algorithms.4.3.1\lib\net463\System.Security.Cryptography.Algorithms.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Encoding, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Security.Cryptography.Encoding.4.3.0\lib\net46\System.Security.Cryptography.Encoding.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Primitives, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Security.Cryptography.Primitives.4.3.0\lib\net46\System.Security.Cryptography.Primitives.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=7.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Text.Encodings.Web.7.0.0\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=7.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Text.Json.7.0.2\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.DataVisualization" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Web.Mobile" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="YamlDotNet, Version=11.0.0.0, Culture=neutral, PublicKeyToken=ec19458f3c15af5e, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\YamlDotNet.11.2.1\lib\net45\YamlDotNet.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ajax\AjaxPageMethods.aspx" />
+    <Content Include="ajax\GetCardDetails.aspx" />
+    <Content Include="ajax\GetBinBlockInfo.aspx" />
+    <Content Include="ajax\GetCardHistory.asmx" />
+    <Content Include="ajax\GetCustomer.aspx" />
+    <Content Include="ajax\SearchCustomers.aspx" />
+    <Content Include="Api\Default.aspx" />
+	<Content Include="ajax\TrackEvent.aspx" />
+    <Content Include="App_Themes\Blue\Blue.css" />
+    <Content Include="App_Themes\Blue\Images\bg-gray-wht.png" />
+    <Content Include="App_Themes\Blue\Images\bg-interior-tile-drk.jpg" />
+    <Content Include="App_Themes\Blue\Images\bg.jpg" />
+    <Content Include="App_Themes\Blue\Images\bg_home_content.gif" />
+    <Content Include="App_Themes\Blue\Images\bg_primaryNav_left.gif" />
+    <Content Include="App_Themes\Blue\Images\bg_primaryNav_right.gif" />
+    <Content Include="App_Themes\Blue\Images\bg_secondaryNav_left.gif" />
+    <Content Include="App_Themes\Blue\Images\bg_secondaryNav_right.gif" />
+    <Content Include="App_Themes\Blue\Images\bot-2.jpg" />
+    <Content Include="App_Themes\Blue\Images\dark-content-bg.jpg" />
+    <Content Include="App_Themes\Blue\Images\filters_config.png" />
+    <Content Include="App_Themes\Blue\Images\fnd-menu.png" />
+    <Content Include="App_Themes\Blue\Images\fnd-menu2.png" />
+    <Content Include="App_Themes\Blue\Images\grd_alt.png" />
+    <Content Include="App_Themes\Blue\Images\grd_head2.png" />
+    <Content Include="App_Themes\Blue\Images\grd_pgr.png" />
+    <Content Include="App_Themes\Blue\Images\igwgHeader.jpg" />
+    <Content Include="App_Themes\Blue\Images\Imagesprint.png" />
+    <Content Include="App_Themes\Blue\Images\menuheader.jpg" />
+    <Content Include="App_Themes\Blue\Images\Nav2.jpg" />
+    <Content Include="App_Themes\Blue\Images\Nav3.jpg" />
+    <Content Include="App_Themes\Blue\Images\Navbg.gif" />
+    <Content Include="App_Themes\Blue\Images\Navbg.jpg" />
+    <Content Include="App_Themes\Blue\Images\navcell.jpg" />
+    <Content Include="App_Themes\Blue\Images\navleft.jpg" />
+    <Content Include="App_Themes\Blue\Images\navright.jpg" />
+    <Content Include="App_Themes\Blue\Images\new.png" />
+    <Content Include="App_Themes\Blue\Images\paymentxp.png" />
+    <Content Include="App_Themes\Blue\Images\recurring.gif" />
+    <Content Include="App_Themes\Blue\Images\redo.gif" />
+    <Content Include="App_Themes\Blue\Images\redo.png" />
+    <Content Include="App_Themes\Blue\Images\refresh.png" />
+    <Content Include="App_Themes\Blue\Images\save_excel.png" />
+    <Content Include="App_Themes\Blue\Images\save_html.png" />
+    <Content Include="App_Themes\Blue\Images\save_xml.png" />
+    <Content Include="App_Themes\Blue\Images\sort_clear.png" />
+    <Content Include="App_Themes\Blue\Images\sort_default.png" />
+    <Content Include="App_Themes\Blue\Images\tableftF.gif" />
+    <Content Include="App_Themes\Blue\Images\tableftG.gif" />
+    <Content Include="App_Themes\Blue\Images\tabrightF.gif" />
+    <Content Include="App_Themes\Blue\Images\tabrightG.gif" />
+    <Content Include="App_Themes\Blue\SkinFile.skin" />
+    <Content Include="App_Themes\DarkBlue\Blue.css" />
+    <Content Include="App_Themes\DarkBlue\jquerycssmenu.css" />
+    <Content Include="App_Themes\DarkBlue\Tabs.css" />
+    <Content Include="App_Themes\New\Style.css" />
+    <Content Include="border-radius.htc" />
+    <Content Include="check.htm" />
+    <Content Include="css\api.css" />
+    <Content Include="css\apistyle.css" />
+    <Content Include="css\bootstrap.css" />
+    <Content Include="css\bootstrap.min.3.3.7.css" />
+    <Content Include="css\bootstrap.min.css" />
+    <Content Include="css\customstyle.css" />
+    <Content Include="css\fontawesome.min.css" />
+    <Content Include="css\images\ui-bg_flat_55_999999_40x100.png" />
+    <Content Include="css\images\ui-bg_flat_75_aaaaaa_40x100.png" />
+    <Content Include="css\images\ui-bg_glass_45_0078ae_1x400.png" />
+    <Content Include="css\images\ui-bg_glass_55_f8da4e_1x400.png" />
+    <Content Include="css\images\ui-bg_glass_75_79c9ec_1x400.png" />
+    <Content Include="css\images\ui-bg_gloss-wave_45_e14f1c_500x100.png" />
+    <Content Include="css\images\ui-bg_gloss-wave_50_6eac2c_500x100.png" />
+    <Content Include="css\images\ui-bg_gloss-wave_75_2191c0_500x100.png" />
+    <Content Include="css\images\ui-bg_inset-hard_100_fcfdfd_1x100.png" />
+    <Content Include="css\images\ui-icons_0078ae_256x240.png" />
+    <Content Include="css\images\ui-icons_056b93_256x240.png" />
+    <Content Include="css\images\ui-icons_d8e7f3_256x240.png" />
+    <Content Include="css\images\ui-icons_e0fdff_256x240.png" />
+    <Content Include="css\images\ui-icons_f5e175_256x240.png" />
+    <Content Include="css\images\ui-icons_f7a50d_256x240.png" />
+    <Content Include="css\images\ui-icons_fcd113_256x240.png" />
+    <Content Include="css\jquery-theme.css" />
+    <Content Include="css\jquerycustom.css" />
+    <Content Include="css\MFA.css" />
+    <Content Include="css\normalize.css" />
+    <Content Include="css\redmond\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="css\redmond\images\ui-bg_flat_55_fbec88_40x100.png" />
+    <Content Include="css\redmond\images\ui-bg_glass_75_d0e5f5_1x400.png" />
+    <Content Include="css\redmond\images\ui-bg_glass_85_dfeffc_1x400.png" />
+    <Content Include="css\redmond\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="css\redmond\images\ui-bg_gloss-wave_55_5c9ccc_500x100.png" />
+    <Content Include="css\redmond\images\ui-bg_inset-hard_100_f5f8f9_1x100.png" />
+    <Content Include="css\redmond\images\ui-bg_inset-hard_100_fcfdfd_1x100.png" />
+    <Content Include="css\redmond\images\ui-icons_217bc0_256x240.png" />
+    <Content Include="css\redmond\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="css\redmond\images\ui-icons_469bdd_256x240.png" />
+    <Content Include="css\redmond\images\ui-icons_6da8d5_256x240.png" />
+    <Content Include="css\redmond\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="css\redmond\images\ui-icons_d8e7f3_256x240.png" />
+    <Content Include="css\redmond\images\ui-icons_f9bd01_256x240.png" />
+    <Content Include="css\redmond\jquery-ui-1.8.13.custom.css" />
+    <Content Include="css\smoothness\images\animated-overlay.gif" />
+    <Content Include="css\smoothness\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="css\smoothness\images\ui-bg_flat_75_ffffff_40x100.png" />
+    <Content Include="css\smoothness\images\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="css\smoothness\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="css\smoothness\images\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="css\smoothness\images\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="css\smoothness\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="css\smoothness\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="css\smoothness\images\ui-icons_222222_256x240.png" />
+    <Content Include="css\smoothness\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="css\smoothness\images\ui-icons_454545_256x240.png" />
+    <Content Include="css\smoothness\images\ui-icons_888888_256x240.png" />
+    <Content Include="css\smoothness\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="css\smoothness\jquery-ui-1.10.3.custom.css" />
+    <Content Include="css\smoothness\jquery-ui-1.10.3.custom.min.css" />
+    <Content Include="css\smoothness\jquery-ui-1.8.13.custom.css" />
+    <Content Include="css\apistyle.css" />
+    <Content Include="css\smoothness\jquery-ui.1.12.0.custom.css" />
+    <Content Include="css\smoothness\jquery-ui.1.12.0.custom.min.css" />
+    <Content Include="css\smoothness\jquery-ui.1.12.1.css" />
+    <Content Include="css\smoothness\jquery-ui.1.12.1.min.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="fg.menu.css" />
+    <Content Include="fg.menu.js" />
+    <Content Include="FormAchPresets\frmManagePresets.aspx" />
+    <Content Include="FormAchPresets\frmPresetHistory.aspx" />
+    <Content Include="FormAchPresets\frmProcessPresets.aspx" />
+    <Content Include="FormAchPresets\frmProcessPresetsConfirmation.aspx" />
+    <Content Include="FormHome\frmAlerts.aspx" />
+    <Content Include="FormHome\frmDesktop.aspx" />
+    <Content Include="FormHome\frmFAQ.aspx" />
+    <Content Include="FormHome\frmHome.aspx" />
+    <Content Include="FormHome\frmNews.aspx" />
+    <Content Include="FormHome\frmProducts.aspx" />
+    <Content Include="FormHome\frmSupport.aspx" />
+    <Content Include="FormMFA\frmConfirmationCode.aspx" />
+    <Content Include="FormMFA\frmGetVerification.aspx" />
+    <Content Include="FormMFA\frmSendEmail.aspx" />
+    <Content Include="FormPanels\AccountUpdater\wucTokenTransSummary.ascx" />
+    <Content Include="FormPanels\AccountUpdater\wucAUSummary.ascx" />
+    <Content Include="FormPanels\AccountUpdater\wucTokenDetails.ascx" />
+    <Content Include="FormPanels\api\wucApiHeader.ascx" />
+    <Content Include="FormPanels\api\wucCOFInstruction.ascx" />
+    <Content Include="FormPanels\api\wucGatewayApi.ascx" />
+    <Content Include="FormPanels\api\wucSample_ACHSale.ascx" />
+    <Content Include="FormPanels\api\wucSample_CreditCardSale.ascx" />
+    <Content Include="FormPanels\api\wucSample_CreditCardSettle.ascx" />
+    <Content Include="FormPanels\api\wucSample_CustomerAdd.ascx" />
+    <Content Include="FormPanels\api\wucSample_CustomerCharge.ascx" />
+    <Content Include="FormPanels\api\wucSample_Paysafe_TokenFront.ascx" />
+    <Content Include="FormPanels\api\wucSample_Recurring.ascx" />
+    <Content Include="FormPanels\api\wucSample_Refund.ascx" />
+    <Content Include="FormPanels\api\wucSample_TokenBack.ascx" />
+    <Content Include="FormPanels\api\wucSample_TokenFront.ascx" />
+    <Content Include="FormPanels\api\wucWebhostSection.ascx" />
+    <Content Include="FormPanels\FraudXP\wucACHAccountValidation.ascx" />
+    <Content Include="FormPanels\FraudXP\wucACHReturnHistory.ascx" />
+    <Content Include="FormPanels\FraudXP\wucACHRiskLevel.ascx" />
+    <Content Include="FormPanels\GatewayPage\wucGatewayPageMHP.ascx" />
+    <Content Include="FormPanels\GatewayPage\wucGatewayPageURN.ascx" />
+    <Content Include="FormPanels\wucDBInfo.ascx" />
+    <Content Include="FormPanels\wucProductSubscription.ascx" />
+    <Content Include="FormPanels\wucTransactionCCReadOnly.ascx" />
+    <Content Include="FormPanels\wucTransactionRecurringCCReadOnly.ascx" />
+    <Content Include="FormPanels\wucCustomerVault.ascx" />
+    <Content Include="FormPanels\GatewayPage\wucGatewayPageWHP.ascx" />
+    <Content Include="FormPanels\Level2nLevel3Data\wucDefaultLevelData.ascx" />
+    <Content Include="FormPanels\GatewayPage\wucGatewayPageCHP.ascx" />
+    <Content Include="FormPanels\GatewayPage\wucGatewayPageHPP.ascx" />
+    <Content Include="FormPanels\GatewayPage\wucGatewayPagePXP.ascx" />
+    <Content Include="FormPanels\Level2nLevel3Data\wucAddEditLevelData.ascx" />
+    <Content Include="FormPanels\FraudXP\wucBinBlock.ascx" />
+    <Content Include="FormPanels\FraudXP\wucBinBlockAdd.ascx" />
+    <Content Include="FormPanels\FraudXP\wucCardNumberBlockingAdd.ascx" />
+    <Content Include="FormPanels\FraudXP\wucChargeback.ascx" />
+    <Content Include="FormPanels\FraudXP\wucPrepaidCard.ascx" />
+    <Content Include="FormPanels\FraudXP\wucBinIPBlock.ascx" />
+    <Content Include="FormPanels\FraudXP\wucDuplicateIPThreshold.ascx" />
+    <Content Include="FormPanels\FraudXP\wucIPGeolocation.ascx" />
+    <Content Include="FormPanels\FraudXP\wucIPNegativeList.ascx" />
+    <Content Include="FormPanels\FraudXP\wucReviewSettings.ascx" />
+    <Content Include="FormPanels\FraudXP\wucVelocityRules.ascx" />
+    <Content Include="FormPanels\Level2nLevel3Data\wucTransOrderInfo.ascx" />
+    <Content Include="FormPanels\ResetPassword.ascx" />
+    <Content Include="FormPanels\wucACHGrid2.ascx" />
+    <Content Include="FormPanels\wucACHRecurringGrid2.ascx" />
+    <Content Include="FormPanels\wucACHReturnGrid2.ascx" />
+    <Content Include="FormPanels\wucAddEditInventoryItems.ascx" />
+    <Content Include="FormPanels\wucAddEditInvoice.ascx" />
+    <Content Include="FormPanels\wucAddUsers.ascx" />
+    <Content Include="FormPanels\wucAlertsnCategories.ascx" />
+    <Content Include="FormPanels\wucBatches.ascx" />
+    <Content Include="FormPanels\FraudXP\wucBinCountryBlock.ascx" />
+    <Content Include="FormPanels\FraudXP\wucCardNumberBlocking.ascx" />
+    <Content Include="FormPanels\wucCCGrid2.ascx" />
+    <Content Include="FormPanels\wucCCGridHistory.ascx" />
+    <Content Include="FormPanels\wucCCRecurringGrid2.ascx" />
+    <Content Include="FormPanels\wucChangeLogs.ascx" />
+    <Content Include="FormPanels\wucConfirmPayment.ascx" />
+    <Content Include="FormPanels\wucContacts.ascx" />
+    <Content Include="FormPanels\wucCustomers.ascx" />
+    <Content Include="FormPanels\wucDeviceBlocking.ascx" />
+    <Content Include="FormPanels\wucEmail.ascx" />
+    <Content Include="FormPanels\wucFooter.ascx" />
+    <Content Include="FormPanels\wucGridLineItems.ascx" />
+    <Content Include="FormPanels\wucInvoices.ascx" />
+    <Content Include="FormPanels\wucIPBlocking.ascx" />
+    <Content Include="FormPanels\wucIPCountryBlock.ascx" />
+    <Content Include="FormPanels\wucMainMenu.ascx" />
+    <Content Include="FormPanels\wucMerchants.ascx" />
+    <Content Include="FormPanels\wucMeritusAlerts.ascx" />
+    <Content Include="FormPanels\wucMeritusNews.ascx" />
+    <Content Include="FormPanels\wucMessage.ascx" />
+    <Content Include="FormPanels\wucNav.ascx" />
+    <Content Include="FormPanels\wucOpenACHBatch.ascx" />
+    <Content Include="FormPanels\wucOpenCCBatch.ascx" />
+    <Content Include="FormPanels\wucProfileContact.ascx" />
+    <Content Include="FormPanels\wucReturnACHReadOnly.ascx" />
+    <Content Include="FormPanels\wucScheduleSimple.ascx" />
+    <Content Include="FormPanels\wucSelectInventoryItems.ascx" />
+    <Content Include="FormPanels\wucShedule.ascx" />
+    <Content Include="FormPanels\wucTicket.ascx" />
+    <Content Include="FormPanels\wucTopNavigationNotLoggedIn.ascx" />
+    <Content Include="FormPanels\wucTransaction.ascx" />
+    <Content Include="FormPanels\wucTransactionACH.ascx" />
+    <Content Include="FormPanels\wucTransactionACHReadOnly.ascx" />
+    <Content Include="FormPanels\wucTransactionACHRecurringReadOnly.ascx" />
+    <Content Include="FormPanels\wucTransactionCCRecurringReadOnly.ascx" />
+    <Content Include="FormPanels\wucTransactionCredit.ascx" />
+    <Content Include="FormPanels\wucTransactionPreset.ascx" />
+    <Content Include="FormPanels\wucTransactionRecurring.ascx" />
+    <Content Include="FormPanels\wucTransactionSale.ascx" />
+    <Content Include="FormPanels\wucTransLevelDataGrid.ascx" />
+    <Content Include="FormPanels\wucWelcome.ascx" />
+    <Content Include="FormProfile\frmACHGuardFilters.aspx" />
+    <Content Include="FormProfile\frmLevelDataOptions.aspx" />
+    <Content Include="FormReports\frmAUSummaryReport.aspx" />
+    <Content Include="FormReports\frmAUActivityReport.aspx" />
+    <Content Include="FormReports\frmAUTokenDetails.aspx" />
+    <Content Include="FormReports\frmRefundReversal.aspx" />
+    <Content Include="FormTransaction\frmAddLevelData.aspx" />
+    <Content Include="FormProfile\frmBillRetry.aspx" />
+    <Content Include="FormProfile\frmAddEditInventoryItems.aspx" />
+    <Content Include="FormProfile\frmAddEditInvoice.aspx" />
+    <Content Include="FormProfile\frmAddUser.aspx" />
+    <Content Include="FormProfile\frmAddUserCorp.aspx" />
+    <Content Include="FormProfile\frmAdvancedFilters.aspx" />
+    <Content Include="FormProfile\frmBasicFilters.aspx" />
+    <Content Include="FormProfile\frmBatchUpload.aspx" />
+    <Content Include="FormProfile\frmChangePassword.aspx" />
+    <Content Include="FormProfile\frmChangePasswordNotification.aspx" />
+    <Content Include="FormProfile\frmCustomers.aspx" />
+    <Content Include="FormProfile\frmDeviceReputation.aspx" />
+    <Content Include="FormProfile\frmForgotPassword.aspx" />
+    <Content Include="FormProfile\frmFraudXPFees.aspx" />
+    <Content Include="FormProfile\frmFraudXPFeesConfirm.aspx" />
+    <Content Include="FormProfile\frmGatewayOptions.aspx" />
+    <Content Include="FormProfile\frmInventory.aspx" />
+    <Content Include="FormProfile\frmInventoryItems.aspx" />
+    <Content Include="FormProfile\frmInvoices.aspx" />
+    <Content Include="FormProfile\frmIPGeolocation.aspx" />
+    <Content Include="FormProfile\frmMerchantAlerts.aspx" />
+    <Content Include="FormProfile\frmProfile.aspx" />
+    <Content Include="FormProfile\frmQuickBooks.aspx" />
+    <Content Include="FormProfile\frmReceiptOptions.aspx" />
+    <Content Include="FormProfile\frmReportBS.aspx" />
+    <Content Include="FormProfile\frmReportRL.aspx" />
+    <Content Include="FormProfile\frmReportTD.aspx" />
+    <Content Include="FormProfile\frmRiskSettings.aspx" />
+    <Content Include="FormProfile\frmRulesEngine.aspx" />
+    <Content Include="FormProfile\frmSelectMerchant.aspx" />
+    <Content Include="FormProfile\frmWebHostPreview.aspx" />
+    <Content Include="FormReports\frmAchCorrections.aspx" />
+    <Content Include="FormReports\frmAchJournal.aspx" />
+    <Content Include="FormReports\frmAchRefund.aspx" />
+    <Content Include="FormReports\frmAchResubmit.aspx" />
+    <Content Include="FormReports\frmAchReturns.aspx" />
+    <Content Include="FormReports\frmACHSummary.aspx" />
+    <Content Include="FormReports\frmBatchSummary.aspx" />
+    <Content Include="FormReports\frmBatchTransaction.aspx" />
+    <Content Include="FormReports\frmBatchTransactionCC.aspx" />
+    <Content Include="FormReports\frmCapture.aspx" />
+    <Content Include="FormReports\frmChangeLogs.aspx" />
+    <Content Include="FormReports\frmCustomerBalance.aspx" />
+    <Content Include="FormReports\frmDeclineRecyclerSummary.aspx" />
+    <Content Include="FormReports\frmDeclineSummary.aspx" />
+    <Content Include="FormReports\frmFraudXPSummary.aspx" />
+    <Content Include="FormReports\frmRecurringDetail.aspx" />
+    <Content Include="FormReports\frmRecurringExpiringCards.aspx" />
+    <Content Include="FormReports\frmRefund.aspx" />
+    <Content Include="FormReports\frmReports.aspx" />
+    <Content Include="FormReports\frmReturnList.aspx" />
+    <Content Include="FormReports\frmStatement.aspx" />
+    <Content Include="FormReports\frmStatusSummary.aspx" />
+    <Content Include="FormReports\frmTransactionDetail.aspx" />
+    <Content Include="FormReports\frmTransactionDetail2.aspx" />
+    <Content Include="FormReports\igwgHeader.jpg" />
+    <Content Include="FormTickets\frmTicketDetail.aspx" />
+    <Content Include="FormTickets\frmTicketSearch.aspx" />
+    <Content Include="FormTransaction\frmAchReceipt.aspx" />
+    <Content Include="FormTransaction\frmCCReceipt.aspx" />
+    <Content Include="FormTransaction\frmCCReceiptV2.aspx" />
+    <Content Include="FormTransaction\frmCheck21.aspx" />
+    <Content Include="FormTransaction\frmLevelDataTrans.aspx" />
+    <Content Include="FormTransaction\frmPostAuth.aspx" />
+    <Content Include="FormTransaction\frmReview.aspx" />
+    <Content Include="ImagePipe.aspx" />
+    <Content Include="Images\Amex.png" />
+    <Content Include="Images\attachment.png" />
+    <Content Include="Images\blank_banner.png" />
+    <Content Include="Images\CBMSPLUSBanner.jpg" />
+    <Content Include="Images\CBMSPXP2.jpg" />
+    <Content Include="Images\Disc.png" />
+    <Content Include="Images\FraudXP_banner_4.png" />
+    <Content Include="Images\icon_email.png" />
+    <Content Include="Images\KortLogo.png" />
+    <Content Include="Images\KortWhiteLogo.png" />
+    <Content Include="Images\kort_icon_email.png" />
+    <Content Include="Images\MC.gif" />
+    <Content Include="Images\MC.png" />
+    <Content Include="Images\Payment XP Slide.png" />
+    <Content Include="Images\PaymentXPThanksgiving.png" />
+    <Content Include="Images\PaymentXP_winter_900x90gold.png" />
+    <Content Include="Images\PaySafeCommonLogo.png" />
+    <Content Include="Images\PaySafeLogo.png" />
+    <Content Include="Images\PaysafeLogo_New.PNG" />
+    <Content Include="Images\PaysafeWhiteLogo.png" />
+    <Content Include="Images\pic1.jpg" />
+    <Content Include="Images\pic2.jpg" />
+    <Content Include="Images\pic3.jpg" />
+    <Content Include="Images\plus.JPG" />
+    <Content Include="Images\proceed.gif" />
+    <Content Include="Images\products_nav.gif" />
+    <Content Include="Images\products_nav2.gif" />
+    <Content Include="Images\slider_on_off_small.png" />
+    <Content Include="Images\Update-XP-Animated-Banner-662x122-PXP.gif" />
+    <Content Include="Images\Visa-Mastercard-ClaimBanner.png" />
+    <Content Include="Images\Visa.png" />
+    <Content Include="img\glyphicons-halflings-white.png" />
+    <Content Include="img\glyphicons-halflings.png" />
+    <Content Include="jquery-1.3.2.min.js" />
+    <Content Include="js\AUAccountHistoryPopover.js" />
+    <Content Include="js\bootstrap.js" />
+    <Content Include="js\bootstrap.min.3.3.7.js" />
+    <Content Include="js\bootstrap.min.js" />
+    <Content Include="js\EventTracker.js" />
+    <Content Include="js\jquery-3.7.1.min.js" />
+    <Content Include="js\jquery-migrate-3.4.0.min.js" />
+    <Content Include="js\jquery.cookie.js" />
+    <Content Include="js\MPSAddressAutoComplete.js" />
+    <Content Include="js\PaysafePXP.js" />
+    <Content Include="NotLoggedIn\frmMcAllisterPrivacyPolicy.aspx" />
+    <Content Include="NotLoggedIn\frmMcAllisterTermsOfUse.aspx" />
+    <Content Include="NotLoggedIn\frmBlueDogPrivacyPolicy.aspx" />
+    <Content Include="NotLoggedIn\frmBlueDogTermsOfUse.aspx" />
+    <Content Include="NotLoggedIn\frmAmcardPrivacyPolicy.aspx" />
+    <Content Include="NotLoggedIn\frmAmcardTermsOfUse.aspx" />
+    <Content Include="NotLoggedIn\frmLoadLogo.aspx" />
+    <Content Include="FormTransaction\frmPostBlindCredit.aspx" />
+    <Content Include="FormTransaction\frmPostCredit.aspx" />
+    <Content Include="FormTransaction\frmPostRecurring.aspx" />
+    <Content Include="FormTransaction\frmPostSale.aspx" />
+    <Content Include="FormTransaction\frmRecurringAchReceipt.aspx" />
+    <Content Include="FormTransaction\frmRecurringCCReceipt.aspx" />
+    <Content Include="FormTransaction\frmResponse.aspx" />
+    <Content Include="NotLoggedIn\frmSignature.aspx" />
+    <Content Include="FormTransaction\frmVoidTransaction.aspx" />
+    <Content Include="frmError.aspx" />
+    <Content Include="frmErrorNoAccess.aspx" />
+    <Content Include="frmLogin.aspx" />
+    <Content Include="frmNoAccess.aspx" />
+    <Content Include="frmSplash.aspx" />
+    <Content Include="GetPassword.aspx" />
+    <Content Include="Global.asax" />
+    <Content Include="ig_res\Default\ig_calendar.css" />
+    <Content Include="ig_res\Default\ig_calendarview.css" />
+    <Content Include="ig_res\Default\ig_captcha.css" />
+    <Content Include="ig_res\Default\ig_combo.css" />
+    <Content Include="ig_res\Default\ig_dataGrid.css" />
+    <Content Include="ig_res\Default\ig_datatree.css" />
+    <Content Include="ig_res\Default\ig_datechooser.css" />
+    <Content Include="ig_res\Default\ig_dayview.css" />
+    <Content Include="ig_res\Default\ig_dialogwindow.css" />
+    <Content Include="ig_res\Default\ig_grid.css" />
+    <Content Include="ig_res\Default\ig_grid_opt.css" />
+    <Content Include="ig_res\Default\ig_imageViewer.css" />
+    <Content Include="ig_res\Default\ig_listbar.css" />
+    <Content Include="ig_res\Default\ig_menu.css" />
+    <Content Include="ig_res\Default\ig_monthview.css" />
+    <Content Include="ig_res\Default\ig_navbar.css" />
+    <Content Include="ig_res\Default\ig_panel.css" />
+    <Content Include="ig_res\Default\ig_shared.css" />
+    <Content Include="ig_res\Default\ig_slider.css" />
+    <Content Include="ig_res\Default\ig_spellCheckerDialog.css" />
+    <Content Include="ig_res\Default\ig_splitter.css" />
+    <Content Include="ig_res\Default\ig_tab.css" />
+    <Content Include="ig_res\Default\ig_textedit.css" />
+    <Content Include="ig_res\Default\ig_texteditor.css" />
+    <Content Include="ig_res\Default\ig_toolbar.css" />
+    <Content Include="ig_res\Default\ig_tree.css" />
+    <Content Include="ig_res\Default\ig_webtab.css" />
+    <Content Include="ig_res\Default\ig_weekview.css" />
+    <Content Include="ig_res\Default\images\add_disabled.gif" />
+    <Content Include="ig_res\Default\images\add_down.gif" />
+    <Content Include="ig_res\Default\images\add_hover.gif" />
+    <Content Include="ig_res\Default\images\add_up.gif" />
+    <Content Include="ig_res\Default\images\buttonBG.png" />
+    <Content Include="ig_res\Default\images\button_bg.jpg" />
+    <Content Include="ig_res\Default\images\button_officeBlue.gif" />
+    <Content Include="ig_res\Default\images\button_officeBlue.png" />
+    <Content Include="ig_res\Default\images\button_silver.gif" />
+    <Content Include="ig_res\Default\images\Caption_bg.jpg" />
+    <Content Include="ig_res\Default\images\dayheader.jpg" />
+    <Content Include="ig_res\Default\images\day_header.jpg" />
+    <Content Include="ig_res\Default\images\day_header1.gif" />
+    <Content Include="ig_res\Default\images\day_header_active.jpg" />
+    <Content Include="ig_res\Default\images\del_disabled.gif" />
+    <Content Include="ig_res\Default\images\del_down.gif" />
+    <Content Include="ig_res\Default\images\del_hover.gif" />
+    <Content Include="ig_res\Default\images\del_up.gif" />
+    <Content Include="ig_res\Default\images\downarrows_white.gif" />
+    <Content Include="ig_res\Default\images\end_disabled.gif" />
+    <Content Include="ig_res\Default\images\end_down.gif" />
+    <Content Include="ig_res\Default\images\end_hover.gif" />
+    <Content Include="ig_res\Default\images\end_up.gif" />
+    <Content Include="ig_res\Default\images\ff_disabled.gif" />
+    <Content Include="ig_res\Default\images\ff_down.gif" />
+    <Content Include="ig_res\Default\images\ff_hover.gif" />
+    <Content Include="ig_res\Default\images\ff_up.gif" />
+    <Content Include="ig_res\Default\images\groupbyHeader.gif" />
+    <Content Include="ig_res\Default\images\header.gif" />
+    <Content Include="ig_res\Default\images\header_hover.gif" />
+    <Content Include="ig_res\Default\images\igc_AudioButton.gif" />
+    <Content Include="ig_res\Default\images\igc_RefreshButton.gif" />
+    <Content Include="ig_res\Default\images\igdt_Blank.gif" />
+    <Content Include="ig_res\Default\images\igdt_First.gif" />
+    <Content Include="ig_res\Default\images\igdt_FirstMinus.gif" />
+    <Content Include="ig_res\Default\images\igdt_FirstPlus.gif" />
+    <Content Include="ig_res\Default\images\igdt_folder.gif" />
+    <Content Include="ig_res\Default\images\igdt_folder_open.gif" />
+    <Content Include="ig_res\Default\images\igdt_Last.gif" />
+    <Content Include="ig_res\Default\images\igdt_LastMinus.gif" />
+    <Content Include="ig_res\Default\images\igdt_LastPlus.gif" />
+    <Content Include="ig_res\Default\images\igdt_Leaf.gif" />
+    <Content Include="ig_res\Default\images\igdt_Line.gif" />
+    <Content Include="ig_res\Default\images\igdt_Middle.gif" />
+    <Content Include="ig_res\Default\images\igdt_MiddleMinus.gif" />
+    <Content Include="ig_res\Default\images\igdt_MiddlePlus.gif" />
+    <Content Include="ig_res\Default\images\igdt_Minus.gif" />
+    <Content Include="ig_res\Default\images\igdt_Plus.gif" />
+    <Content Include="ig_res\Default\images\igdt_Single.gif" />
+    <Content Include="ig_res\Default\images\igdt_SingleMinus.gif" />
+    <Content Include="ig_res\Default\images\igdt_SinglePlus.gif" />
+    <Content Include="ig_res\Default\images\igdw_BodyCornerBottomLeft.gif" />
+    <Content Include="ig_res\Default\images\igdw_BodyCornerBottomRight.gif" />
+    <Content Include="ig_res\Default\images\igdw_BodyCornerTopLeft.gif" />
+    <Content Include="ig_res\Default\images\igdw_BodyCornerTopRight.gif" />
+    <Content Include="ig_res\Default\images\igdw_BodyEdgeBottom.gif" />
+    <Content Include="ig_res\Default\images\igdw_BodyEdgeTop.gif" />
+    <Content Include="ig_res\Default\images\igdw_Bottom.gif" />
+    <Content Include="ig_res\Default\images\igdw_BottomLeft.gif" />
+    <Content Include="ig_res\Default\images\igdw_BottomRight.gif" />
+    <Content Include="ig_res\Default\images\igdw_Close.gif" />
+    <Content Include="ig_res\Default\images\igdw_CloseHover.gif" />
+    <Content Include="ig_res\Default\images\igdw_CloseMouseDown.gif" />
+    <Content Include="ig_res\Default\images\igdw_EdgeLeft.gif" />
+    <Content Include="ig_res\Default\images\igdw_EdgeRight.gif" />
+    <Content Include="ig_res\Default\images\igdw_HeaderContent.gif" />
+    <Content Include="ig_res\Default\images\igdw_HeaderCornerLeft.gif" />
+    <Content Include="ig_res\Default\images\igdw_HeaderCornerRight.gif" />
+    <Content Include="ig_res\Default\images\igdw_Maximize.gif" />
+    <Content Include="ig_res\Default\images\igdw_MaximizeHover.gif" />
+    <Content Include="ig_res\Default\images\igdw_MaximizeMouseDown.gif" />
+    <Content Include="ig_res\Default\images\igdw_Minimize.gif" />
+    <Content Include="ig_res\Default\images\igdw_MinimizeHover.gif" />
+    <Content Include="ig_res\Default\images\igdw_MinimizeMouseDown.gif" />
+    <Content Include="ig_res\Default\images\igdw_Pin.gif" />
+    <Content Include="ig_res\Default\images\igdw_PinHover.gif" />
+    <Content Include="ig_res\Default\images\igdw_PinMouseDown.gif" />
+    <Content Include="ig_res\Default\images\igdw_ResizingHandle.gif" />
+    <Content Include="ig_res\Default\images\igdw_Restore.gif" />
+    <Content Include="ig_res\Default\images\igdw_RestoreHover.gif" />
+    <Content Include="ig_res\Default\images\igdw_RestoreMouseDown.gif" />
+    <Content Include="ig_res\Default\images\igdw_top.gif" />
+    <Content Include="ig_res\Default\images\igdw_topHidden.gif" />
+    <Content Include="ig_res\Default\images\igdw_TopLeft.gif" />
+    <Content Include="ig_res\Default\images\igdw_TopLeftHidden.gif" />
+    <Content Include="ig_res\Default\images\igdw_TopRight.gif" />
+    <Content Include="ig_res\Default\images\igdw_TopRightHidden.gif" />
+    <Content Include="ig_res\Default\images\igdw_Unpin.gif" />
+    <Content Include="ig_res\Default\images\igdw_UnpinHover.gif" />
+    <Content Include="ig_res\Default\images\igdw_UnpinMouseDown.gif" />
+    <Content Include="ig_res\Default\images\igg_header.gif" />
+    <Content Include="ig_res\Default\images\igg_Selected.gif" />
+    <Content Include="ig_res\Default\images\igg_sortAsc.gif" />
+    <Content Include="ig_res\Default\images\igg_sortDesc.gif" />
+    <Content Include="ig_res\Default\images\igiv_CornerBottomLeft.gif" />
+    <Content Include="ig_res\Default\images\igiv_CornerBottomLeft_Vert.gif" />
+    <Content Include="ig_res\Default\images\igiv_CornerBottomRight.gif" />
+    <Content Include="ig_res\Default\images\igiv_CornerBottomRight_Vert.gif" />
+    <Content Include="ig_res\Default\images\igiv_CornerTopLeft.gif" />
+    <Content Include="ig_res\Default\images\igiv_CornerTopLeft_Vert.gif" />
+    <Content Include="ig_res\Default\images\igiv_CornerTopRight.gif" />
+    <Content Include="ig_res\Default\images\igiv_CornerTopRight_Vert.gif" />
+    <Content Include="ig_res\Default\images\igiv_EdgeBottom.gif" />
+    <Content Include="ig_res\Default\images\igiv_EdgeBottom_Vert.gif" />
+    <Content Include="ig_res\Default\images\igiv_EdgeLeft.gif" />
+    <Content Include="ig_res\Default\images\igiv_EdgeLeft_Vert.gif" />
+    <Content Include="ig_res\Default\images\igiv_EdgeRight.gif" />
+    <Content Include="ig_res\Default\images\igiv_EdgeRight_Vert.gif" />
+    <Content Include="ig_res\Default\images\igiv_EdgeTop.gif" />
+    <Content Include="ig_res\Default\images\igiv_EdgeTop_Vert.gif" />
+    <Content Include="ig_res\Default\images\igiv_H_NextButton.png" />
+    <Content Include="ig_res\Default\images\igiv_H_NextButtonDisabled.png" />
+    <Content Include="ig_res\Default\images\igiv_H_NextButtonHover.png" />
+    <Content Include="ig_res\Default\images\igiv_H_NextButtonPressed.png" />
+    <Content Include="ig_res\Default\images\igiv_H_PrevButton.png" />
+    <Content Include="ig_res\Default\images\igiv_H_PrevButtonDisabled.png" />
+    <Content Include="ig_res\Default\images\igiv_H_PrevButtonHover.png" />
+    <Content Include="ig_res\Default\images\igiv_H_PrevButtonPressed.png" />
+    <Content Include="ig_res\Default\images\igiv_V_NextButton.png" />
+    <Content Include="ig_res\Default\images\igiv_V_NextButtonDisabled.png" />
+    <Content Include="ig_res\Default\images\igiv_V_NextButtonHover.png" />
+    <Content Include="ig_res\Default\images\igiv_V_NextButtonPressed.png" />
+    <Content Include="ig_res\Default\images\igiv_V_PNextButtonPressed.png" />
+    <Content Include="ig_res\Default\images\igiv_V_PrevButton.png" />
+    <Content Include="ig_res\Default\images\igiv_V_PrevButtonDisabled.png" />
+    <Content Include="ig_res\Default\images\igiv_V_PrevButtonHover.png" />
+    <Content Include="ig_res\Default\images\igiv_V_PrevButtonPressed.png" />
+    <Content Include="ig_res\Default\images\igpnl_dwn.gif" />
+    <Content Include="ig_res\Default\images\igpnl_up.gif" />
+    <Content Include="ig_res\Default\images\igsch_xpbluedn.gif" />
+    <Content Include="ig_res\Default\images\igsch_xpblueup.gif" />
+    <Content Include="ig_res\Default\images\igsli_MinusDisableH.gif" />
+    <Content Include="ig_res\Default\images\igsli_MinusDisableV.gif" />
+    <Content Include="ig_res\Default\images\igsli_MinusH.gif" />
+    <Content Include="ig_res\Default\images\igsli_MinusHoverH.gif" />
+    <Content Include="ig_res\Default\images\igsli_MinusHoverV.gif" />
+    <Content Include="ig_res\Default\images\igsli_MinusPressH.gif" />
+    <Content Include="ig_res\Default\images\igsli_MinusPressV.gif" />
+    <Content Include="ig_res\Default\images\igsli_MinusV.gif" />
+    <Content Include="ig_res\Default\images\igsli_PlusDisableH.gif" />
+    <Content Include="ig_res\Default\images\igsli_PlusDisableV.gif" />
+    <Content Include="ig_res\Default\images\igsli_PlusH.gif" />
+    <Content Include="ig_res\Default\images\igsli_PlusHoverH.gif" />
+    <Content Include="ig_res\Default\images\igsli_PlusHoverV.gif" />
+    <Content Include="ig_res\Default\images\igsli_PlusPressH.gif" />
+    <Content Include="ig_res\Default\images\igsli_PlusPressV.gif" />
+    <Content Include="ig_res\Default\images\igsli_PlusV.gif" />
+    <Content Include="ig_res\Default\images\igsli_ThumbFocusH.gif" />
+    <Content Include="ig_res\Default\images\igsli_ThumbFocusV.gif" />
+    <Content Include="ig_res\Default\images\igsli_ThumbH.gif" />
+    <Content Include="ig_res\Default\images\igsli_ThumbHoverH.gif" />
+    <Content Include="ig_res\Default\images\igsli_ThumbHoverV.gif" />
+    <Content Include="ig_res\Default\images\igsli_ThumbPressH.gif" />
+    <Content Include="ig_res\Default\images\igsli_ThumbPressV.gif" />
+    <Content Include="ig_res\Default\images\igsli_ThumbV.gif" />
+    <Content Include="ig_res\Default\images\igspl_CollapseDown.gif" />
+    <Content Include="ig_res\Default\images\igspl_CollapseDownHover.gif" />
+    <Content Include="ig_res\Default\images\igspl_CollapseLeft.gif" />
+    <Content Include="ig_res\Default\images\igspl_CollapseLeftHover.gif" />
+    <Content Include="ig_res\Default\images\igspl_CollapseRight.gif" />
+    <Content Include="ig_res\Default\images\igspl_CollapseRightHover.gif" />
+    <Content Include="ig_res\Default\images\igspl_CollapseUp.gif" />
+    <Content Include="ig_res\Default\images\igspl_CollapseUpHover.gif" />
+    <Content Include="ig_res\Default\images\igspl_ExpandDown.gif" />
+    <Content Include="ig_res\Default\images\igspl_ExpandDownHover.gif" />
+    <Content Include="ig_res\Default\images\igspl_ExpandLeft.gif" />
+    <Content Include="ig_res\Default\images\igspl_ExpandLeftHover.gif" />
+    <Content Include="ig_res\Default\images\igspl_ExpandRight.gif" />
+    <Content Include="ig_res\Default\images\igspl_ExpandRightHover.gif" />
+    <Content Include="ig_res\Default\images\igspl_ExpandUp.gif" />
+    <Content Include="ig_res\Default\images\igspl_ExpandUpHover.gif" />
+    <Content Include="ig_res\Default\images\igspl_splitHoriz.gif" />
+    <Content Include="ig_res\Default\images\igspl_splitHorizHover.gif" />
+    <Content Include="ig_res\Default\images\igspl_splitHorizPressed.gif" />
+    <Content Include="ig_res\Default\images\igspl_splitVerPressed.gif" />
+    <Content Include="ig_res\Default\images\igspl_splitVert.gif" />
+    <Content Include="ig_res\Default\images\igspl_splitVertHover.gif" />
+    <Content Include="ig_res\Default\images\igspl_splitVertPressed.gif" />
+    <Content Include="ig_res\Default\images\igwt_tab_hover.jpg" />
+    <Content Include="ig_res\Default\images\igwt_tab_normal.jpg" />
+    <Content Include="ig_res\Default\images\igwt_tab_selected.jpg" />
+    <Content Include="ig_res\Default\images\ig_ajaxIndicator.gif" />
+    <Content Include="ig_res\Default\images\ig_cal_next.gif" />
+    <Content Include="ig_res\Default\images\ig_cal_prev.gif" />
+    <Content Include="ig_res\Default\images\ig_cmboDown1.png" />
+    <Content Include="ig_res\Default\images\ig_cmboDown2.png" />
+    <Content Include="ig_res\Default\images\ig_cmboDownXP1.png" />
+    <Content Include="ig_res\Default\images\ig_cmboDownXP2.png" />
+    <Content Include="ig_res\Default\images\ig_edit_0.gif" />
+    <Content Include="ig_res\Default\images\ig_edit_01.gif" />
+    <Content Include="ig_res\Default\images\ig_edit_1.gif" />
+    <Content Include="ig_res\Default\images\ig_edit_11.gif" />
+    <Content Include="ig_res\Default\images\ig_edit_2.gif" />
+    <Content Include="ig_res\Default\images\ig_edit_21.gif" />
+    <Content Include="ig_res\Default\images\ig_menutri.gif" />
+    <Content Include="ig_res\Default\images\ig_menu_scrolldown.gif" />
+    <Content Include="ig_res\Default\images\ig_menu_scrolldown_disabled.gif" />
+    <Content Include="ig_res\Default\images\ig_menu_scrollup.gif" />
+    <Content Include="ig_res\Default\images\ig_menu_scrollup_disabled.gif" />
+    <Content Include="ig_res\Default\images\ig_progressIndicator.gif" />
+    <Content Include="ig_res\Default\images\ig_sched_next.gif" />
+    <Content Include="ig_res\Default\images\ig_sched_prev.gif" />
+    <Content Include="ig_res\Default\images\ig_sched_recurrence.gif" />
+    <Content Include="ig_res\Default\images\ig_sched_reminder.gif" />
+    <Content Include="ig_res\Default\images\ig_sched_variance.gif" />
+    <Content Include="ig_res\Default\images\ig_tab_BottomHover.gif" />
+    <Content Include="ig_res\Default\images\ig_tab_BottomNormal.gif" />
+    <Content Include="ig_res\Default\images\ig_tab_BottomSelected.gif" />
+    <Content Include="ig_res\Default\images\ig_tab_scroll0.gif" />
+    <Content Include="ig_res\Default\images\ig_tab_scroll1.gif" />
+    <Content Include="ig_res\Default\images\ig_tab_scroll2.gif" />
+    <Content Include="ig_res\Default\images\ig_tab_scroll3.gif" />
+    <Content Include="ig_res\Default\images\ig_tab_scrollXP0.gif" />
+    <Content Include="ig_res\Default\images\ig_tab_scrollXP1.gif" />
+    <Content Include="ig_res\Default\images\ig_tab_scrollXP2.gif" />
+    <Content Include="ig_res\Default\images\ig_tab_scrollXP3.gif" />
+    <Content Include="ig_res\Default\images\ig_tab_TopHover.gif" />
+    <Content Include="ig_res\Default\images\ig_tab_TopNormal.gif" />
+    <Content Include="ig_res\Default\images\ig_tab_TopSelected.gif" />
+    <Content Include="ig_res\Default\images\ig_tblBlank.gif" />
+    <Content Include="ig_res\Default\images\ig_tblFilter.gif" />
+    <Content Include="ig_res\Default\images\ig_tblFilterApplied.gif" />
+    <Content Include="ig_res\Default\images\ig_tblFilterContains.png" />
+    <Content Include="ig_res\Default\images\ig_tblFilterDoesNotContain.png" />
+    <Content Include="ig_res\Default\images\ig_tblFilterDoesNotEndWith.png" />
+    <Content Include="ig_res\Default\images\ig_tblFilterDoesNotMatch.png" />
+    <Content Include="ig_res\Default\images\ig_tblFilterDoesNotMatch2.png" />
+    <Content Include="ig_res\Default\images\ig_tblFilterDoesNotStartWith.png" />
+    <Content Include="ig_res\Default\images\ig_tblFilterEndsWith.png" />
+    <Content Include="ig_res\Default\images\ig_tblFilterEqual.png" />
+    <Content Include="ig_res\Default\images\ig_tblFilterGreaterThan.png" />
+    <Content Include="ig_res\Default\images\ig_tblFilterGreaterThanOrEqualTo.png" />
+    <Content Include="ig_res\Default\images\ig_tblFilterLessThan.png" />
+    <Content Include="ig_res\Default\images\ig_tblFilterLessThanOrEqualTo.png" />
+    <Content Include="ig_res\Default\images\ig_tblFilterLike.png" />
+    <Content Include="ig_res\Default\images\ig_tblFilterMatch.png" />
+    <Content Include="ig_res\Default\images\ig_tblFilterMatch2.png" />
+    <Content Include="ig_res\Default\images\ig_tblFilterNotEqual.png" />
+    <Content Include="ig_res\Default\images\ig_tblFilterNotLike.png" />
+    <Content Include="ig_res\Default\images\ig_tblFilterStartsWith.png" />
+    <Content Include="ig_res\Default\images\ig_tblFixedOff.gif" />
+    <Content Include="ig_res\Default\images\ig_tblFixedOn.gif" />
+    <Content Include="ig_res\Default\images\ig_tblGroupBy.gif" />
+    <Content Include="ig_res\Default\images\ig_tblMinus.gif" />
+    <Content Include="ig_res\Default\images\ig_tblNewrow.gif" />
+    <Content Include="ig_res\Default\images\ig_tblPimgDn.gif" />
+    <Content Include="ig_res\Default\images\ig_tblPimgUp.gif" />
+    <Content Include="ig_res\Default\images\ig_tblPlus.gif" />
+    <Content Include="ig_res\Default\images\ig_tblSortAsc.gif" />
+    <Content Include="ig_res\Default\images\ig_tblSortDesc.gif" />
+    <Content Include="ig_res\Default\images\ig_tblTri.gif" />
+    <Content Include="ig_res\Default\images\ig_treeBlack_box.gif" />
+    <Content Include="ig_res\Default\images\ig_treeDownArrow.gif" />
+    <Content Include="ig_res\Default\images\ig_treeF.gif" />
+    <Content Include="ig_res\Default\images\ig_treeFminus.gif" />
+    <Content Include="ig_res\Default\images\ig_treeFplus.gif" />
+    <Content Include="ig_res\Default\images\ig_treeI.gif" />
+    <Content Include="ig_res\Default\images\ig_treeL.gif" />
+    <Content Include="ig_res\Default\images\ig_treeLminus.gif" />
+    <Content Include="ig_res\Default\images\ig_treeLplus.gif" />
+    <Content Include="ig_res\Default\images\ig_treeMinus.gif" />
+    <Content Include="ig_res\Default\images\ig_treeMinus2.gif" />
+    <Content Include="ig_res\Default\images\ig_treeMminus.gif" />
+    <Content Include="ig_res\Default\images\ig_treeMplus.gif" />
+    <Content Include="ig_res\Default\images\ig_treeMsdn_minus.gif" />
+    <Content Include="ig_res\Default\images\ig_treeMsdn_plus.gif" />
+    <Content Include="ig_res\Default\images\ig_treeOminus.gif" />
+    <Content Include="ig_res\Default\images\ig_treeOplus.gif" />
+    <Content Include="ig_res\Default\images\ig_treePlus.gif" />
+    <Content Include="ig_res\Default\images\ig_treePlus2.gif" />
+    <Content Include="ig_res\Default\images\ig_treeRightArrow.gif" />
+    <Content Include="ig_res\Default\images\ig_treeS.gif" />
+    <Content Include="ig_res\Default\images\ig_treeT.gif" />
+    <Content Include="ig_res\Default\images\ig_treeTri.gif" />
+    <Content Include="ig_res\Default\images\ig_treeUpArrow.gif" />
+    <Content Include="ig_res\Default\images\ig_treeWhite.gif" />
+    <Content Include="ig_res\Default\images\ig_treeXPMinus.GIF" />
+    <Content Include="ig_res\Default\images\ig_treeXPPlus.GIF" />
+    <Content Include="ig_res\Default\images\ItemBackground.gif" />
+    <Content Include="ig_res\Default\images\next_disabled.gif" />
+    <Content Include="ig_res\Default\images\next_down.gif" />
+    <Content Include="ig_res\Default\images\next_hover.gif" />
+    <Content Include="ig_res\Default\images\next_up.gif" />
+    <Content Include="ig_res\Default\images\officeBlue.jpg" />
+    <Content Include="ig_res\Default\images\office_grid_header.jpg" />
+    <Content Include="ig_res\Default\images\page_bg.jpg" />
+    <Content Include="ig_res\Default\images\prev_disabled.gif" />
+    <Content Include="ig_res\Default\images\prev_down.gif" />
+    <Content Include="ig_res\Default\images\prev_hover.gif" />
+    <Content Include="ig_res\Default\images\prev_up.gif" />
+    <Content Include="ig_res\Default\images\rew_disabled.gif" />
+    <Content Include="ig_res\Default\images\rew_down.gif" />
+    <Content Include="ig_res\Default\images\rew_hover.gif" />
+    <Content Include="ig_res\Default\images\rew_up.gif" />
+    <Content Include="ig_res\Default\images\start_disabled.gif" />
+    <Content Include="ig_res\Default\images\start_down.gif" />
+    <Content Include="ig_res\Default\images\start_hover.gif" />
+    <Content Include="ig_res\Default\images\start_up.gif" />
+    <Content Include="ig_res\Default\images\submit_disable.gif" />
+    <Content Include="ig_res\Default\images\submit_disabled.gif" />
+    <Content Include="ig_res\Default\images\submit_down.gif" />
+    <Content Include="ig_res\Default\images\submit_hover.gif" />
+    <Content Include="ig_res\Default\images\submit_up.gif" />
+    <Content Include="ig_res\Default\images\tabBG.jpg" />
+    <Content Include="ig_res\Default\images\tabbottom_hover.jpg" />
+    <Content Include="ig_res\Default\images\tabbottom_hover_F.jpg" />
+    <Content Include="ig_res\Default\images\tabbottom_normal.jpg" />
+    <Content Include="ig_res\Default\images\tabbottom_normal_F.jpg" />
+    <Content Include="ig_res\Default\images\tabbottom_selected.jpg" />
+    <Content Include="ig_res\Default\images\tabbottom_selected_f.jpg" />
+    <Content Include="ig_res\Default\images\tabtob_selected_f.jpg" />
+    <Content Include="ig_res\Default\images\tabtop_hover_F.jpg" />
+    <Content Include="ig_res\Default\images\tabtop_normal_F.jpg" />
+    <Content Include="ig_res\Default\images\tab_bottom.gif" />
+    <Content Include="ig_res\Default\images\tab_bottom_f.gif" />
+    <Content Include="ig_res\Default\images\tab_bottom_hover.gif" />
+    <Content Include="ig_res\Default\images\tab_left.gif" />
+    <Content Include="ig_res\Default\images\tab_left_f.gif" />
+    <Content Include="ig_res\Default\images\tab_left_hover.gif" />
+    <Content Include="ig_res\Default\images\tab_left_hover_f.gif" />
+    <Content Include="ig_res\Default\images\tab_left_normal.gif" />
+    <Content Include="ig_res\Default\images\tab_left_normal_f.gif" />
+    <Content Include="ig_res\Default\images\tab_right.gif" />
+    <Content Include="ig_res\Default\images\tab_right_f.gif" />
+    <Content Include="ig_res\Default\images\tab_right_hover.gif" />
+    <Content Include="ig_res\Default\images\tab_right_hover_f.gif" />
+    <Content Include="ig_res\Default\images\tab_right_normal.gif" />
+    <Content Include="ig_res\Default\images\tab_right_normal_f.gif" />
+    <Content Include="ig_res\Default\images\tab_top.gif" />
+    <Content Include="ig_res\Default\images\tab_top_f.gif" />
+    <Content Include="ig_res\Default\images\tab_top_hover.gif" />
+    <Content Include="ig_res\Default\images\uparrows_white.gif" />
+    <Content Include="Images\16_close.gif" />
+    <Content Include="Images\18_crmemail.gif" />
+    <Content Include="Images\ach.gif" />
+    <Content Include="Images\ach2.gif" />
+    <Content Include="Images\achjournal.png" />
+    <Content Include="Images\add2.png" />
+    <Content Include="Images\agent.png" />
+    <Content Include="Images\ajax-loader.gif" />
+    <Content Include="Images\ajax-loader2.gif" />
+    <Content Include="Images\ajax-loader3.gif" />
+    <Content Include="Images\ajax-loader4.gif" />
+    <Content Include="Images\Amex.gif" />
+    <Content Include="Images\arrow-down.gif" />
+    <Content Include="Images\arrow-down2.gif" />
+    <Content Include="Images\arrowbullet.png" />
+    <Content Include="Images\arrow_close.gif" />
+    <Content Include="Images\arrow_down.gif" />
+    <Content Include="Images\arrow_open.gif" />
+    <Content Include="Images\arrow_up.gif" />
+    <Content Include="Images\askusbutton.png" />
+    <Content Include="Images\banner_free.gif" />
+    <Content Include="Images\batch.gif" />
+    <Content Include="Images\bg-interior-tile-drk.jpg" />
+    <Content Include="Images\bg-interior-tile-drk2.jpg" />
+    <Content Include="Images\bg.gif" />
+    <Content Include="Images\bg_footer.jpg" />
+    <Content Include="Images\bg_footer2.jpg" />
+    <Content Include="Images\bg_search.png" />
+    <Content Include="Images\bkg_collapse.gif" />
+    <Content Include="Images\bkg_rating.gif" />
+    <Content Include="Images\blindcredit.png" />
+    <Content Include="Images\bot-2.jpg" />
+    <Content Include="Images\btn_edit.gif" />
+    <Content Include="Images\btn_newsletter.gif" />
+    <Content Include="Images\btn_remove.gif" />
+    <Content Include="Images\btn_report_bg.gif" />
+    <Content Include="Images\btn_search.gif" />
+    <Content Include="Images\btn_search_bg.gif" />
+    <Content Include="Images\btn_show-all_bg.gif" />
+    <Content Include="Images\btn_trash.gif" />
+    <Content Include="Images\btn_window_close.gif" />
+    <Content Include="Images\button.gif" />
+    <Content Include="Images\buttonbackground.gif" />
+    <Content Include="Images\button_submit_blue.gif" />
+    <Content Include="Images\b_arr.gif" />
+    <Content Include="Images\calendar.gif" />
+    <Content Include="Images\calendar2.gif" />
+    <Content Include="Images\Calendar_scheduleHS.png" />
+    <Content Include="Images\Cancel.jpg" />
+    <Content Include="Images\cancel.png" />
+    <Content Include="Images\cancel1.png" />
+    <Content Include="Images\Caption_bg.jpg" />
+    <Content Include="Images\CBMSPXP.jpg" />
+    <Content Include="Images\ccards2.jpg" />
+    <Content Include="Images\changepassword.png" />
+    <Content Include="Images\check.png" />
+    <Content Include="Images\checkimage.gif" />
+    <Content Include="Images\clicktoedit.gif" />
+    <Content Include="Images\clicktoeditinstructions.gif" />
+    <Content Include="Images\close.gif" />
+    <Content Include="Images\close2.gif" />
+    <Content Include="Images\ContactTemplateFooter.jpg" />
+    <Content Include="Images\ContactTemplateHeader.jpg" />
+    <Content Include="Images\Copy of bg-interior-tile-drk2.jpg" />
+    <Content Include="Images\Copy of mod_bot.jpg" />
+    <Content Include="Images\Copy of mod_top_func_blue.jpg" />
+    <Content Include="Images\copy.gif" />
+    <Content Include="Images\credit.png" />
+    <Content Include="Images\creditcards.png" />
+    <Content Include="Images\cross.gif" />
+    <Content Include="Images\customerbalance.png" />
+    <Content Include="Images\customers.png" />
+    <Content Include="Images\cvm_help1.jpg" />
+    <Content Include="Images\cvm_help2.jpg" />
+    <Content Include="Images\darkgreybackground.gif" />
+    <Content Include="Images\delete.png" />
+    <Content Include="Images\desktop.png" />
+    <Content Include="Images\Disable.jpg" />
+    <Content Include="Images\Disc.gif" />
+    <Content Include="Images\disk_blue.png" />
+    <Content Include="Images\disk_blue_error.png" />
+    <Content Include="Images\document_add.png" />
+    <Content Include="Images\document_edit.png" />
+    <Content Include="Images\document_error.png" />
+    <Content Include="Images\document_text.png" />
+    <Content Include="Images\dollarsign.gif" />
+    <Content Include="Images\edit.png" />
+    <Content Include="Images\Enable.JPG" />
+    <Content Include="Images\error_arrow_bg.gif" />
+    <Content Include="Images\explorerBarHeader.jpg" />
+    <Content Include="Images\folder.ico" />
+    <Content Include="Images\footer.png" />
+    <Content Include="Images\footerbackgroundgradient.gif" />
+    <Content Include="Images\footerverticaldivider.png" />
+    <Content Include="Images\gears_view.png" />
+    <Content Include="Images\header.png" />
+    <Content Include="Images\headerbackground.gif" />
+    <Content Include="Images\HeaderBg.jpg" />
+    <Content Include="Images\help2.png" />
+    <Content Include="Images\home.png" />
+    <Content Include="Images\how_it_works.jpg" />
+    <Content Include="Images\icon-global.png" />
+    <Content Include="Images\icon-integration.png" />
+    <Content Include="Images\icon-paymentgateway.png" />
+    <Content Include="Images\icon-reporting.png" />
+    <Content Include="Images\icon-secure.png" />
+    <Content Include="Images\icon-virtualterminal.png" />
+    <Content Include="Images\icon_error.gif" />
+    <Content Include="Images\ico_18_4207.gif" />
+    <Content Include="Images\information.gif" />
+    <Content Include="Images\information.png" />
+    <Content Include="Images\information2.png" />
+    <Content Include="Images\internal.png" />
+    <Content Include="Images\i_availability_only_arrow.gif" />
+    <Content Include="Images\i_facebook.gif" />
+    <Content Include="Images\i_msg-error.gif" />
+    <Content Include="Images\i_msg-note.gif" />
+    <Content Include="Images\i_msg-success.gif" />
+    <Content Include="Images\i_notice.gif" />
+    <Content Include="Images\i_print.gif" />
+    <Content Include="Images\i_rss.gif" />
+    <Content Include="Images\i_twitter.gif" />
+    <Content Include="Images\learnmorebackground.gif" />
+    <Content Include="Images\list-bullet-01-link-gray.gif" />
+    <Content Include="Images\list-bullet-01-link.gif" />
+    <Content Include="Images\logo bak.gif" />
+    <Content Include="Images\logo Dark Blue.gif" />
+    <Content Include="Images\Logo Font Specs.txt" />
+    <Content Include="Images\logo-bak.gif" />
+    <Content Include="Images\logo.gif" />
+    <Content Include="Images\logo.jpg" />
+    <Content Include="Images\Logo.png" />
+    <Content Include="Images\logo2.gif" />
+    <Content Include="Images\logodarkblue.gif" />
+    <Content Include="Images\LogoMouseOver.png" />
+    <Content Include="Images\lookup.gif" />
+    <Content Include="Images\magnifier_handle.gif" />
+    <Content Include="Images\main-nav.png" />
+    <Content Include="Images\menuheader.jpg" />
+    <Content Include="Images\merchant.png" />
+    <Content Include="Images\minus.JPG" />
+    <Content Include="Images\mod_bot.jpg" />
+    <Content Include="Images\mod_top_asp.jpg" />
+    <Content Include="Images\mod_top_func.jpg" />
+    <Content Include="Images\mod_top_func_blue.jpg" />
+    <Content Include="Images\mod_top_func_silver.jpg" />
+    <Content Include="Images\mod_top_func_silver2.jpg" />
+    <Content Include="Images\mod_top_line.jpg" />
+    <Content Include="Images\mod_top_title.jpg" />
+    <Content Include="Images\mod_top_trans.jpg" />
+    <Content Include="Images\ms0.gif" />
+    <Content Include="Images\ms1.gif" />
+    <Content Include="Images\ms10.gif" />
+    <Content Include="Images\ms100.jpg" />
+    <Content Include="Images\ms101.jpg" />
+    <Content Include="Images\ms102.jpg" />
+    <Content Include="Images\ms103.jpg" />
+    <Content Include="Images\ms104.jpg" />
+    <Content Include="Images\ms11.gif" />
+    <Content Include="Images\ms12.gif" />
+    <Content Include="Images\ms13.gif" />
+    <Content Include="Images\ms14.gif" />
+    <Content Include="Images\ms15.gif" />
+    <Content Include="Images\ms16.gif" />
+    <Content Include="Images\ms17.gif" />
+    <Content Include="Images\ms18.gif" />
+    <Content Include="Images\ms19.gif" />
+    <Content Include="Images\ms2.gif" />
+    <Content Include="Images\ms20.gif" />
+    <Content Include="Images\ms21.gif" />
+    <Content Include="Images\ms22.gif" />
+    <Content Include="Images\ms23.gif" />
+    <Content Include="Images\ms24.gif" />
+    <Content Include="Images\ms25.gif" />
+    <Content Include="Images\ms26.gif" />
+    <Content Include="Images\ms27.gif" />
+    <Content Include="Images\ms3.gif" />
+    <Content Include="Images\ms4.gif" />
+    <Content Include="Images\ms4.jpg" />
+    <Content Include="Images\ms5.gif" />
+    <Content Include="Images\ms6.gif" />
+    <Content Include="Images\ms7.gif" />
+    <Content Include="Images\ms8.gif" />
+    <Content Include="Images\ms9.gif" />
+    <Content Include="Images\Nav2.jpg" />
+    <Content Include="Images\Nav3.jpg" />
+    <Content Include="Images\navbackground.gif" />
+    <Content Include="Images\navbaralerts.gif" />
+    <Content Include="Images\navbarbackground.gif" />
+    <Content Include="Images\navbardesktop.gif" />
+    <Content Include="Images\navbarlogin.gif" />
+    <Content Include="Images\navbarnews.gif" />
+    <Content Include="Images\navbarproducts.gif" />
+    <Content Include="Images\navbarresources.gif" />
+    <Content Include="Images\navbarservices.gif" />
+    <Content Include="Images\navcell.jpg" />
+    <Content Include="Images\navigationbackgroundblue.jpg" />
+    <Content Include="Images\navigationbackgrounddarkgrey.png" />
+    <Content Include="Images\navigationdropdown.gif" />
+    <Content Include="Images\navleft.jpg" />
+    <Content Include="Images\navright.jpg" />
+    <Content Include="Images\needademoaccountbar.png" />
+    <Content Include="Images\newsfooterarrow.png" />
+    <Content Include="Images\office_grid_header.jpg" />
+    <Content Include="Images\open.gif" />
+    <Content Include="Images\open2.gif" />
+    <Content Include="Images\password.png" />
+    <Content Include="Images\pawn_view.png" />
+    <Content Include="Images\pic1.jpg" />
+    <Content Include="Images\pic2.jpg" />
+    <Content Include="Images\pic3.jpg" />
+    <Content Include="Images\plus.JPG" />
+    <Content Include="Images\proceed.gif" />
+    <Content Include="Images\profile.png" />
+    <Content Include="Images\ReceiptHeader.jpg" />
+    <Content Include="Images\redo.gif" />
+    <Content Include="Images\refresh.png" />
+    <Content Include="Images\reoccur.gif" />
+    <Content Include="Images\reoccur1.gif" />
+    <Content Include="Images\reoccur2.gif" />
+    <Content Include="Images\Required.gif" />
+    <Content Include="Images\Required2.gif" />
+    <Content Include="Images\Required3.gif" />
+    <Content Include="Images\roundedcorners.jpg" />
+    <Content Include="Images\roundedcorners2.jpg" />
+    <Content Include="Images\save.gif" />
+    <Content Include="Images\section_title_bottom.png" />
+    <Content Include="Images\section_title_top.png" />
+    <Content Include="Images\signinbox - Copy.png" />
+    <Content Include="Images\signinbox.gif" />
+    <Content Include="Images\signinbox.png" />
+    <Content Include="Images\signinbuttonbackground-large.gif" />
+    <Content Include="Images\signinbuttonbackground.gif" />
+    <Content Include="Images\sliderimage.jpg" />
+    <Content Include="Images\sliderimagefraudxp.jpg" />
+    <Content Include="Images\sliderimagerecurring.jpg" />
+    <Content Include="Images\slidertabselected.png" />
+    <Content Include="Images\slidertabunselected.png" />
+    <Content Include="Images\slider_bg.gif" />
+    <Content Include="Images\slider_pic1.jpg" />
+    <Content Include="Images\slider_pic2.jpg" />
+    <Content Include="Images\slider_pic3.jpg" />
+    <Content Include="Images\sp.gif" />
+    <Content Include="Images\sp_dots.gif" />
+    <Content Include="Images\support_portal.jpg" />
+    <Content Include="Images\s_arr.gif" />
+    <Content Include="Images\tableproperties_icon_down.gif" />
+    <Content Include="Images\title_new.gif" />
+    <Content Include="Images\t_arr.gif" />
+    <Content Include="Images\undo.gif" />
+    <Content Include="Images\unorderedlist.gif" />
+    <Content Include="Images\user1_add.png" />
+    <Content Include="Images\users2.png" />
+    <Content Include="Images\validation_advice_bg.gif" />
+    <Content Include="Images\Visa.gif" />
+    <Content Include="Images\vmad.jpg" />
+    <Content Include="Images\void.png" />
+    <Content Include="Images\xp.png" />
+    <Content Include="Images\xp2.png" />
+    <Content Include="Images\xp3.png" />
+    <Content Include="Images\xp4.png" />
+    <Content Include="Images\xp5.png" />
+    <Content Include="jquery.min.js" />
+    <Content Include="jquerycssmenu.js" />
+    <Content Include="NotLoggedIn\frmCareers.aspx" />
+    <Content Include="NotLoggedIn\frmChargebackManagement.aspx" />
+    <Content Include="NotLoggedIn\frmClientServices.aspx" />
+    <Content Include="NotLoggedIn\frmCompany.aspx" />
+    <Content Include="NotLoggedIn\frmCustomerVault.aspx" />
+    <Content Include="NotLoggedIn\frmDemoAccount.aspx" />
+    <Content Include="NotLoggedIn\frmDevelopers.aspx" />
+    <Content Include="NotLoggedIn\frmFAQ.aspx" />
+    <Content Include="NotLoggedIn\frmFraudXP.aspx" />
+    <Content Include="NotLoggedIn\frmGlobalProcessing.aspx" />
+    <Content Include="NotLoggedIn\frmNews.aspx" />
+    <Content Include="NotLoggedIn\frmPaymentGateway.aspx" />
+    <Content Include="NotLoggedIn\frmPayPal.aspx" />
+    <Content Include="NotLoggedIn\frmPayPalPermissionsReturn.aspx" />
+    <Content Include="NotLoggedIn\frmPCIDDSCompliance.aspx" />
+    <Content Include="NotLoggedIn\frmPress.aspx" />
+    <Content Include="NotLoggedIn\frmPrivacyPolicy.aspx" />
+    <Content Include="NotLoggedIn\frmRecurringBilling.aspx" />
+    <Content Include="NotLoggedIn\frmReporting.aspx" />
+    <Content Include="NotLoggedIn\frmRiskManagement.aspx" />
+    <Content Include="NotLoggedIn\frmSecuredACHPrivacyPolicy.aspx" />
+    <Content Include="NotLoggedIn\frmSecuredACHTermsOfUse.aspx" />
+    <Content Include="NotLoggedIn\frmSupport.aspx" />
+    <Content Include="NotLoggedIn\frmTermsOfUse.aspx" />
+    <Content Include="NotLoggedIn\frmTokenization.aspx" />
+    <Content Include="NotLoggedIn\frmUpdateXP.aspx" />
+    <Content Include="NotLoggedIn\PageImageCaptcha.aspx" />
+    <Content Include="NotLoggedIn\wucCaptcha.ascx" />
+    <Content Include="PrivacyPolicy.htm" />
+    <Content Include="PrivacyPolicy_Avantus.htm" />
+    <Content Include="PrivacyPolicy_BlueDog.htm" />
+    <Content Include="PrivacyPolicy_McAllister.htm" />
+    <Content Include="PrivacyPolicy_SecuredACH.htm" />
+    <Content Include="PrivateLabel\avantus-logo.jpg" />
+    <Content Include="PrivateLabel\BCCSecuredACH.com-Logo old.jpg" />
+    <Content Include="PrivateLabel\BCCSecuredACH.com-Logo old2.jpg" />
+    <Content Include="PrivateLabel\BCCSecuredACH.com-Logo.jpg" />
+    <Content Include="PrivateLabel\capo.png" />
+    <Content Include="PrivateLabel\DPG_red204x100.jpg" />
+    <Content Include="PrivateLabel\emc2billing.gif" />
+    <Content Include="PrivateLabel\McAllister.png" />
+    <Content Include="PrivateLabel\SecuredACH.com-Logo.jpg" />
+    <Content Include="PrivateLabel\SecuredACH.com-Logo.png" />
+    <Content Include="Scripts\CCParser.js" />
+    <Content Include="Scripts\events.js" />
+    <Content Include="Scripts\Global.js" />
+    <Content Include="Scripts\ig_webchart.js" />
+    <Content Include="Scripts\jquery-ui-1.8.13.custom.min.js" />
+    <Content Include="Scripts\jquery-ui.1.12.0.custom.min.js" />
+    <Content Include="Scripts\jquery.cookie.js" />
+    <Content Include="Scripts\jquery.toggle_heading.js" />
+    <Content Include="Scripts\jquery.tooltip.js" />
+    <Content Include="Scripts\menu.js" />
+    <Content Include="Scripts\prototype.js" />
+    <Content Include="Scripts\ResizeFrame.js" />
+    <Content Include="Scripts\ui\i18n\jquery-ui-i18n.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-af.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-ar-DZ.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-ar.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-az.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-bg.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-bs.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-ca.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-cs.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-da.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-de.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-el.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-en-AU.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-en-GB.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-en-NZ.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-eo.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-es.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-et.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-eu.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-fa.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-fi.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-fo.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-fr-CH.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-fr.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-gl.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-he.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-hr.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-hu.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-hy.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-id.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-is.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-it.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-ja.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-ko.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-kz.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-lt.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-lv.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-ml.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-ms.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-nl.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-no.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-pl.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-pt-BR.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-pt.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-rm.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-ro.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-ru.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-sk.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-sl.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-sq.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-sr-SR.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-sr.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-sv.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-ta.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-th.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-tj.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-tr.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-uk.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-vi.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-zh-CN.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-zh-HK.js" />
+    <Content Include="Scripts\ui\i18n\jquery.ui.datepicker-zh-TW.js" />
+    <Content Include="Scripts\ui\jquery-ui-1.8.13.custom.js" />
+    <Content Include="Scripts\jquery-ui.1.12.1.js" />
+    <Content Include="Scripts\jquery-ui.1.12.1.min.js" />
+    <Content Include="Scripts\ui\jquery-ui.js" />
+    <Content Include="Scripts\ui\jquery.effects.blind.js" />
+    <Content Include="Scripts\ui\jquery.effects.bounce.js" />
+    <Content Include="Scripts\ui\jquery.effects.clip.js" />
+    <Content Include="Scripts\ui\jquery.effects.core.js" />
+    <Content Include="Scripts\ui\jquery.effects.drop.js" />
+    <Content Include="Scripts\ui\jquery.effects.explode.js" />
+    <Content Include="Scripts\ui\jquery.effects.fade.js" />
+    <Content Include="Scripts\ui\jquery.effects.fold.js" />
+    <Content Include="Scripts\ui\jquery.effects.highlight.js" />
+    <Content Include="Scripts\ui\jquery.effects.pulsate.js" />
+    <Content Include="Scripts\ui\jquery.effects.scale.js" />
+    <Content Include="Scripts\ui\jquery.effects.shake.js" />
+    <Content Include="Scripts\ui\jquery.effects.slide.js" />
+    <Content Include="Scripts\ui\jquery.effects.transfer.js" />
+    <Content Include="Scripts\ui\jquery.ui.accordion.js" />
+    <Content Include="Scripts\ui\jquery.ui.autocomplete.js" />
+    <Content Include="Scripts\ui\jquery.ui.button.js" />
+    <Content Include="Scripts\ui\jquery.ui.core.js" />
+    <Content Include="Scripts\ui\jquery.ui.datepicker.js" />
+    <Content Include="Scripts\ui\jquery.ui.dialog.js" />
+    <Content Include="Scripts\ui\jquery.ui.draggable.js" />
+    <Content Include="Scripts\ui\jquery.ui.droppable.js" />
+    <Content Include="Scripts\ui\jquery.ui.menu.js" />
+    <Content Include="Scripts\ui\jquery.ui.mouse.js" />
+    <Content Include="Scripts\ui\jquery.ui.position.js" />
+    <Content Include="Scripts\ui\jquery.ui.progressbar.js" />
+    <Content Include="Scripts\ui\jquery.ui.resizable.js" />
+    <Content Include="Scripts\ui\jquery.ui.selectable.js" />
+    <Content Include="Scripts\ui\jquery.ui.slider.js" />
+    <Content Include="Scripts\ui\jquery.ui.sortable.js" />
+    <Content Include="Scripts\ui\jquery.ui.spinner.js" />
+    <Content Include="Scripts\ui\jquery.ui.tabs.js" />
+    <Content Include="Scripts\ui\jquery.ui.tooltip.js" />
+    <Content Include="Scripts\ui\jquery.ui.widget.js" />
+    <Content Include="Scripts\ui\minified\jquery.effects.blind.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.effects.bounce.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.effects.clip.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.effects.core.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.effects.drop.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.effects.explode.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.effects.fade.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.effects.fold.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.effects.highlight.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.effects.pulsate.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.effects.scale.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.effects.shake.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.effects.slide.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.effects.transfer.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.ui.accordion.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.ui.autocomplete.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.ui.button.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.ui.core.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.ui.datepicker.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.ui.dialog.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.ui.draggable.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.ui.droppable.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.ui.mouse.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.ui.position.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.ui.progressbar.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.ui.resizable.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.ui.selectable.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.ui.slider.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.ui.sortable.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.ui.tabs.min.js" />
+    <Content Include="Scripts\ui\minified\jquery.ui.widget.min.js" />
+    <Content Include="Images\spinner_bar.gif" />
+    <Content Include="templates\UpcomingRecurring_Customer.html" />
+    <Content Include="templates\UpcomingRecurring_Merchant.html" />
+    <Content Include="TermofUse.htm" />
+    <Content Include="TermofUse_Avantus.htm" />
+    <Content Include="TermofUse_BlueDog.htm" />
+    <Content Include="TermofUse_McAllister.htm" />
+    <Content Include="TermofUse_SecuredACH.htm" />
+    <Content Include="FormHome\FXP.pdf" />
+    <Content Include="FormHome\UpdateXP.pdf" />
+    <Content Include="FormHome\CBMS.pdf" />
+    <Content Include="Images\arrowbullet.psd" />
+    <Content Include="Images\bg-interior-tile-drk.psd" />
+    <Content Include="Images\bg-interior-tile-drk2.psd" />
+    <Content Include="Images\BuyWord.psd" />
+    <Content Include="Images\checkimage.psd" />
+    <Content Include="Images\FinanceWord.psd" />
+    <Content Include="Images\how_it_works.psd" />
+    <Content Include="Images\logo.psd" />
+    <Content Include="Images\logo2.psd" />
+    <Content Include="Images\logo3.psd" />
+    <Content Include="Images\logo4.psd" />
+    <Content Include="Images\logo5.psd" />
+    <Content Include="Images\logo6.psd" />
+    <Content Include="Images\menuheader.psd" />
+    <Content Include="Images\Nav2.psd" />
+    <Content Include="Images\Nav3.psd" />
+    <Content Include="Images\Nav4.psd" />
+    <Content Include="Images\navcell.psd" />
+    <Content Include="Images\navleft.psd" />
+    <Content Include="Images\navright.psd" />
+    <Content Include="Images\Required.psd" />
+    <Content Include="Images\RequiredField.psd" />
+    <Content Include="Images\roundedcorners.psd" />
+    <Content Include="Images\roundedcorners2.psd" />
+    <Content Include="Images\roundedcorners3.psd" />
+    <Content Include="Images\roundedcorners4.psd" />
+    <Content Include="Images\section_title_bottom.psd" />
+    <Content Include="Images\section_title_top.psd" />
+    <Content Include="Images\SellWord.psd" />
+    <Content Include="Images\xp5.psd" />
+    <Content Include="fonts\BerlingskeSans-DBd.woff2" />
+    <Content Include="fonts\BerlingskeSans-XBd.woff2" />
+    <Content Include="fonts\BerlingskeSans-XBdIt.woff2" />
+    <Content Include="fonts\SourceSansPro-Black.ttf" />
+    <Content Include="fonts\SourceSansPro-BlackItalic.ttf" />
+    <Content Include="fonts\SourceSansPro-Bold.ttf" />
+    <Content Include="fonts\SourceSansPro-BoldItalic.ttf" />
+    <Content Include="fonts\SourceSansPro-ExtraLight.ttf" />
+    <Content Include="fonts\SourceSansPro-ExtraLightItalic.ttf" />
+    <Content Include="fonts\SourceSansPro-Italic.ttf" />
+    <Content Include="fonts\SourceSansPro-Light.ttf" />
+    <Content Include="fonts\SourceSansPro-LightItalic.ttf" />
+    <Content Include="fonts\SourceSansPro-Regular.ttf" />
+    <Content Include="fonts\SourceSansPro-SemiBold.ttf" />
+    <Content Include="fonts\SourceSansPro-SemiBoldItalic.ttf" />
+    <Content Include="Documents\UpdateXP.pdf" />
+    <Content Include="MasterPageMFA.Master" />
+    <Content Include="fonts\WorkSans-Medium.ttf" />
+    <Content Include="fonts\WorkSans-VariableFont_wght.ttf" />
+    <None Include="packages.config" />
+    <None Include="Properties\PublishProfiles\Profile1.pubxml" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="SecureReports\UpdateXP.pdf" />
+    <Content Include="Resources\RecurringTransManagerQRG.pdf" />
+    <Content Include="Resources\Batch_ACH.xls" />
+    <Content Include="Resources\Batch_CC_V2.xls" />
+    <None Include="Web References\geti.eftchecks.getigateway\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\geti.eftchecks.getigateway\remoteaccess.disco" />
+    <Content Include="theme\images\ui-bg_diagonals-small_100_f0efea_40x40.png" />
+    <Content Include="theme\images\ui-bg_flat_35_f0f0f0_40x100.png" />
+    <Content Include="theme\images\ui-bg_glass_55_fcf0ba_1x400.png" />
+    <Content Include="theme\images\ui-bg_glow-ball_25_2e2e28_600x600.png" />
+    <Content Include="theme\images\ui-bg_highlight-soft_100_f0efea_1x100.png" />
+    <Content Include="theme\images\ui-bg_highlight-soft_25_327E04_1x100.png" />
+    <Content Include="theme\images\ui-bg_highlight-soft_25_5A9D1A_1x100.png" />
+    <Content Include="theme\images\ui-bg_highlight-soft_95_ffedad_1x100.png" />
+    <Content Include="theme\images\ui-bg_inset-soft_22_3b3b35_1x100.png" />
+    <Content Include="theme\images\ui-icons_808080_256x240.png" />
+    <Content Include="theme\images\ui-icons_8DC262_256x240.png" />
+    <Content Include="theme\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="theme\images\ui-icons_e7e6e4_256x240.png" />
+    <Content Include="theme\images\ui-icons_eeeeee_256x240.png" />
+    <Content Include="theme\images\ui-icons_ffffff_256x240.png" />
+    <Content Include="theme\ui.accordion.css" />
+    <Content Include="theme\ui.all.css" />
+    <Content Include="theme\ui.base.css" />
+    <Content Include="theme\ui.core.css" />
+    <Content Include="theme\ui.datepicker.css" />
+    <Content Include="theme\ui.dialog.css" />
+    <Content Include="theme\ui.progressbar.css" />
+    <Content Include="theme\ui.resizable.css" />
+    <Content Include="theme\ui.slider.css" />
+    <Content Include="theme\ui.tabs.css" />
+    <Content Include="theme\ui.theme.css" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <None Include="Web References\geti.eftchecks.getigateway\remoteaccess.wsdl" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ajax\AjaxPageMethods.aspx.cs">
+      <DependentUpon>AjaxPageMethods.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ajax\AjaxPageMethods.aspx.designer.cs">
+      <DependentUpon>AjaxPageMethods.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ajax\GetCardDetails.aspx.cs">
+      <DependentUpon>GetCardDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ajax\GetCardDetails.aspx.designer.cs">
+      <DependentUpon>GetCardDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ajax\GetBinBlockInfo.aspx.cs">
+      <DependentUpon>GetBinBlockInfo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ajax\GetBinBlockInfo.aspx.designer.cs">
+      <DependentUpon>GetBinBlockInfo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ajax\GetCardHistory.asmx.cs">
+      <DependentUpon>GetCardHistory.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ajax\GetCustomer.aspx.cs">
+      <DependentUpon>GetCustomer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ajax\GetCustomer.aspx.designer.cs">
+      <DependentUpon>GetCustomer.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ajax\SearchCustomers.aspx.cs">
+      <DependentUpon>SearchCustomers.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ajax\SearchCustomers.aspx.designer.cs">
+      <DependentUpon>SearchCustomers.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api\Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+	<Compile Include="ajax\TrackEvent.aspx.cs">
+      <DependentUpon>TrackEvent.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api\Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\FXPConfiguration.cs" />
+    <Compile Include="Classes\PwdChangeConfig.cs" />
+    <Compile Include="Classes\SqlUtil.cs" />
+    <Compile Include="Classes\EventTrackerInjectorModule.cs" />
+    <Compile Include="Classes\wucBaseSearch.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormAchPresets\frmManagePresets.aspx.designer.cs">
+      <DependentUpon>frmManagePresets.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormAchPresets\frmPresetHistory.aspx.designer.cs">
+      <DependentUpon>frmPresetHistory.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormAchPresets\frmProcessPresets.aspx.designer.cs">
+      <DependentUpon>frmProcessPresets.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormAchPresets\frmProcessPresetsConfirmation.aspx.designer.cs">
+      <DependentUpon>frmProcessPresetsConfirmation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormHome\frmAlerts.aspx.designer.cs">
+      <DependentUpon>frmAlerts.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormHome\frmDesktop.aspx.designer.cs">
+      <DependentUpon>frmDesktop.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormHome\frmFAQ.aspx.designer.cs">
+      <DependentUpon>frmFAQ.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormHome\frmHome.aspx.designer.cs">
+      <DependentUpon>frmHome.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormHome\frmNews.aspx.designer.cs">
+      <DependentUpon>frmNews.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormHome\frmProducts.aspx.cs">
+      <DependentUpon>frmProducts.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormHome\frmProducts.aspx.designer.cs">
+      <DependentUpon>frmProducts.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormHome\frmSupport.aspx.designer.cs">
+      <DependentUpon>frmSupport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormMFA\frmConfirmationCode.aspx.cs">
+      <DependentUpon>frmConfirmationCode.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormMFA\frmConfirmationCode.aspx.designer.cs">
+      <DependentUpon>frmConfirmationCode.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormMFA\frmGetVerification.aspx.cs">
+      <DependentUpon>frmGetVerification.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormMFA\frmGetVerification.aspx.designer.cs">
+      <DependentUpon>frmGetVerification.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormMFA\frmSendEmail.aspx.cs">
+      <DependentUpon>frmSendEmail.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormMFA\frmSendEmail.aspx.designer.cs">
+      <DependentUpon>frmSendEmail.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\AccountUpdater\wucTokenTransSummary.ascx.cs">
+      <DependentUpon>wucTokenTransSummary.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\AccountUpdater\wucTokenTransSummary.ascx.designer.cs">
+      <DependentUpon>wucTokenTransSummary.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\AccountUpdater\wucAUSummary.ascx.cs">
+      <DependentUpon>wucAUSummary.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\AccountUpdater\wucAUSummary.ascx.designer.cs">
+      <DependentUpon>wucAUSummary.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\AccountUpdater\wucTokenDetails.ascx.cs">
+      <DependentUpon>wucTokenDetails.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\AccountUpdater\wucTokenDetails.ascx.designer.cs">
+      <DependentUpon>wucTokenDetails.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\api\wucApiHeader.ascx.cs">
+      <DependentUpon>wucApiHeader.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\api\wucApiHeader.ascx.designer.cs">
+      <DependentUpon>wucApiHeader.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\api\wucCOFInstruction.ascx.cs">
+      <DependentUpon>wucCOFInstruction.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\api\wucCOFInstruction.ascx.designer.cs">
+      <DependentUpon>wucCOFInstruction.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\api\wucGatewayApi.ascx.cs">
+      <DependentUpon>wucGatewayApi.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\api\wucGatewayApi.ascx.designer.cs">
+      <DependentUpon>wucGatewayApi.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\api\wucSample_ACHSale.ascx.cs">
+      <DependentUpon>wucSample_ACHSale.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\api\wucSample_ACHSale.ascx.designer.cs">
+      <DependentUpon>wucSample_ACHSale.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\api\wucSample_CreditCardSale.ascx.cs">
+      <DependentUpon>wucSample_CreditCardSale.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\api\wucSample_CreditCardSale.ascx.designer.cs">
+      <DependentUpon>wucSample_CreditCardSale.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\api\wucSample_CreditCardSettle.ascx.cs">
+      <DependentUpon>wucSample_CreditCardSettle.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\api\wucSample_CreditCardSettle.ascx.designer.cs">
+      <DependentUpon>wucSample_CreditCardSettle.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\api\wucSample_CustomerAdd.ascx.cs">
+      <DependentUpon>wucSample_CustomerAdd.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\api\wucSample_CustomerAdd.ascx.designer.cs">
+      <DependentUpon>wucSample_CustomerAdd.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\api\wucSample_CustomerCharge.ascx.cs">
+      <DependentUpon>wucSample_CustomerCharge.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\api\wucSample_CustomerCharge.ascx.designer.cs">
+      <DependentUpon>wucSample_CustomerCharge.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\api\wucSample_Paysafe_TokenFront.ascx.cs">
+      <DependentUpon>wucSample_Paysafe_TokenFront.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\api\wucSample_Paysafe_TokenFront.ascx.designer.cs">
+      <DependentUpon>wucSample_Paysafe_TokenFront.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\api\wucSample_Recurring.ascx.cs">
+      <DependentUpon>wucSample_Recurring.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\api\wucSample_Recurring.ascx.designer.cs">
+      <DependentUpon>wucSample_Recurring.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\api\wucSample_Refund.ascx.cs">
+      <DependentUpon>wucSample_Refund.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\api\wucSample_Refund.ascx.designer.cs">
+      <DependentUpon>wucSample_Refund.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\api\wucSample_TokenBack.ascx.cs">
+      <DependentUpon>wucSample_TokenBack.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\api\wucSample_TokenBack.ascx.designer.cs">
+      <DependentUpon>wucSample_TokenBack.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\api\wucSample_TokenFront.ascx.cs">
+      <DependentUpon>wucSample_TokenFront.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\api\wucSample_TokenFront.ascx.designer.cs">
+      <DependentUpon>wucSample_TokenFront.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\api\wucWebhostSection.ascx.cs">
+      <DependentUpon>wucWebhostSection.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\api\wucWebhostSection.ascx.designer.cs">
+      <DependentUpon>wucWebhostSection.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucACHAccountValidation.ascx.cs">
+      <DependentUpon>wucACHAccountValidation.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucACHAccountValidation.ascx.designer.cs">
+      <DependentUpon>wucACHAccountValidation.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucACHReturnHistory.ascx.cs">
+      <DependentUpon>wucACHReturnHistory.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucACHReturnHistory.ascx.designer.cs">
+      <DependentUpon>wucACHReturnHistory.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucACHRiskLevel.ascx.cs">
+      <DependentUpon>wucACHRiskLevel.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucACHRiskLevel.ascx.designer.cs">
+      <DependentUpon>wucACHRiskLevel.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\GatewayPage\wucGatewayPageMHP.ascx.cs">
+      <DependentUpon>wucGatewayPageMHP.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\GatewayPage\wucGatewayPageMHP.ascx.designer.cs">
+      <DependentUpon>wucGatewayPageMHP.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\GatewayPage\wucGatewayPageURN.ascx.cs">
+      <DependentUpon>wucGatewayPageURN.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\GatewayPage\wucGatewayPageURN.ascx.designer.cs">
+      <DependentUpon>wucGatewayPageURN.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucCustomerVault.ascx.designer.cs">
+      <DependentUpon>wucCustomerVault.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucDBInfo.ascx.cs">
+      <DependentUpon>wucDBInfo.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucDBInfo.ascx.designer.cs">
+      <DependentUpon>wucDBInfo.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucProductSubscription.ascx.cs">
+      <DependentUpon>wucProductSubscription.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucProductSubscription.ascx.designer.cs">
+      <DependentUpon>wucProductSubscription.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucTransactionCCReadOnly.ascx.cs">
+      <DependentUpon>wucTransactionCCReadOnly.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucTransactionCCReadOnly.ascx.designer.cs">
+      <DependentUpon>wucTransactionCCReadOnly.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucTransactionRecurringCCReadOnly.ascx.cs">
+      <DependentUpon>wucTransactionRecurringCCReadOnly.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucCustomerVault.ascx.cs">
+      <DependentUpon>wucCustomerVault.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucTransactionRecurringCCReadOnly.ascx.designer.cs">
+      <DependentUpon>wucTransactionRecurringCCReadOnly.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\GatewayPage\wucGatewayPageWHP.ascx.cs">
+      <DependentUpon>wucGatewayPageWHP.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\GatewayPage\wucGatewayPageWHP.ascx.designer.cs">
+      <DependentUpon>wucGatewayPageWHP.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\Level2nLevel3Data\wucDefaultLevelData.ascx.cs">
+      <DependentUpon>wucDefaultLevelData.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\Level2nLevel3Data\wucDefaultLevelData.ascx.designer.cs">
+      <DependentUpon>wucDefaultLevelData.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\GatewayPage\wucGatewayPageCHP.ascx.cs">
+      <DependentUpon>wucGatewayPageCHP.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\GatewayPage\wucGatewayPageCHP.ascx.designer.cs">
+      <DependentUpon>wucGatewayPageCHP.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\GatewayPage\wucGatewayPageHPP.ascx.cs">
+      <DependentUpon>wucGatewayPageHPP.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\GatewayPage\wucGatewayPageHPP.ascx.designer.cs">
+      <DependentUpon>wucGatewayPageHPP.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\GatewayPage\wucGatewayPagePXP.ascx.cs">
+      <DependentUpon>wucGatewayPagePXP.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\GatewayPage\wucGatewayPagePXP.ascx.designer.cs">
+      <DependentUpon>wucGatewayPagePXP.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\Level2nLevel3Data\wucAddEditLevelData.ascx.cs">
+      <DependentUpon>wucAddEditLevelData.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\Level2nLevel3Data\wucAddEditLevelData.ascx.designer.cs">
+      <DependentUpon>wucAddEditLevelData.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucBinBlock.ascx.cs">
+      <DependentUpon>wucBinBlock.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucBinBlock.ascx.designer.cs">
+      <DependentUpon>wucBinBlock.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucBinBlockAdd.ascx.cs">
+      <DependentUpon>wucBinBlockAdd.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucBinBlockAdd.ascx.designer.cs">
+      <DependentUpon>wucBinBlockAdd.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucCardNumberBlockingAdd.ascx.cs">
+      <DependentUpon>wucCardNumberBlockingAdd.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucCardNumberBlockingAdd.ascx.designer.cs">
+      <DependentUpon>wucCardNumberBlockingAdd.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucChargeback.ascx.cs">
+      <DependentUpon>wucChargeback.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucChargeback.ascx.designer.cs">
+      <DependentUpon>wucChargeback.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucPrepaidCard.ascx.cs">
+      <DependentUpon>wucPrepaidCard.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucBinIPBlock.ascx.cs">
+      <DependentUpon>wucBinIPBlock.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucBinIPBlock.ascx.designer.cs">
+      <DependentUpon>wucBinIPBlock.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucDuplicateIPThreshold.ascx.cs">
+      <DependentUpon>wucDuplicateIPThreshold.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucDuplicateIPThreshold.ascx.designer.cs">
+      <DependentUpon>wucDuplicateIPThreshold.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucIPGeolocation.ascx.cs">
+      <DependentUpon>wucIPGeolocation.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucIPGeolocation.ascx.designer.cs">
+      <DependentUpon>wucIPGeolocation.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucIPNegativeList.ascx.cs">
+      <DependentUpon>wucIPNegativeList.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucIPNegativeList.ascx.designer.cs">
+      <DependentUpon>wucIPNegativeList.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucPrepaidCard.ascx.designer.cs">
+      <DependentUpon>wucPrepaidCard.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucReviewSettings.ascx.cs">
+      <DependentUpon>wucReviewSettings.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucReviewSettings.ascx.designer.cs">
+      <DependentUpon>wucReviewSettings.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucVelocityRules.ascx.cs">
+      <DependentUpon>wucVelocityRules.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucVelocityRules.ascx.designer.cs">
+      <DependentUpon>wucVelocityRules.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\Level2nLevel3Data\wucTransOrderInfo.ascx.cs">
+      <DependentUpon>wucTransOrderInfo.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\Level2nLevel3Data\wucTransOrderInfo.ascx.designer.cs">
+      <DependentUpon>wucTransOrderInfo.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\ResetPassword.ascx.designer.cs">
+      <DependentUpon>ResetPassword.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucACHGrid2.ascx.designer.cs">
+      <DependentUpon>wucACHGrid2.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucACHRecurringGrid2.ascx.designer.cs">
+      <DependentUpon>wucACHRecurringGrid2.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucACHReturnGrid2.ascx.designer.cs">
+      <DependentUpon>wucACHReturnGrid2.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucAddEditInventoryItems.ascx.designer.cs">
+      <DependentUpon>wucAddEditInventoryItems.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucAddEditInvoice.ascx.designer.cs">
+      <DependentUpon>wucAddEditInvoice.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucAddUsers.ascx.designer.cs">
+      <DependentUpon>wucAddUsers.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucAlertsnCategories.ascx.cs">
+      <DependentUpon>wucAlertsnCategories.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucAlertsnCategories.ascx.designer.cs">
+      <DependentUpon>wucAlertsnCategories.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucBatches.ascx.designer.cs">
+      <DependentUpon>wucBatches.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucBinCountryBlock.ascx.designer.cs">
+      <DependentUpon>wucBinCountryBlock.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucCardNumberBlocking.ascx.designer.cs">
+      <DependentUpon>wucCardNumberBlocking.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucCCGrid2.ascx.designer.cs">
+      <DependentUpon>wucCCGrid2.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucCCGridHistory.ascx.designer.cs">
+      <DependentUpon>wucCCGridHistory.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucCCRecurringGrid2.ascx.designer.cs">
+      <DependentUpon>wucCCRecurringGrid2.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucChangeLogs.ascx.designer.cs">
+      <DependentUpon>wucChangeLogs.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucConfirmPayment.ascx.designer.cs">
+      <DependentUpon>wucConfirmPayment.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucContacts.ascx.cs">
+      <DependentUpon>wucContacts.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucContacts.ascx.designer.cs">
+      <DependentUpon>wucContacts.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucCustomers.ascx.designer.cs">
+      <DependentUpon>wucCustomers.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucDeviceBlocking.ascx.designer.cs">
+      <DependentUpon>wucDeviceBlocking.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucEmail.ascx.designer.cs">
+      <DependentUpon>wucEmail.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucFooter.ascx.designer.cs">
+      <DependentUpon>wucFooter.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucGridLineItems.ascx.designer.cs">
+      <DependentUpon>wucGridLineItems.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucInvoices.ascx.designer.cs">
+      <DependentUpon>wucInvoices.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucIPBlocking.ascx.designer.cs">
+      <DependentUpon>wucIPBlocking.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucIPCountryBlock.ascx.designer.cs">
+      <DependentUpon>wucIPCountryBlock.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucMainMenu.ascx.designer.cs">
+      <DependentUpon>wucMainMenu.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucMerchants.ascx.designer.cs">
+      <DependentUpon>wucMerchants.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucMeritusAlerts.ascx.designer.cs">
+      <DependentUpon>wucMeritusAlerts.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucMeritusNews.ascx.designer.cs">
+      <DependentUpon>wucMeritusNews.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucMessage.ascx.designer.cs">
+      <DependentUpon>wucMessage.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucNav.ascx.designer.cs">
+      <DependentUpon>wucNav.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucOpenACHBatch.ascx.designer.cs">
+      <DependentUpon>wucOpenACHBatch.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucOpenCCBatch.ascx.designer.cs">
+      <DependentUpon>wucOpenCCBatch.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucProfileContact.ascx.cs">
+      <DependentUpon>wucProfileContact.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucProfileContact.ascx.designer.cs">
+      <DependentUpon>wucProfileContact.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucReturnACHReadOnly.ascx.designer.cs">
+      <DependentUpon>wucReturnACHReadOnly.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucScheduleSimple.ascx.cs">
+      <DependentUpon>wucScheduleSimple.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucScheduleSimple.ascx.designer.cs">
+      <DependentUpon>wucScheduleSimple.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucSelectInventoryItems.ascx.designer.cs">
+      <DependentUpon>wucSelectInventoryItems.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucShedule.ascx.designer.cs">
+      <DependentUpon>wucShedule.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucTicket.ascx.designer.cs">
+      <DependentUpon>wucTicket.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucTopNavigationNotLoggedIn.ascx.designer.cs">
+      <DependentUpon>wucTopNavigationNotLoggedIn.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucTransaction.ascx.designer.cs">
+      <DependentUpon>wucTransaction.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucTransactionACH.ascx.designer.cs">
+      <DependentUpon>wucTransactionACH.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucTransactionACHReadOnly.ascx.designer.cs">
+      <DependentUpon>wucTransactionACHReadOnly.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucTransactionACHRecurringReadOnly.ascx.designer.cs">
+      <DependentUpon>wucTransactionACHRecurringReadOnly.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucTransactionCCRecurringReadOnly.ascx.designer.cs">
+      <DependentUpon>wucTransactionCCRecurringReadOnly.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucTransactionCredit.ascx.designer.cs">
+      <DependentUpon>wucTransactionCredit.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucTransactionPreset.ascx.designer.cs">
+      <DependentUpon>wucTransactionPreset.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucTransactionRecurring.ascx.designer.cs">
+      <DependentUpon>wucTransactionRecurring.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucTransactionSale.ascx.designer.cs">
+      <DependentUpon>wucTransactionSale.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucTransLevelDataGrid.ascx.cs">
+      <DependentUpon>wucTransLevelDataGrid.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucTransLevelDataGrid.ascx.designer.cs">
+      <DependentUpon>wucTransLevelDataGrid.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPanels\wucWelcome.ascx.designer.cs">
+      <DependentUpon>wucWelcome.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmACHGuardFilters.aspx.cs">
+      <DependentUpon>frmACHGuardFilters.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmACHGuardFilters.aspx.designer.cs">
+      <DependentUpon>frmACHGuardFilters.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmCustomers.aspx.designer.cs">
+      <DependentUpon>frmCustomers.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmLevelDataOptions.aspx.cs">
+      <DependentUpon>frmLevelDataOptions.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmLevelDataOptions.aspx.designer.cs">
+      <DependentUpon>frmLevelDataOptions.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmAUSummaryReport.aspx.cs">
+      <DependentUpon>frmAUSummaryReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmAUSummaryReport.aspx.designer.cs">
+      <DependentUpon>frmAUSummaryReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmAUActivityReport.aspx.cs">
+      <DependentUpon>frmAUActivityReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmAUActivityReport.aspx.designer.cs">
+      <DependentUpon>frmAUActivityReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmAUTokenDetails.aspx.cs">
+      <DependentUpon>frmAUTokenDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmAUTokenDetails.aspx.designer.cs">
+      <DependentUpon>frmAUTokenDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmRefundReversal.aspx.cs">
+      <DependentUpon>frmRefundReversal.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmRefundReversal.aspx.designer.cs">
+      <DependentUpon>frmRefundReversal.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormTransaction\frmAddLevelData.aspx.cs">
+      <DependentUpon>frmAddLevelData.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormTransaction\frmAddLevelData.aspx.designer.cs">
+      <DependentUpon>frmAddLevelData.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmAdvancedFilters.aspx.designer.cs">
+      <DependentUpon>frmAdvancedFilters.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmBillRetry.aspx.cs">
+      <DependentUpon>frmBillRetry.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmBillRetry.aspx.designer.cs">
+      <DependentUpon>frmBillRetry.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmAddEditInventoryItems.aspx.designer.cs">
+      <DependentUpon>frmAddEditInventoryItems.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmAddEditInvoice.aspx.designer.cs">
+      <DependentUpon>frmAddEditInvoice.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmAddUser.aspx.designer.cs">
+      <DependentUpon>frmAddUser.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmAddUserCorp.aspx.designer.cs">
+      <DependentUpon>frmAddUserCorp.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmBasicFilters.aspx.designer.cs">
+      <DependentUpon>frmBasicFilters.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmBatchUpload.aspx.designer.cs">
+      <DependentUpon>frmBatchUpload.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmChangePassword.aspx.designer.cs">
+      <DependentUpon>frmChangePassword.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmChangePasswordNotification.aspx.designer.cs">
+      <DependentUpon>frmChangePasswordNotification.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmDeviceReputation.aspx.designer.cs">
+      <DependentUpon>frmDeviceReputation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmForgotPassword.aspx.designer.cs">
+      <DependentUpon>frmForgotPassword.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmFraudXPFees.aspx.designer.cs">
+      <DependentUpon>frmFraudXPFees.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmFraudXPFeesConfirm.aspx.designer.cs">
+      <DependentUpon>frmFraudXPFeesConfirm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmGatewayOptions.aspx.designer.cs">
+      <DependentUpon>frmGatewayOptions.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmInventory.aspx.designer.cs">
+      <DependentUpon>frmInventory.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmInventoryItems.aspx.designer.cs">
+      <DependentUpon>frmInventoryItems.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmInvoices.aspx.designer.cs">
+      <DependentUpon>frmInvoices.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmIPGeolocation.aspx.designer.cs">
+      <DependentUpon>frmIPGeolocation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmMerchantAlerts.aspx.cs">
+      <DependentUpon>frmMerchantAlerts.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmMerchantAlerts.aspx.designer.cs">
+      <DependentUpon>frmMerchantAlerts.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmProfile.aspx.designer.cs">
+      <DependentUpon>frmProfile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmQuickBooks.aspx.designer.cs">
+      <DependentUpon>frmQuickBooks.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmReceiptOptions.aspx.cs">
+      <DependentUpon>frmReceiptOptions.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmReceiptOptions.aspx.designer.cs">
+      <DependentUpon>frmReceiptOptions.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmReportBS.aspx.designer.cs">
+      <DependentUpon>frmReportBS.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmReportRL.aspx.designer.cs">
+      <DependentUpon>frmReportRL.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmReportTD.aspx.designer.cs">
+      <DependentUpon>frmReportTD.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmRiskSettings.aspx.designer.cs">
+      <DependentUpon>frmRiskSettings.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmRulesEngine.aspx.designer.cs">
+      <DependentUpon>frmRulesEngine.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmSelectMerchant.aspx.designer.cs">
+      <DependentUpon>frmSelectMerchant.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormProfile\frmWebHostPreview.aspx.designer.cs">
+      <DependentUpon>frmWebHostPreview.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmAchCorrections.aspx.designer.cs">
+      <DependentUpon>frmAchCorrections.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmAchJournal.aspx.designer.cs">
+      <DependentUpon>frmAchJournal.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmAchRefund.aspx.designer.cs">
+      <DependentUpon>frmAchRefund.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmAchResubmit.aspx.designer.cs">
+      <DependentUpon>frmAchResubmit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmAchReturns.aspx.designer.cs">
+      <DependentUpon>frmAchReturns.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmACHSummary.aspx.designer.cs">
+      <DependentUpon>frmACHSummary.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmBatchSummary.aspx.designer.cs">
+      <DependentUpon>frmBatchSummary.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmBatchTransaction.aspx.designer.cs">
+      <DependentUpon>frmBatchTransaction.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmBatchTransactionCC.aspx.designer.cs">
+      <DependentUpon>frmBatchTransactionCC.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmCapture.aspx.designer.cs">
+      <DependentUpon>frmCapture.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmChangeLogs.aspx.designer.cs">
+      <DependentUpon>frmChangeLogs.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmCustomerBalance.aspx.designer.cs">
+      <DependentUpon>frmCustomerBalance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmDeclineRecyclerSummary.aspx.cs">
+      <DependentUpon>frmDeclineRecyclerSummary.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmDeclineRecyclerSummary.aspx.designer.cs">
+      <DependentUpon>frmDeclineRecyclerSummary.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmDeclineSummary.aspx.designer.cs">
+      <DependentUpon>frmDeclineSummary.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmFraudXPSummary.aspx.cs">
+      <DependentUpon>frmFraudXPSummary.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmFraudXPSummary.aspx.designer.cs">
+      <DependentUpon>frmFraudXPSummary.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmRecurringDetail.aspx.designer.cs">
+      <DependentUpon>frmRecurringDetail.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmRecurringExpiringCards.aspx.designer.cs">
+      <DependentUpon>frmRecurringExpiringCards.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmRefund.aspx.designer.cs">
+      <DependentUpon>frmRefund.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmReports.aspx.designer.cs">
+      <DependentUpon>frmReports.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmReturnList.aspx.designer.cs">
+      <DependentUpon>frmReturnList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmStatement.aspx.designer.cs">
+      <DependentUpon>frmStatement.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmStatusSummary.aspx.cs">
+      <DependentUpon>frmStatusSummary.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmStatusSummary.aspx.designer.cs">
+      <DependentUpon>frmStatusSummary.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmTransactionDetail.aspx.designer.cs">
+      <DependentUpon>frmTransactionDetail.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormReports\frmTransactionDetail2.aspx.designer.cs">
+      <DependentUpon>frmTransactionDetail2.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormTickets\frmTicketDetail.aspx.designer.cs">
+      <DependentUpon>frmTicketDetail.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormTickets\frmTicketSearch.aspx.designer.cs">
+      <DependentUpon>frmTicketSearch.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormTransaction\frmAchReceipt.aspx.designer.cs">
+      <DependentUpon>frmAchReceipt.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormTransaction\frmCCReceipt.aspx.designer.cs">
+      <DependentUpon>frmCCReceipt.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormTransaction\frmCCReceiptV2.aspx.cs">
+      <DependentUpon>frmCCReceiptV2.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormTransaction\frmCCReceiptV2.aspx.designer.cs">
+      <DependentUpon>frmCCReceiptV2.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormTransaction\frmCheck21.aspx.designer.cs">
+      <DependentUpon>frmCheck21.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormTransaction\frmLevelDataTrans.aspx.cs">
+      <DependentUpon>frmLevelDataTrans.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormTransaction\frmLevelDataTrans.aspx.designer.cs">
+      <DependentUpon>frmLevelDataTrans.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormTransaction\frmPostAuth.aspx.cs">
+      <DependentUpon>frmPostAuth.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormTransaction\frmPostAuth.aspx.designer.cs">
+      <DependentUpon>frmPostAuth.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormTransaction\frmReview.aspx.cs">
+      <DependentUpon>frmReview.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormTransaction\frmReview.aspx.designer.cs">
+      <DependentUpon>frmReview.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="ImagePipe.aspx.cs">
+      <DependentUpon>ImagePipe.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ImagePipe.aspx.designer.cs">
+      <DependentUpon>ImagePipe.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="MasterPageMFA.Master.cs">
+      <DependentUpon>MasterPageMFA.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MasterPageMFA.Master.designer.cs">
+      <DependentUpon>MasterPageMFA.Master</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmMcAllisterPrivacyPolicy.aspx.cs">
+      <DependentUpon>frmMcAllisterPrivacyPolicy.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmMcAllisterPrivacyPolicy.aspx.designer.cs">
+      <DependentUpon>frmMcAllisterPrivacyPolicy.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmMcAllisterTermsOfUse.aspx.cs">
+      <DependentUpon>frmMcAllisterTermsOfUse.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmMcAllisterTermsOfUse.aspx.designer.cs">
+      <DependentUpon>frmMcAllisterTermsOfUse.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmBlueDogPrivacyPolicy.aspx.cs">
+      <DependentUpon>frmBlueDogPrivacyPolicy.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmBlueDogPrivacyPolicy.aspx.designer.cs">
+      <DependentUpon>frmBlueDogPrivacyPolicy.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmBlueDogTermsOfUse.aspx.cs">
+      <DependentUpon>frmBlueDogTermsOfUse.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmBlueDogTermsOfUse.aspx.designer.cs">
+      <DependentUpon>frmBlueDogTermsOfUse.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmAmcardPrivacyPolicy.aspx.cs">
+      <DependentUpon>frmAmcardPrivacyPolicy.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmAmcardPrivacyPolicy.aspx.designer.cs">
+      <DependentUpon>frmAmcardPrivacyPolicy.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmAmcardTermsOfUse.aspx.cs">
+      <DependentUpon>frmAmcardTermsOfUse.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmAmcardTermsOfUse.aspx.designer.cs">
+      <DependentUpon>frmAmcardTermsOfUse.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmLoadLogo.aspx.designer.cs">
+      <DependentUpon>frmLoadLogo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormTransaction\frmPostBlindCredit.aspx.designer.cs">
+      <DependentUpon>frmPostBlindCredit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormTransaction\frmPostCredit.aspx.designer.cs">
+      <DependentUpon>frmPostCredit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormTransaction\frmPostRecurring.aspx.designer.cs">
+      <DependentUpon>frmPostRecurring.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormTransaction\frmPostSale.aspx.designer.cs">
+      <DependentUpon>frmPostSale.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormTransaction\frmRecurringAchReceipt.aspx.designer.cs">
+      <DependentUpon>frmRecurringAchReceipt.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormTransaction\frmRecurringCCReceipt.aspx.designer.cs">
+      <DependentUpon>frmRecurringCCReceipt.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormTransaction\frmResponse.aspx.designer.cs">
+      <DependentUpon>frmResponse.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmSignature.aspx.designer.cs">
+      <DependentUpon>frmSignature.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormTransaction\frmVoidTransaction.aspx.designer.cs">
+      <DependentUpon>frmVoidTransaction.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmError.aspx.designer.cs">
+      <DependentUpon>frmError.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmErrorNoAccess.aspx.designer.cs">
+      <DependentUpon>frmErrorNoAccess.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmLogin.aspx.designer.cs">
+      <DependentUpon>frmLogin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmNoAccess.aspx.designer.cs">
+      <DependentUpon>frmNoAccess.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="frmSplash.aspx.designer.cs">
+      <DependentUpon>frmSplash.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GetPassword.aspx.designer.cs">
+      <DependentUpon>GetPassword.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="MasterPageAdmin.master.designer.cs">
+      <DependentUpon>MasterPageAdmin.master</DependentUpon>
+    </Compile>
+    <Compile Include="MasterPageAlerts.master.designer.cs">
+      <DependentUpon>MasterPageAlerts.master</DependentUpon>
+    </Compile>
+    <Compile Include="MasterPageDevelopers.master.designer.cs">
+      <DependentUpon>MasterPageDevelopers.master</DependentUpon>
+    </Compile>
+    <Compile Include="MasterPageLogin.master.designer.cs">
+      <DependentUpon>MasterPageLogin.master</DependentUpon>
+    </Compile>
+    <Compile Include="MasterPageLogin2.master.designer.cs">
+      <DependentUpon>MasterPageLogin2.master</DependentUpon>
+    </Compile>
+    <Compile Include="MasterPageNews.master.designer.cs">
+      <DependentUpon>MasterPageNews.master</DependentUpon>
+    </Compile>
+    <Compile Include="MasterPageNotLoggedIn.master.designer.cs">
+      <DependentUpon>MasterPageNotLoggedIn.master</DependentUpon>
+    </Compile>
+    <Compile Include="MasterPageResources.master.designer.cs">
+      <DependentUpon>MasterPageResources.master</DependentUpon>
+    </Compile>
+    <Compile Include="MasterPageTransactions.master.designer.cs">
+      <DependentUpon>MasterPageTransactions.master</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmCareers.aspx.designer.cs">
+      <DependentUpon>frmCareers.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmChargebackManagement.aspx.designer.cs">
+      <DependentUpon>frmChargebackManagement.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmClientServices.aspx.designer.cs">
+      <DependentUpon>frmClientServices.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmCompany.aspx.designer.cs">
+      <DependentUpon>frmCompany.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmCustomerVault.aspx.designer.cs">
+      <DependentUpon>frmCustomerVault.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmDemoAccount.aspx.designer.cs">
+      <DependentUpon>frmDemoAccount.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmDevelopers.aspx.designer.cs">
+      <DependentUpon>frmDevelopers.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmFAQ.aspx.designer.cs">
+      <DependentUpon>frmFAQ.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmFraudXP.aspx.designer.cs">
+      <DependentUpon>frmFraudXP.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmGlobalProcessing.aspx.designer.cs">
+      <DependentUpon>frmGlobalProcessing.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmNews.aspx.designer.cs">
+      <DependentUpon>frmNews.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmPaymentGateway.aspx.designer.cs">
+      <DependentUpon>frmPaymentGateway.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmPayPal.aspx.designer.cs">
+      <DependentUpon>frmPayPal.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmPayPalPermissionsReturn.aspx.designer.cs">
+      <DependentUpon>frmPayPalPermissionsReturn.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmPCIDDSCompliance.aspx.designer.cs">
+      <DependentUpon>frmPCIDDSCompliance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmPress.aspx.designer.cs">
+      <DependentUpon>frmPress.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmPrivacyPolicy.aspx.designer.cs">
+      <DependentUpon>frmPrivacyPolicy.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmRecurringBilling.aspx.designer.cs">
+      <DependentUpon>frmRecurringBilling.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmReporting.aspx.designer.cs">
+      <DependentUpon>frmReporting.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmRiskManagement.aspx.designer.cs">
+      <DependentUpon>frmRiskManagement.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmSecuredACHPrivacyPolicy.aspx.designer.cs">
+      <DependentUpon>frmSecuredACHPrivacyPolicy.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmSecuredACHTermsOfUse.aspx.designer.cs">
+      <DependentUpon>frmSecuredACHTermsOfUse.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmSupport.aspx.designer.cs">
+      <DependentUpon>frmSupport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmTermsOfUse.aspx.designer.cs">
+      <DependentUpon>frmTermsOfUse.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmTokenization.aspx.designer.cs">
+      <DependentUpon>frmTokenization.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Classes\DataGridPaging.cs" />
+    <Compile Include="Classes\FormBinding.cs" />
+    <Compile Include="Classes\FormHandler.cs" />
+    <Compile Include="Classes\frmBaseDataEntry.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Classes\frmBaseMaster.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Classes\frmSearchBase.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Classes\GridViewExportUtil.cs" />
+    <Compile Include="Classes\ListHandler.cs" />
+    <Compile Include="Classes\LogoHandler.cs" />
+    <Compile Include="Classes\LookupHandler.cs" />
+    <Compile Include="Classes\SFTPHandler.cs" />
+    <Compile Include="Classes\Signature.cs" />
+    <Compile Include="Classes\UserSession.cs" />
+    <Compile Include="Classes\WebEnums.cs" />
+    <Compile Include="Classes\WebUtil.cs" />
+    <Compile Include="Classes\wucBaseDataEntry.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormAchPresets\frmManagePresets.aspx.cs">
+      <DependentUpon>frmManagePresets.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormAchPresets\frmPresetHistory.aspx.cs">
+      <DependentUpon>frmPresetHistory.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormAchPresets\frmProcessPresets.aspx.cs">
+      <DependentUpon>frmProcessPresets.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormAchPresets\frmProcessPresetsConfirmation.aspx.cs">
+      <DependentUpon>frmProcessPresetsConfirmation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormHome\frmAlerts.aspx.cs">
+      <DependentUpon>frmAlerts.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormHome\frmDesktop.aspx.cs">
+      <DependentUpon>frmDesktop.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormHome\frmFAQ.aspx.cs">
+      <DependentUpon>frmFAQ.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormHome\frmHome.aspx.cs">
+      <DependentUpon>frmHome.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormHome\frmNews.aspx.cs">
+      <DependentUpon>frmNews.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormHome\frmSupport.aspx.cs">
+      <DependentUpon>frmSupport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\ResetPassword.ascx.cs">
+      <DependentUpon>ResetPassword.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucACHGrid2.ascx.cs">
+      <DependentUpon>wucACHGrid2.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucACHRecurringGrid2.ascx.cs">
+      <DependentUpon>wucACHRecurringGrid2.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucACHReturnGrid2.ascx.cs">
+      <DependentUpon>wucACHReturnGrid2.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucAddEditInventoryItems.ascx.cs">
+      <DependentUpon>wucAddEditInventoryItems.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucAddEditInvoice.ascx.cs">
+      <DependentUpon>wucAddEditInvoice.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucAddUsers.ascx.cs">
+      <DependentUpon>wucAddUsers.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucBatches.ascx.cs">
+      <DependentUpon>wucBatches.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucBinCountryBlock.ascx.cs">
+      <DependentUpon>wucBinCountryBlock.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\FraudXP\wucCardNumberBlocking.ascx.cs">
+      <DependentUpon>wucCardNumberBlocking.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucCCGrid2.ascx.cs">
+      <DependentUpon>wucCCGrid2.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucCCGridHistory.ascx.cs">
+      <DependentUpon>wucCCGridHistory.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucCCRecurringGrid2.ascx.cs">
+      <DependentUpon>wucCCRecurringGrid2.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucChangeLogs.ascx.cs">
+      <DependentUpon>wucChangeLogs.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucConfirmPayment.ascx.cs">
+      <DependentUpon>wucConfirmPayment.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucCustomers.ascx.cs">
+      <DependentUpon>wucCustomers.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucDeviceBlocking.ascx.cs">
+      <DependentUpon>wucDeviceBlocking.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucEmail.ascx.cs">
+      <DependentUpon>wucEmail.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucFooter.ascx.cs">
+      <DependentUpon>wucFooter.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucGridLineItems.ascx.cs">
+      <DependentUpon>wucGridLineItems.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucInvoices.ascx.cs">
+      <DependentUpon>wucInvoices.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucIPBlocking.ascx.cs">
+      <DependentUpon>wucIPBlocking.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucIPCountryBlock.ascx.cs">
+      <DependentUpon>wucIPCountryBlock.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucMainMenu.ascx.cs">
+      <DependentUpon>wucMainMenu.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucMerchants.ascx.cs">
+      <DependentUpon>wucMerchants.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucMeritusAlerts.ascx.cs">
+      <DependentUpon>wucMeritusAlerts.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucMeritusNews.ascx.cs">
+      <DependentUpon>wucMeritusNews.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucMessage.ascx.cs">
+      <DependentUpon>wucMessage.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucNav.ascx.cs">
+      <DependentUpon>wucNav.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucOpenACHBatch.ascx.cs">
+      <DependentUpon>wucOpenACHBatch.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucOpenCCBatch.ascx.cs">
+      <DependentUpon>wucOpenCCBatch.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucReturnACHReadOnly.ascx.cs">
+      <DependentUpon>wucReturnACHReadOnly.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucSelectInventoryItems.ascx.cs">
+      <DependentUpon>wucSelectInventoryItems.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucShedule.ascx.cs">
+      <DependentUpon>wucShedule.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucTicket.ascx.cs">
+      <DependentUpon>wucTicket.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucTopNavigationNotLoggedIn.ascx.cs">
+      <DependentUpon>wucTopNavigationNotLoggedIn.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucTransaction.ascx.cs">
+      <DependentUpon>wucTransaction.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucTransactionACH.ascx.cs">
+      <DependentUpon>wucTransactionACH.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucTransactionACHReadOnly.ascx.cs">
+      <DependentUpon>wucTransactionACHReadOnly.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucTransactionACHRecurringReadOnly.ascx.cs">
+      <DependentUpon>wucTransactionACHRecurringReadOnly.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucTransactionCCRecurringReadOnly.ascx.cs">
+      <DependentUpon>wucTransactionCCRecurringReadOnly.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucTransactionCredit.ascx.cs">
+      <DependentUpon>wucTransactionCredit.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucTransactionPreset.ascx.cs">
+      <DependentUpon>wucTransactionPreset.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucTransactionRecurring.ascx.cs">
+      <DependentUpon>wucTransactionRecurring.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucTransactionSale.ascx.cs">
+      <DependentUpon>wucTransactionSale.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormPanels\wucWelcome.ascx.cs">
+      <DependentUpon>wucWelcome.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmAddEditInventoryItems.aspx.cs">
+      <DependentUpon>frmAddEditInventoryItems.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmAddEditInvoice.aspx.cs">
+      <DependentUpon>frmAddEditInvoice.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmAddUser.aspx.cs">
+      <DependentUpon>frmAddUser.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmAddUserCorp.aspx.cs">
+      <DependentUpon>frmAddUserCorp.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmAdvancedFilters.aspx.cs">
+      <DependentUpon>frmAdvancedFilters.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmBasicFilters.aspx.cs">
+      <DependentUpon>frmBasicFilters.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmBatchUpload.aspx.cs">
+      <DependentUpon>frmBatchUpload.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmChangePassword.aspx.cs">
+      <DependentUpon>frmChangePassword.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmChangePasswordNotification.aspx.cs">
+      <DependentUpon>frmChangePasswordNotification.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmCustomers.aspx.cs">
+      <DependentUpon>frmCustomers.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmDeviceReputation.aspx.cs">
+      <DependentUpon>frmDeviceReputation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmForgotPassword.aspx.cs">
+      <DependentUpon>frmForgotPassword.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmFraudXPFees.aspx.cs">
+      <DependentUpon>frmFraudXPFees.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmFraudXPFeesConfirm.aspx.cs">
+      <DependentUpon>frmFraudXPFeesConfirm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmGatewayOptions.aspx.cs">
+      <DependentUpon>frmGatewayOptions.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmInventory.aspx.cs">
+      <DependentUpon>frmInventory.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmInventoryItems.aspx.cs">
+      <DependentUpon>frmInventoryItems.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmInvoices.aspx.cs">
+      <DependentUpon>frmInvoices.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmIPGeolocation.aspx.cs">
+      <DependentUpon>frmIPGeolocation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmProfile.aspx.cs">
+      <DependentUpon>frmProfile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmQuickBooks.aspx.cs">
+      <DependentUpon>frmQuickBooks.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmReportBS.aspx.cs">
+      <DependentUpon>frmReportBS.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmReportRL.aspx.cs">
+      <DependentUpon>frmReportRL.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmReportTD.aspx.cs">
+      <DependentUpon>frmReportTD.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmRiskSettings.aspx.cs">
+      <DependentUpon>frmRiskSettings.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmRulesEngine.aspx.cs">
+      <DependentUpon>frmRulesEngine.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmSelectMerchant.aspx.cs">
+      <DependentUpon>frmSelectMerchant.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormProfile\frmWebHostPreview.aspx.cs">
+      <DependentUpon>frmWebHostPreview.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmAchCorrections.aspx.cs">
+      <DependentUpon>frmAchCorrections.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmAchJournal.aspx.cs">
+      <DependentUpon>frmAchJournal.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmAchRefund.aspx.cs">
+      <DependentUpon>frmAchRefund.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmAchResubmit.aspx.cs">
+      <DependentUpon>frmAchResubmit.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmAchReturns.aspx.cs">
+      <DependentUpon>frmAchReturns.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmACHSummary.aspx.cs">
+      <DependentUpon>frmACHSummary.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmBatchSummary.aspx.cs">
+      <DependentUpon>frmBatchSummary.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmBatchTransaction.aspx.cs">
+      <DependentUpon>frmBatchTransaction.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmBatchTransactionCC.aspx.cs">
+      <DependentUpon>frmBatchTransactionCC.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmCapture.aspx.cs">
+      <DependentUpon>frmCapture.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmChangeLogs.aspx.cs">
+      <DependentUpon>frmChangeLogs.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmCustomerBalance.aspx.cs">
+      <DependentUpon>frmCustomerBalance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmDeclineSummary.aspx.cs">
+      <DependentUpon>frmDeclineSummary.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmRecurringDetail.aspx.cs">
+      <DependentUpon>frmRecurringDetail.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmRecurringExpiringCards.aspx.cs">
+      <DependentUpon>frmRecurringExpiringCards.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmRefund.aspx.cs">
+      <DependentUpon>frmRefund.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmReports.aspx.cs">
+      <DependentUpon>frmReports.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmReturnList.aspx.cs">
+      <DependentUpon>frmReturnList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmStatement.aspx.cs">
+      <DependentUpon>frmStatement.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmTransactionDetail.aspx.cs">
+      <DependentUpon>frmTransactionDetail.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormReports\frmTransactionDetail2.aspx.cs">
+      <DependentUpon>frmTransactionDetail2.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormTickets\frmTicketDetail.aspx.cs">
+      <DependentUpon>frmTicketDetail.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormTickets\frmTicketSearch.aspx.cs">
+      <DependentUpon>frmTicketSearch.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormTransaction\frmAchReceipt.aspx.cs">
+      <DependentUpon>frmAchReceipt.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormTransaction\frmCCReceipt.aspx.cs">
+      <DependentUpon>frmCCReceipt.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormTransaction\frmCheck21.aspx.cs">
+      <DependentUpon>frmCheck21.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmLoadLogo.aspx.cs">
+      <DependentUpon>frmLoadLogo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormTransaction\frmPostBlindCredit.aspx.cs">
+      <DependentUpon>frmPostBlindCredit.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormTransaction\frmPostCredit.aspx.cs">
+      <DependentUpon>frmPostCredit.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormTransaction\frmPostRecurring.aspx.cs">
+      <DependentUpon>frmPostRecurring.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormTransaction\frmPostSale.aspx.cs">
+      <DependentUpon>frmPostSale.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormTransaction\frmRecurringAchReceipt.aspx.cs">
+      <DependentUpon>frmRecurringAchReceipt.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormTransaction\frmRecurringCCReceipt.aspx.cs">
+      <DependentUpon>frmRecurringCCReceipt.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormTransaction\frmResponse.aspx.cs">
+      <DependentUpon>frmResponse.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmSignature.aspx.cs">
+      <DependentUpon>frmSignature.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormTransaction\frmVoidTransaction.aspx.cs">
+      <DependentUpon>frmVoidTransaction.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmError.aspx.cs">
+      <DependentUpon>frmError.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmErrorNoAccess.aspx.cs">
+      <DependentUpon>frmErrorNoAccess.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmLogin.aspx.cs">
+      <DependentUpon>frmLogin.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmNoAccess.aspx.cs">
+      <DependentUpon>frmNoAccess.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="frmSplash.aspx.cs">
+      <DependentUpon>frmSplash.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GetPassword.aspx.cs">
+      <DependentUpon>GetPassword.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MasterPageAdmin.master.cs">
+      <DependentUpon>MasterPageAdmin.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MasterPageAlerts.master.cs">
+      <DependentUpon>MasterPageAlerts.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MasterPageDevelopers.master.cs">
+      <DependentUpon>MasterPageDevelopers.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MasterPageLogin.master.cs">
+      <DependentUpon>MasterPageLogin.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MasterPageLogin2.master.cs">
+      <DependentUpon>MasterPageLogin2.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MasterPageNews.master.cs">
+      <DependentUpon>MasterPageNews.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MasterPageNotLoggedIn.master.cs">
+      <DependentUpon>MasterPageNotLoggedIn.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MasterPageResources.master.cs">
+      <DependentUpon>MasterPageResources.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MasterPageTransactions.master.cs">
+      <DependentUpon>MasterPageTransactions.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmCareers.aspx.cs">
+      <DependentUpon>frmCareers.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmChargebackManagement.aspx.cs">
+      <DependentUpon>frmChargebackManagement.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmClientServices.aspx.cs">
+      <DependentUpon>frmClientServices.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmCompany.aspx.cs">
+      <DependentUpon>frmCompany.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmCustomerVault.aspx.cs">
+      <DependentUpon>frmCustomerVault.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmDemoAccount.aspx.cs">
+      <DependentUpon>frmDemoAccount.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmDevelopers.aspx.cs">
+      <DependentUpon>frmDevelopers.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmFAQ.aspx.cs">
+      <DependentUpon>frmFAQ.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmFraudXP.aspx.cs">
+      <DependentUpon>frmFraudXP.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmGlobalProcessing.aspx.cs">
+      <DependentUpon>frmGlobalProcessing.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmNews.aspx.cs">
+      <DependentUpon>frmNews.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmPaymentGateway.aspx.cs">
+      <DependentUpon>frmPaymentGateway.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmPayPal.aspx.cs">
+      <DependentUpon>frmPayPal.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmPayPalPermissionsReturn.aspx.cs">
+      <DependentUpon>frmPayPalPermissionsReturn.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmPCIDDSCompliance.aspx.cs">
+      <DependentUpon>frmPCIDDSCompliance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmPress.aspx.cs">
+      <DependentUpon>frmPress.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmPrivacyPolicy.aspx.cs">
+      <DependentUpon>frmPrivacyPolicy.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmRecurringBilling.aspx.cs">
+      <DependentUpon>frmRecurringBilling.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmReporting.aspx.cs">
+      <DependentUpon>frmReporting.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmRiskManagement.aspx.cs">
+      <DependentUpon>frmRiskManagement.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmSecuredACHPrivacyPolicy.aspx.cs">
+      <DependentUpon>frmSecuredACHPrivacyPolicy.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmSecuredACHTermsOfUse.aspx.cs">
+      <DependentUpon>frmSecuredACHTermsOfUse.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmSupport.aspx.cs">
+      <DependentUpon>frmSupport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmTermsOfUse.aspx.cs">
+      <DependentUpon>frmTermsOfUse.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmTokenization.aspx.cs">
+      <DependentUpon>frmTokenization.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmUpdateXP.aspx.cs">
+      <DependentUpon>frmUpdateXP.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\frmUpdateXP.aspx.designer.cs">
+      <DependentUpon>frmUpdateXP.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\PageImageCaptcha.aspx.cs">
+      <DependentUpon>PageImageCaptcha.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\PageImageCaptcha.aspx.designer.cs">
+      <DependentUpon>PageImageCaptcha.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NotLoggedIn\wucCaptcha.ascx.cs">
+      <DependentUpon>wucCaptcha.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NotLoggedIn\wucCaptcha.ascx.designer.cs">
+      <DependentUpon>wucCaptcha.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\geti.eftchecks.getigateway\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="bin\" />
+    <Folder Include="obj\Debug\TempPE\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App_Themes\Blue\Images\Navbg.psd" />
+    <Content Include="Documents\CheatSheet.pdf" />
+    <None Include="FormHome\frmSupportOld.aspx.cs.exclude" />
+    <None Include="FormHome\frmSupportOld.aspx.exclude" />
+    <None Include="FormProfile\frmInvoice.aspx.cs.exclude" />
+    <None Include="FormProfile\frmInvoice.aspx.exclude" />
+    <None Include="Images\arrowbullet.psd" />
+    <None Include="Images\bg-interior-tile-drk.psd" />
+    <None Include="Images\bg-interior-tile-drk2.psd" />
+    <None Include="Images\BuyWord.psd" />
+    <None Include="Images\checkimage.psd" />
+    <None Include="Images\FinanceWord.psd" />
+    <None Include="Images\how_it_works.psd" />
+    <None Include="Images\logo.psd" />
+    <None Include="Images\logo2.psd" />
+    <None Include="Images\logo3.psd" />
+    <None Include="Images\logo4.psd" />
+    <None Include="Images\logo5.psd" />
+    <None Include="Images\logo6.psd" />
+    <None Include="Images\menuheader.psd" />
+    <None Include="Images\Nav2.psd" />
+    <None Include="Images\Nav3.psd" />
+    <None Include="Images\Nav4.psd" />
+    <None Include="Images\navcell.psd" />
+    <None Include="Images\navleft.psd" />
+    <None Include="Images\navright.psd" />
+    <None Include="Images\Required.psd" />
+    <None Include="Images\RequiredField.psd" />
+    <None Include="Images\roundedcorners.psd" />
+    <None Include="Images\roundedcorners2.psd" />
+    <None Include="Images\roundedcorners3.psd" />
+    <None Include="Images\roundedcorners4.psd" />
+    <None Include="Images\section_title_bottom.psd" />
+    <None Include="Images\section_title_top.psd" />
+    <None Include="Images\SellWord.psd" />
+    <None Include="Images\xp5.psd" />
+    <Content Include="MasterPageAdmin.master" />
+    <Content Include="MasterPageAlerts.master" />
+    <Content Include="MasterPageDevelopers.master" />
+    <Content Include="MasterPageLogin.master" />
+    <Content Include="MasterPageLogin2.master" />
+    <Content Include="MasterPageNews.master" />
+    <Content Include="MasterPageNotLoggedIn.master" />
+    <Content Include="MasterPageResources.master" />
+    <Content Include="MasterPageTransactions.master" />
+    <None Include="obj\Debug\DesignTimeResolveAssemblyReferencesInput.cache" />
+    <None Include="PrivateLabel\BCCSecuredACH.com-Log" />
+    <Content Include="Resources\asp.zip" />
+    <None Include="Resources\Batch_CC.xls" />
+    <Content Include="Resources\catalog.zip" />
+    <Content Include="Resources\csharp.zip" />
+    <None Include="Resources\Interface_Guide.pdf" />
+    <None Include="Resources\Interface_Guide_SecuredACH.pdf" />
+    <Content Include="Resources\php.zip" />
+    <None Include="Resources\VT_User_Guide.pdf" />
+    <None Include="Resources\VT_User_Guide_SecuredACH.pdf" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="licenses.licx" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Library\BusinessObjects\PaymentXP.BusinessObjects.csproj">
+      <Project>{c303c360-6dde-4eb0-8b1b-34b5cacf9da2}</Project>
+      <Name>PaymentXP.BusinessObjects</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Library\DataObjects\PaymentXP.DataObjects.csproj">
+      <Project>{d8578f9a-b7ba-4723-9d30-90310312e3e3}</Project>
+      <Name>PaymentXP.DataObjects</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Library\Facade\PaymentXP.Facade.csproj">
+      <Project>{b88d24ff-1177-4c8d-a163-5df1a94382f5}</Project>
+      <Name>PaymentXP.Facade</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Library\Meritus.AccountUpdater\Meritus.AccountUpdater.Core\Meritus.AccountUpdater.Core.csproj">
+      <Project>{08722aee-8be9-4899-a177-9e17e8471f16}</Project>
+      <Name>Meritus.AccountUpdater.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Library\Meritus.AccountUpdater\Meritus.AccountUpdater.Infrastructure\Meritus.AccountUpdater.Infrastructure.csproj">
+      <Project>{db6110a2-8b8d-44b1-9123-270d912ea3a6}</Project>
+      <Name>Meritus.AccountUpdater.Infrastructure</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Library\WebControls\PaymentXP.WebControls.csproj">
+      <Project>{1ae760d4-9e99-4612-a5fc-a2716a4b15ba}</Project>
+      <Name>PaymentXP.WebControls</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\NetCore\Services\Paysafe.TwoFactorAuth.Client\Paysafe.TwoFactorAuth.Client.csproj">
+      <Project>{4F1A5EF2-6498-4E3D-9892-23D398ECD847}</Project>
+      <Name>Paysafe.TwoFactorAuth.Client</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="https://getigateway.eftchecks.com/webservices/remoteaccess.asmx%3fdisco">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\geti.eftchecks.getigateway\</RelPath>
+      <UpdateFromURL>https://getigateway.eftchecks.com/webservices/remoteaccess.asmx%3fdisco</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>pxp_com_eftchecks_getigateway_RemoteAccess</CachedSettingsPropName>
+    </WebReferenceUrl>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v11.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>52147</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>
+          </IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

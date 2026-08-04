@@ -1,0 +1,136 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="frmAchTransaction.aspx.cs" Inherits="frmAchTransaction" Title="Untitled Page" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head id="Head1" runat="server">
+    <title>Untitled Page</title>
+</head>
+<body>
+
+    <form id="form1" runat="server">
+
+
+<asp:Panel ID="pnlDetails" runat="server" Height="" Width="">
+
+<div class="bucket">
+	<div class="buckethdr">
+	    <b>ACH Transaction</b></div>
+	<div class="bucketbdy">
+ <table cellpadding="5">
+     <tr>
+         <td style="width: 130px">
+             Trans ID:</td>
+         <td>
+             <asp:Label ID="TransID" runat="server" Text="Label"></asp:Label></td>
+     </tr>
+     <tr>
+         <td style="width: 130px">
+             Payment Type:</td>
+         <td>
+             <asp:Label ID="lblPaymentType" runat="server" Text=""></asp:Label>
+         </td>
+     </tr>
+    <tr>
+        <td style="width: 130px">Account Type:</td>
+        <td>
+            <asp:Label ID="lblBankAccountType" runat="server" Text=""></asp:Label></td>
+    </tr>
+    <tr>
+        <td style="width: 130px">Routing Number:</td>
+        <td><asp:Label ID="RoutingNumber" runat="server" Text=""></asp:Label>
+            
+        </td>
+    </tr>
+    <tr>
+        <td style="width: 130px">Account Number:</td>
+        <td><asp:Label ID="MaskedAccountNumber" runat="server" Text=""></asp:Label>
+           
+        </td>
+    </tr>
+    <tr>
+        <td style="width: 130px">Name on Account:</td>
+        <td><asp:Label ID="AccountName" runat="server" Text=""></asp:Label>
+            </td>
+    </tr>
+     <tr>
+         <td style="width: 130px">Merchant Name:
+         </td>
+         <td><asp:Label ID="MerchantName" runat="server" Text=""></asp:Label>
+         </td>
+     </tr>
+     <tr>
+         <td style="width: 130px">
+             Posted Date:</td>
+         <td>
+             <asp:Label ID="PostedDate" runat="server" Text=""></asp:Label>
+         </td>
+     </tr>
+    <tr>
+        <td style="width: 130px">Process Date:</td>
+        <td><asp:Label ID="NextProcessDate" runat="server" Text=""></asp:Label>
+            
+        </td>
+    </tr>
+</table>
+	</div> 
+</div> 
+
+<br />
+<div class="bucket">
+	<div class="buckethdr">
+	    <b>Order Information</b></div>
+	<div class="bucketbdy">
+<table cellpadding="5">  
+    <tr>
+        <td style="width: 130px">Amount:</td>
+        <td><asp:Label ID="Amount" runat="server" Text=""></asp:Label>
+            
+        </td>
+    </tr>  
+    <tr>
+        <td style="width: 130px">Reference Number:</td>
+        <td><asp:Label ID="ReferenceNumber" runat="server" Text=""></asp:Label>
+            </td>
+    </tr>
+    <tr>
+        <td style="width: 130px">Description:</td>
+        <td><asp:Label ID="Description" runat="server" Text=""></asp:Label>
+            </td>
+    </tr>
+    <tr>
+        <td style="width: 130px">Email:</td>
+        <td><asp:Label ID="Email" runat="server" Text=""></asp:Label>
+            </td>
+    </tr>
+</table>
+
+
+<br />
+
+<div style="width:100%">
+    <div class="leftcolumn">
+    <asp:Button ID="btnBack" runat="server" Text="Back" OnClick="btnBack_Click"/> &nbsp; 
+        <asp:Button ID="btnAddRecurring" runat="server" Text="Add Recurring" OnClick="btnAddRecurring_Click" />
+    </div>
+    
+    <div class="rightcolumn"> 
+    
+    <asp:HyperLink ID="lnkReceipt" runat="server" Target="_blank" NavigateUrl="~/FormTransaction/frmAchReceipt.aspx"><span style="height:25px;vertical-align:middle;"><asp:Image ID="Image1" runat="server" SkinID="PrintReceipt" /></span><span style="margin-left:5px;">Print Receipt</span></asp:HyperLink>
+    </div>
+</div>
+
+
+
+      	</div> 
+</div> 
+ 
+    
+   </asp:Panel>
+
+ 
+    </form>
+
+</body>
+</html>
+

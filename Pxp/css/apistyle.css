@@ -1,0 +1,421 @@
+/*PXP-7593:API Documentation Rebranding Sanidhya Kumar:Start*/
+@import url("https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css");
+@font-face {
+    font-family: "Berlingske Sans";
+    src: url("../fonts/BerlingskeSans-DBd.eot");
+    src: url("../fonts/BerlingskeSans-DBd.eot?#iefix") format("embedded-opentype"), url("../fonts/BerlingskeSans-DBd.woff2") format("woff2"), url("../fonts/BerlingskeSans-DBd.woff") format("woff");
+    font-weight: 600;
+    font-style: normal;
+}
+body {
+    font-family: 'Source Sans Pro' !important;
+}
+
+.panel-title > a:before {
+
+    float: left!important;
+    font-family: FontAwesome;
+    content: "\f068";
+    padding: 2px 3px 0px 3px;
+    margin-right: 11px;
+    color:#FF5073;
+   /*border:1px solid #FF5073;*/
+    font-size: 12px;
+    /*color: #fff;*/
+    font-weight: 100;
+}
+.panel-title > a.collapsed:before {
+    float: left !important;
+    content:"\f067";
+    /*background: #FF5073;*/
+    /*border: 1px solid #FF5073;*/
+}
+.panel-title > a:hover, 
+.panel-title > a:active, 
+.panel-title > a:focus  {
+    text-decoration:none;
+}
+.accordion-submenu .panel-title > a:before {
+	float: left !important;
+    content: "";
+     background:    #FF5073;
+    border: 1px solid   #FF5073;
+    border-radius: 50px;
+    height: 8px;
+    width: 5px;
+    margin-top: 5px;
+}
+.accordion-submenu .panel-body
+{
+    margin-left: 25px;
+    margin-top: 0px;
+    padding-top: 0px;
+}
+.accordion-submenu .panel-body h4
+{
+	margin-top:10px;
+}
+
+.accordion-submenu .panel-body h4 a
+{
+	color: #000;
+    font-size: 13px;
+    font-weight: 400;
+}
+.mar-top20
+{
+	margin-top:20px;
+}
+.bg-box-shadow
+{
+	box-shadow: 0px 0px 0px 1px #f1f1f1;
+    padding: 0px 30px;
+
+}
+.panel-group .panel-heading + .panel-collapse > .list-group, .panel-group .panel-heading + .panel-collapse > .panel-body {
+        border-top: 1px solid #FF5073;
+}
+#globalapi h3 {
+    font-family: "Berlingske Sans";
+    color: #2d2341;
+    font-size: 18px;
+    font-weight: normal;
+}
+#globalapi h2 {
+    font-family: "Berlingske Sans";
+    color: #2d2341;
+    font-size: 22px;
+    font-weight: normal;
+    border-bottom: solid 1px #ababab;
+}
+#globalapi h2 {
+    border: 1px solid;
+    border-image-slice: 1;
+    border-width: 1px;
+    border-image-source: linear-gradient(to left, #7887E6, #FF5073);
+    border-left: 0;
+    border-right: 0;
+    border-top: 0;
+}
+#globalapi h1 {
+    font-family: "Berlingske Sans";
+    color: #2d2341;
+    font-size: 26px;
+    font-weight: normal;
+    /*border-bottom: solid 1px #FF5073;*/
+}
+#globalapi h1 {
+    border: 1px solid;
+    border-image-slice: 1;
+    border-width: 2px;
+    border-image-source: linear-gradient(to left, #7887E6, #FF5073);
+    border-left: 0;
+    border-right: 0;
+    border-top: 0;
+}
+
+.noicn:before {display:none !important;
+}
+
+p {font-size:14px;
+}
+.docsection h1 {font-weight:normal;
+}
+body.custom .accordion-submenu .panel-body .panel-group .panel-title a:before{
+    float: left!important;
+    font-family: FontAwesome;
+    content: "\f068";
+    padding: 2px 3px 0px 3px;
+    margin-right: 11px;
+    color: #FF5073;
+    /*border: 1px solid #FF5073;*/
+    font-size: 12px;
+    /*color: #fff;*/
+    font-weight: 100;
+}
+
+.pageheader
+{
+	width: 100%;
+	color: #000 !important; /*#0f67a1; #0a94d6*/
+	font-weight:normal;
+	font-size: 22px;
+	padding: 0px 0px 0px 0px;
+}
+#mps-siteContain
+{
+	max-width: 100%;
+	margin: 0 auto;
+}
+#mps-interior #mps-primaryContent p, #mps-interior #mps-primaryContent li
+{
+	font-size: 14px; /*font-size: 1.5em;*/
+	line-height: 1.5 !important;
+	font-weight: normal;
+}
+#api-logo
+{
+	float: left;
+	padding-left: 40px;
+	
+}
+#api-logo img 
+{
+width:80%;
+}
+#api-right-header {
+    float: right;
+    margin-right: 40px;
+}
+#mps-footing-copyright, #mps-footing-support, #mps-footing-latest, #mps-footing-divider, #mps-footing-about
+{
+	float: none;
+}
+#mps-interiorNavigation {border-style: none;
+    border-color: inherit;
+    border-width: medium;
+    width:22%;float:left;background:;
+}
+#mps-primaryContent {width:68%; float:left;margin-left:2%;
+}
+#mps-content {padding-top:0;
+}
+.get {margin-left:30px;padding-top:10px;
+}
+.liExamples {display:none;
+}
+.panel-heading {padding:5px 0;
+}
+.panel-default > .panel-heading {background:transparent;
+}
+.panel-group .panel + .panel {padding:0px 0;
+}
+.exphp {display:none;
+}
+.expython {display:none;
+}
+.panel-default > .panel-heading {
+    border-top:0;border-left:0;border-right:none;border-bottom:1px solid #f5f5f5; padding:20px 15px;
+}
+#mps-interiorNavigation {border:none;
+}
+.panel-default {border:none;
+}
+.panel-pdd {padding:20px 15px !important;
+}
+#mps-interiorNavigation {background:transparent;padding:0;
+}
+#accordion21 {margin-bottom:0;padding-left:20px;
+}
+.panel {box-shadow:none;
+}
+.left-padd {padding-left:20px;
+}
+/*PXP-7686 changes by sanidhya*/
+.left-padd li a{
+    color:#000 !important;
+    font-size:15px; 
+    padding-bottom:10px;
+    font-weight:normal;
+
+}
+.left-padd li{
+    padding-bottom:10px !important;
+ }
+.panel-title {
+    margin-bottom:10px;
+    font-size:16px; 
+    font-weight:normal;
+}
+.panel-border {
+    border-bottom:1px solid #f5f5f5;
+}
+.left-padd li:before {
+    float: left !important;
+    content: "";
+    background: #FF5073;
+    border: 1px solid #FF5073;
+    border-radius: 100%;
+    height: 8px;
+    width: 8px;
+    margin-top: 5px;
+    margin-right: 10px;
+}
+.left-padd li:first-child {padding-top:10px; line-height:normal;
+}
+#subnavSimple {position:fixed;overflow:scroll;height:100vh;width:300px;top:14vh;
+}
+.panel-body {padding-bottom:0;
+}
+.panel-collapse {border-top:1px solid #FF5073;
+}
+.fixedmenu .panel-collapse {
+    border-top:none;
+}
+#collapseTwo .panel-body{border:none;
+}
+#collapseTwoseven {padding-top:10px;
+}
+#fixedmenu {left:2% !important;
+}
+#mps-footing {display:none;
+}
+.footer {position: fixed;
+    bottom: 0px;
+    background: #e5e5e5;
+    width: 100%;
+    padding: 5px 0;
+    color:#000;
+    border-top:1px solid #ddd;
+}
+.header {border-bottom: 1px solid #ddd;
+    position: fixed;
+    width: 100%;
+    background: #fff;
+    z-index: 9999;
+    margin-bottom:22px;
+    padding-bottom:10px;
+    top:0;
+    padding-top:22px;
+}
+#mps-secondaryNavigation {display:none;
+}
+body#mps-interior #mps-header {height:auto;padding:10px 0;
+}
+.docsection {
+    margin-bottom: 40px;
+    position: absolute;
+    /*top: 75px;*/
+}
+.header2 {display:none;
+}
+#accordion {position:relative;top:55px;
+}
+#globalapi {
+    position:relative !important;
+    top:auto !important;
+}
+.gateheader {padding:10px 0;
+}
+#accordion .panel, #accordion1 .panel {border-bottom:1px solid #f5f5f5;border-radius:0;
+}
+.language {padding-left:10px;
+}
+.left-padd {
+    border:none;
+}
+.over-padd{
+   padding-left:35px !important;
+}
+a:focus{outline:none;
+}
+#accordion1 {
+    display:block;
+}
+
+body.custom .panel-collapse {
+    border-top: none;
+}
+body.custom{
+    background-color: #fff;
+    color: #000;
+}
+body.custom #fixedmenu {
+    width:280px;
+    top: auto;
+    bottom:0;
+    height:calc(100% - 79px);
+    overflow: auto;
+}
+body.custom #accordion {
+    top: 5px;
+}
+body.custom #globalapi {
+    top: auto;
+}
+body.custom .bigspace {
+    height: 80px;
+}
+body.custom .bigspace.auto {
+    height: auto;
+}
+body.custom .over-padd, body.custom .panel-body ul {
+    padding-left: 0 !important;
+    list-style: none;
+    margin-left: 0;
+}
+body.custom #collapseTwo > .panel-body{
+    border-top:1px solid #FF5073;
+}
+body.custom #accordion21 {
+    padding-left: 0px;
+}
+body.custom .accordion-submenu .panel-body {
+    margin-left: 0px;
+}
+.flex-row {
+    display:flex !important;
+}
+.flex-col {
+   flex:1;
+}
+/*PXP-7686 changes by sanidhya*/
+.subchild-margin {
+    margin-top: -30px;
+    margin-left: -20px;
+}
+.pxp-margin {
+    margin-top: -10px;
+    margin-left: -10px;
+}
+.pxp-code-margin 
+{
+    margin-top: -15px;
+    margin-left: 15px;
+}
+.yellow-box {
+    background: #fffacc;
+    color: #333;
+    padding:20px;
+    position:relative;
+    border-left:8px solid #ffe600!important;
+    display:flex;
+
+}
+.yellow-box-icon {
+    width:65px;
+    font-size:30px;
+
+}
+
+
+
+/*PXP-7593:API Documentation Rebranding Sanidhya Kumar:End*/
+
+.display_none {
+    display: none;
+}
+
+.display_content {
+    display: initial;
+}
+
+#globalapi {
+    padding-bottom: 5%;
+}
+
+table.table-examples tr.row-example-1 {
+    background-color: #d6eafb;
+}
+
+table.table-examples tr.row-example-1 + tr.row-example-1 {
+    border-top-style: hidden;
+}
+
+table.table-examples tr.row-example-2 {
+    background-color: #fff;
+}
+
+table.table-examples tr.row-example-2 + tr.row-example-2 {
+    border-top-style: hidden;
+}

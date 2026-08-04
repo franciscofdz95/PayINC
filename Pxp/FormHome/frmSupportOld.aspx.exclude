@@ -1,0 +1,38 @@
+<%@ Page Language="C#" MasterPageFile="~/MasterPageMain.master" AutoEventWireup="true" CodeFile="frmSupportOld.aspx.cs" Inherits="frmSupport" Title="Support" %>
+
+
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
+
+    <div style="height:500px">
+        <p>
+            <strong>Payment XP</strong><br>
+              9841 Irvine Center Dr. STE 130<br>
+              Irvine, CA 92618 
+        </p>
+            
+        <p>Phone: 949.748.7360 <br>
+              Fax: 949.315.3216
+        </p>
+        
+        <p>
+            <span><strong>Email Contacts</strong><br>
+              <br>
+              <strong>Customer Service</strong><br>
+              <span class="defaultmenu"><a href="mailto:mnguyen@paymentxp.com">support@paymentxp.com</a></span> <br>
+              <br>
+        </p>  
+        
+        <p>     
+              Download user guide 
+                <a href="#" onclick="OpenNewWindow('../VT_User_Guide.pdf');" >User Guide</a>
+        </p>
+            
+        <p><span><em>E-mail requests will receive a response 
+              within one business day.</em></span>
+        </p>
+            
+        <p>&nbsp;</p>
+            
+    </div>
+ 
+</asp:Content>

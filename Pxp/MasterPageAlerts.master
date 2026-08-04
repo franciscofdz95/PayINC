@@ -1,0 +1,102 @@
+<%@ Master Language="C#" AutoEventWireup="true"
+    Inherits="MasterPageAlerts" Codebehind="MasterPageAlerts.master.cs" %>
+<%@ Register Src="~/FormPanels/wucFooter.ascx" TagPrefix="uc" TagName="Footer" %>
+<%@ Register Src="FormPanels/wucWelcome.ascx" TagName="wucWelcome" TagPrefix="uc3" %>
+<%@ Register Src="FormPanels/wucMeritusAlerts.ascx" TagName="wucMeritusAlerts" TagPrefix="uc2" %>
+<%@ Register Src="FormPanels/wucNav.ascx" TagName="wucNav" TagPrefix="uc1" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Untitled Page</title>
+    <asp:placeholder id="ph" runat="server"></asp:placeholder>
+    <asp:contentplaceholder id="cphHeader" runat="server"></asp:contentplaceholder>
+</head>
+<body id="mps-interior">
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server">
+        </asp:ScriptManager>
+        <div id="mps-siteContain">
+            <div id="mps-header">
+                <div id="mps-logo">
+                    <asp:HyperLink ID="HyperLink1" NavigateUrl="~/FormHome/frmDesktop.aspx" runat="server">
+                        <asp:Image ID="imgLogo" runat="server" ImageUrl="~/Images/logodarkblue.gif" /></asp:HyperLink>
+                </div>
+                <div id="mps-right-header">
+                    <table border="0" cellpadding="0" cellspacing="0">
+                        <tr>
+                            <td align="right">
+                                <uc3:wucWelcome ID="WucWelcome1" runat="server" />
+                            </td>
+                            <td>
+                                <div id="mps-primaryNavigation">
+                                    <ul>
+                                        <li>
+                                            <asp:HyperLink ID="lnkGetPassword" runat="server" NavigateUrl="~/GetPassword.aspx">Forgot Password?</asp:HyperLink></li>
+                                        <li>
+                                            <asp:LinkButton ID="lnkLogout" runat="server" CausesValidation="false" OnClick="lnkLogout_Click">Logout</asp:LinkButton></li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div>
+                    <asp:Panel ID="pnlMain" runat="server">
+                        <div id="mps-secondaryNavigation">
+                            <ul>
+                                <li>
+                                    <asp:HyperLink NavigateUrl="~/FormHome/frmDesktop.aspx" runat="server">
+                                        <asp:Image ID="Image1" ImageUrl="~/Images/navbardesktop.gif" runat="server" />
+                                    </asp:HyperLink></li>
+                                <li>
+                                    <asp:HyperLink ID="lnkAlerts" NavigateUrl="~/FormHome/frmAlerts.aspx" runat="server">
+                                        <asp:Image ID="Image2" ImageUrl="~/Images/navbaralerts.gif" runat="server" />
+                                    </asp:HyperLink></li>
+                                <li>
+                                    <asp:HyperLink ID="HyperLink2" NavigateUrl="~/FormHome/frmProducts.aspx" runat="server">
+                                        <asp:Image ID="Image3" ImageUrl="~/Images/products_nav2.gif" runat="server" />
+                                    </asp:HyperLink></li>
+                            </ul>
+                            <div style="clear: both">
+                            </div>
+                        </div>
+                    </asp:Panel>
+                </div>
+            </div>
+            <div id="mps-content" class="mps-clearfix">
+                <div id="mps-interiorNavigation" class="menublock">
+                    <asp:Panel ID="pnlMenu" runat="server" Height="" Width="">
+                        <h5 class="mhead">
+                            Alerts</h5>
+                        <uc2:wucMeritusAlerts ID="WucMeritusAlerts1" CssClass="nopadding" runat="server" />
+                    </asp:Panel>
+                </div>                
+                <div id="mps-primaryContent" class="roundBottom">
+                   <span class="mps-label">
+                    <asp:Label ID="lblPageTitle" runat="server" Text="Label"></asp:Label>
+                </span>
+                     <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+            </div>
+            <uc:Footer runat="server" ID="Footer1"  PrivacyPolicyUrl="https://www.paysafe.com/en/paysafegroup/comprehensive-privacy-policy/" TermsOfUseUrl="~/TermofUse.htm"/>
+        </div>
+         
+    </form>
+
+    <script type="text/javascript">
+
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-31490092-1']);
+      _gaq.push(['_trackPageview']);
+
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+
+    </script>
+
+</body>
+</html>
