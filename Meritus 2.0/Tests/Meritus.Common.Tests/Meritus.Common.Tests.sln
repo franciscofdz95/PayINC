@@ -1,0 +1,26 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Meritus.Common.Tests", "Meritus.Common.Tests.csproj", "{0F9AD0AF-098B-47A6-8659-D268EEA1A670}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Meritus.Common", "..\..\Common\Meritus.Common\Meritus.Common.csproj", "{0A3D5159-BC64-4048-A906-87458B32038A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0F9AD0AF-098B-47A6-8659-D268EEA1A670}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0F9AD0AF-098B-47A6-8659-D268EEA1A670}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0F9AD0AF-098B-47A6-8659-D268EEA1A670}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0F9AD0AF-098B-47A6-8659-D268EEA1A670}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0A3D5159-BC64-4048-A906-87458B32038A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0A3D5159-BC64-4048-A906-87458B32038A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0A3D5159-BC64-4048-A906-87458B32038A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0A3D5159-BC64-4048-A906-87458B32038A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

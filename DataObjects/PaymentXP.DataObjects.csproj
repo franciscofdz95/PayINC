@@ -1,0 +1,173 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{D8578F9A-B7BA-4723-9D30-90310312E3E3}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>PaymentXP.DataObjects</RootNamespace>
+    <AssemblyName>PaymentXP.DataObjects</AssemblyName>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>2.0</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="FluentValidation, Version=6.2.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\ProofConcepts\MBCEmailParser\MBCEmailParser\packages\FluentValidation.6.2.1.0\lib\portable-net40+sl50+wp80+win8+wpa81\FluentValidation.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Runtime.Caching" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Api\DataApi.cs" />
+    <Compile Include="Chargebacks\DataCBCase.cs" />
+    <Compile Include="Chargebacks\DataCBDef.cs" />
+    <Compile Include="Chargebacks\DataCBDisputeTemplate.cs" />
+    <Compile Include="Chargebacks\DataCBDocument.cs" />
+    <Compile Include="Chargebacks\DataCBReasonCodes.cs" />
+    <Compile Include="Chargebacks\DataCBResponse.cs" />
+    <Compile Include="Chargebacks\DataCBRuleset.cs" />
+    <Compile Include="Chargebacks\DataCBUniversalCode.cs" />
+    <Compile Include="Collection\CacheDictionary.cs" />
+    <Compile Include="Collection\DataAppResource.cs" />
+    <Compile Include="DataAlert.cs" />
+    <Compile Include="DataBillRetry.cs" />
+    <Compile Include="DataChangeLogs.cs" />
+    <Compile Include="DataCompliance.cs" />
+    <Compile Include="DataContact.cs" />
+    <Compile Include="DataCrawler.cs" />
+    <Compile Include="DataAccess.cs" />
+    <Compile Include="DataCreditDecisionCall.cs" />
+    <Compile Include="DataDocuments.cs" />
+    <Compile Include="DataMBCMerchants.cs" />
+    <Compile Include="DataMerchantNotification.cs" />
+    <Compile Include="DataMicroBilt.cs" />
+    <Compile Include="DataMRule.cs" />
+    <Compile Include="DataNotifications.cs" />
+    <Compile Include="DataProduct.cs" />
+    <Compile Include="DataReceiptConfiguration.cs" />
+    <Compile Include="DataResiduals.cs" />
+    <Compile Include="DataSalesForce.cs" />
+    <Compile Include="DataScoreCard.cs" />
+    <Compile Include="DataUser.cs" />
+    <Compile Include="FraudXP\DataFXPFilter.cs" />
+    <Compile Include="FraudXP\DataRules.cs" />
+    <Compile Include="Leads\DataLeadServices.cs" />
+    <Compile Include="App\DataApp.cs" />
+    <Compile Include="Notify\DataNotification.cs" />
+    <Compile Include="PwdChangeConfig.cs" />
+    <Compile Include="Reporting\DataACHReports.cs" />
+    <Compile Include="Reporting\DataBankFiles.cs" />
+    <Compile Include="Reporting\DataCCBatchDeposits.cs" />
+    <Compile Include="Reporting\DataCCPreresolved.cs" />
+    <Compile Include="Reporting\DataCCChargebacks.cs" />
+    <Compile Include="Reporting\DataCCRetrievals.cs" />
+    <Compile Include="Reporting\DataFraudDetails.cs" />
+    <Compile Include="Reporting\DataReport.cs" />
+    <Compile Include="Reporting\DataRDRRules.cs" />
+    <Compile Include="Reserve\DataReserve.cs" />
+    <Compile Include="Tickets\DataTicket.cs" />
+    <Compile Include="Tickets\DataTicketCategories.cs" />
+    <Compile Include="Tickets\DataTicketNotes.cs" />
+    <Compile Include="Transaction\DataCreditCardTransaction.cs" />
+    <Compile Include="Transaction\DataAchTransaction.cs" />
+    <Compile Include="DataLayer.cs" />
+    <Compile Include="Leads\DataAgent.cs" />
+    <Compile Include="Leads\DataAppointment.cs" />
+    <Compile Include="Leads\DataCommunication.cs" />
+    <Compile Include="Leads\DataLead.cs" />
+    <Compile Include="Leads\DataLeadNotes.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Reporting\DataTransactionDate.cs" />
+    <Compile Include="Transaction\DataDenariiPay.cs" />
+    <Compile Include="Transaction\DataGatewayPage.cs" />
+    <Compile Include="Transaction\DataMPSLogo.cs" />
+    <Compile Include="Transaction\DataMPSEmailTemplate.cs" />
+    <Compile Include="Transaction\DataMPSTheme.cs" />
+    <Compile Include="Transaction\DataOTPGeneration.cs" />
+    <Compile Include="Transaction\DataPaymentToken.cs" />
+    <Compile Include="Transaction\DataRawDataTransactions.cs" />
+    <Compile Include="Transaction\DataSecurePay.cs" />
+    <Compile Include="Transaction\DataSettlement.cs" />
+    <Compile Include="Transaction\DataToken.cs" />
+    <Compile Include="Zeus\DataAchMerchant.cs" />
+    <Compile Include="Zeus\DataConditions.cs" />
+    <Compile Include="Zeus\DataEmployee.cs" />
+    <Compile Include="Zeus\DataEquipment.cs" />
+    <Compile Include="Zeus\DataETF.cs" />
+    <Compile Include="NetConnectExperian\DataNetConnect.cs" />
+    <Compile Include="Zeus\DataMerchantApp.cs" />
+    <Compile Include="Zeus\DataMerchantAppPaging.cs" />
+    <Compile Include="Zeus\DataMerchantBoarding.cs" />
+    <Compile Include="Zeus\DataMerchantRequiredDocument.cs" />
+    <Compile Include="Zeus\DataMerchantServices.cs" />
+    <Compile Include="Zeus\DataMeritusAlerts.cs" />
+    <Compile Include="Zeus\DataMeritusNews.cs" />
+    <Compile Include="Zeus\DataNews.cs" />
+    <Compile Include="Zeus\DataPendingTerminals.cs" />
+    <Compile Include="Zeus\DataRisk.cs" />
+    <Compile Include="DataRDR.cs" />
+    <Compile Include="DataSecurity.cs" />
+    <Compile Include="Zeus\DataTerminalDeployment.cs" />
+    <Compile Include="Zeus\DataTerminals.cs" />
+    <Compile Include="Zeus\DataUnderwritng.cs" />
+    <Compile Include="Zeus\DataVerifications.cs" />
+    <Compile Include="Zeus\DataWSCompliance.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BusinessObjects\PaymentXP.BusinessObjects.csproj">
+      <Project>{c303c360-6dde-4eb0-8b1b-34b5cacf9da2}</Project>
+      <Name>PaymentXP.BusinessObjects</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CommonUtility\CommonUtility.csproj">
+      <Project>{5e11485d-c802-4d56-951b-efc1f4e05117}</Project>
+      <Name>CommonUtility</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,2054 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://microsoft.com/webservices/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://microsoft.com/webservices/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;H2&gt;Welcome to the DenariiPay Web Service Platform.&lt;/H2&gt;
+&lt;H3&gt;Following is a list of all supported operations. For more information, visit our website:&lt;/H3&gt;&lt;br/&gt;
+&lt;a href='http://www.denariisystems.com' target='denarii'&gt;http://www.denariisystems.com&lt;/a&gt;&lt;br/&gt;
+&lt;a href='http://www.denariisystems.com' target='denarii'&gt;&lt;img border='0' src='images/logo_denarii.png' alt=''/&gt;&lt;/a&gt;
+&lt;br/&gt;&amp;nbsp;&lt;br/&gt;&amp;nbsp;&lt;br/&gt;</wsdl:documentation>
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://microsoft.com/webservices/">
+      <s:element name="DebitCardGetCardBalance">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPIN" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfIPGProperty">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="IPGProperty" nillable="true" type="tns:IPGProperty" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="IPGProperty">
+        <s:attribute name="m_sKey" type="s:string" />
+        <s:attribute name="m_sValue" type="s:string" />
+      </s:complexType>
+      <s:element name="DebitCardGetCardBalanceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DebitCardGetCardBalanceResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DenariiPayResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="m_bSuccess" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="m_nTransactionId" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="m_nAmount" type="s:double" />
+          <s:element minOccurs="1" maxOccurs="1" name="m_nResponseCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="m_sResponseText" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="m_sAuthorizationCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="m_nReferenceTransactionId" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="m_sName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="m_sAddress" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="m_sCity" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="m_sState" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="m_sZipcode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="m_sCountry" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="m_sExplanation" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="m_Properties" type="tns:ArrayOfIPGProperty" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="DebitCardGetCardInformation">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPIN" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DebitCardGetCardInformationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DebitCardGetCardInformationResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DebitCardLoadCardBalance">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPIN" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nAmount" type="s:double" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DebitCardLoadCardBalanceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DebitCardLoadCardBalanceResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DebitCardTransferFunds">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sFromCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sFromPIN" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sToCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sToPIN" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nAmount" type="s:double" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DebitCardTransferFundsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DebitCardTransferFundsResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DebitCardActivate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPIN" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DebitCardActivateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DebitCardActivateResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DebitCardReverseTransaction">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPIN" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="TransactionID" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DebitCardReverseTransactionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DebitCardReverseTransactionResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RBScheduleLookup">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="dtFrom" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="dtTo" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPartialCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sFirstName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sLastName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCity" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sState" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sZipCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCountry" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPhone" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEmailAddress" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPreviousReferenceTransactionId" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="sAuthorizationId" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nRBSubscriptionId" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTransactionId" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPassThruValue1" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPassThruValue2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPassThruValue3" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPassThruValue4" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPassThruValue5" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sAffiliateId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RBScheduleLookupResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RBScheduleLookupResult" type="tns:RBSchedulesResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RBSchedulesResponse">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="EntriesFound" type="tns:ArrayOfRBScheduleEntry" />
+        </s:sequence>
+        <s:attribute name="Success" type="s:boolean" use="required" />
+        <s:attribute name="ResponseCode" type="s:int" use="required" />
+        <s:attribute name="ResponseText" type="s:string" />
+      </s:complexType>
+      <s:complexType name="ArrayOfRBScheduleEntry">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="RBScheduleEntry" nillable="true" type="tns:RBScheduleEntry" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="RBScheduleEntry">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="PassThroughFields" type="tns:ArrayOfRBPassThroughField" />
+          <s:element minOccurs="0" maxOccurs="1" name="InitialTransaction" type="tns:RBEntryTransaction" />
+          <s:element minOccurs="0" maxOccurs="1" name="Transactions" type="tns:ArrayOfRBEntryTransaction" />
+        </s:sequence>
+        <s:attribute name="ScheduleId" type="s:long" use="required" />
+        <s:attribute name="SubscriptionId" type="s:long" use="required" />
+        <s:attribute name="FirstName" type="s:string" />
+        <s:attribute name="LastName" type="s:string" />
+        <s:attribute name="Address" type="s:string" />
+        <s:attribute name="PartialCardNumber" type="s:string" />
+        <s:attribute name="EmailAddress" type="s:string" />
+        <s:attribute name="DueDate" type="s:dateTime" use="required" />
+        <s:attribute name="CollectedDate" type="s:dateTime" use="required" />
+      </s:complexType>
+      <s:complexType name="ArrayOfRBPassThroughField">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="RBPassThroughField" nillable="true" type="tns:RBPassThroughField" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="RBPassThroughField">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+        </s:sequence>
+        <s:attribute name="Key" type="s:string" />
+      </s:complexType>
+      <s:complexType name="RBEntryTransaction">
+        <s:attribute name="TransactionId" type="s:long" use="required" />
+        <s:attribute name="TransactionType" type="tns:TransactionType" use="required" />
+        <s:attribute name="DateTime" type="s:dateTime" use="required" />
+        <s:attribute name="Amount" type="s:double" use="required" />
+        <s:attribute name="CurrencyCode" type="s:string" />
+        <s:attribute name="AuthorizationId" type="s:string" />
+        <s:attribute name="RRN" type="s:string" />
+        <s:attribute name="ResponseCode" type="tns:ResponseCode" use="required" />
+        <s:attribute name="Notes" type="s:string" />
+      </s:complexType>
+      <s:simpleType name="TransactionType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Unsupported" />
+          <s:enumeration value="Test" />
+          <s:enumeration value="CCAuthorize" />
+          <s:enumeration value="CCSale" />
+          <s:enumeration value="CCRefund" />
+          <s:enumeration value="CCVoidSale" />
+          <s:enumeration value="CCReversal" />
+          <s:enumeration value="DCGetBalance" />
+          <s:enumeration value="DCGetInformation" />
+          <s:enumeration value="DCLoadFunds" />
+          <s:enumeration value="DCTransferFunds" />
+          <s:enumeration value="DCActivate" />
+          <s:enumeration value="DCReversal" />
+          <s:enumeration value="GCGetBalance" />
+          <s:enumeration value="GCGetInformation" />
+          <s:enumeration value="GCLoadFunds" />
+          <s:enumeration value="GCTransferFunds" />
+          <s:enumeration value="GCActivate" />
+          <s:enumeration value="GCReversal" />
+          <s:enumeration value="Settlement" />
+          <s:enumeration value="CCSaleAdjust" />
+          <s:enumeration value="CCRefundAdjust" />
+          <s:enumeration value="CommitPendingTransaction" />
+          <s:enumeration value="CancelPendingTransaction" />
+          <s:enumeration value="Preauthorize" />
+          <s:enumeration value="Purchase" />
+          <s:enumeration value="Withdrawall" />
+          <s:enumeration value="Advice" />
+          <s:enumeration value="Refund" />
+          <s:enumeration value="Reversal" />
+          <s:enumeration value="Activate" />
+          <s:enumeration value="LoadFunds" />
+          <s:enumeration value="TransferFundsFrom" />
+          <s:enumeration value="TransferFundsTo" />
+          <s:enumeration value="BalanceInquiry" />
+          <s:enumeration value="DebitInquiry" />
+          <s:enumeration value="SignOn" />
+          <s:enumeration value="SignOff" />
+          <s:enumeration value="Echo" />
+          <s:enumeration value="KeyChange" />
+          <s:enumeration value="PinChange" />
+          <s:enumeration value="DCSale" />
+          <s:enumeration value="DCRefund" />
+          <s:enumeration value="CCConfirmation" />
+          <s:enumeration value="CCWithdrawal" />
+          <s:enumeration value="CCWithdrawalAuthorize" />
+          <s:enumeration value="CCRefundAuthorize" />
+          <s:enumeration value="CCGetBalance" />
+          <s:enumeration value="DCConfirmation" />
+          <s:enumeration value="DCWithdrawal" />
+          <s:enumeration value="DCWithdrawalAuthorize" />
+          <s:enumeration value="DCRefundAuthorize" />
+          <s:enumeration value="DCVoidSale" />
+          <s:enumeration value="DCGetValance" />
+          <s:enumeration value="DCPinChange" />
+          <s:enumeration value="GCAuthorize" />
+          <s:enumeration value="GCSale" />
+          <s:enumeration value="GCConfirmation" />
+          <s:enumeration value="GCWithdrawal" />
+          <s:enumeration value="GCWithdrawalAuthorize" />
+          <s:enumeration value="GCRefund" />
+          <s:enumeration value="GCRefundAuthorize" />
+          <s:enumeration value="GCVoidSale" />
+          <s:enumeration value="SVSaleAuthorize" />
+          <s:enumeration value="SVActivate" />
+          <s:enumeration value="SVLoadFunds" />
+          <s:enumeration value="SVGetInformation" />
+          <s:enumeration value="SVGetBalance" />
+          <s:enumeration value="SVSale" />
+          <s:enumeration value="SVConfirmation" />
+          <s:enumeration value="SVWithdrawal" />
+          <s:enumeration value="SVRefund" />
+          <s:enumeration value="SVTransferFunds" />
+          <s:enumeration value="SVTransferFundsFrom" />
+          <s:enumeration value="SVTransferFundsTo" />
+          <s:enumeration value="SVPayment" />
+          <s:enumeration value="SVReversal" />
+          <s:enumeration value="TransactionAdvice" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="ResponseCode">
+        <s:restriction base="s:string">
+          <s:enumeration value="Ignored" />
+          <s:enumeration value="Approved" />
+          <s:enumeration value="System_Malfunction" />
+          <s:enumeration value="InvalidTransactionType" />
+          <s:enumeration value="Declined" />
+          <s:enumeration value="NoServiceProviderAssociated" />
+          <s:enumeration value="NonImplemented" />
+          <s:enumeration value="PendingToBeApproved" />
+          <s:enumeration value="ISO_InvalidTransaction" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="ArrayOfRBEntryTransaction">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="RBEntryTransaction" nillable="true" type="tns:RBEntryTransaction" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="RBCreditCardSale_NATS">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="cardType" type="tns:DenariiPayCardType" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sExpirationDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCCV2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEmail" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sFirstName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sLastName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCity" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sState" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sZipCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCountry" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPhone" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nAmount" type="s:double" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPreviousReferenceTransactionId" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPreviousAuthorizationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sVerificationReferenceId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPin" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sText1" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sText2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RBStartDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="RBEndDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="RBFrequency" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="RBAmount" type="s:double" />
+            <s:element minOccurs="0" maxOccurs="1" name="sIPAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPassThruValue1" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPassThruValue2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPassThruValue3" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPassThruValue4" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPassThruValue5" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sAffiliateId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="DenariiPayCardType">
+        <s:restriction base="s:string">
+          <s:enumeration value="VISA" />
+          <s:enumeration value="MasterCard" />
+          <s:enumeration value="AmericanExpress" />
+          <s:enumeration value="Discover" />
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="Moneybookers" />
+          <s:enumeration value="NotSpecified" />
+          <s:enumeration value="ClosedLoop" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="RBCreditCardSale_NATSResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RBCreditCardSale_NATSResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RBCreditCardAuthorization_NATS">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="cardType" type="tns:DenariiPayCardType" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sExpirationDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCCV2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEmail" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sFirstName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sLastName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCity" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sState" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sZipCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCountry" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPhone" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nAmount" type="s:double" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPreviousReferenceTransactionId" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPreviousAuthorizationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sVerificationReferenceId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPin" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sText1" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sText2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RBStartDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="RBEndDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="RBFrequency" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="RBAmount" type="s:double" />
+            <s:element minOccurs="0" maxOccurs="1" name="sIPAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPassThruValue1" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPassThruValue2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPassThruValue3" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPassThruValue4" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPassThruValue5" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sAffiliateId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RBCreditCardAuthorization_NATSResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RBCreditCardAuthorization_NATSResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RBCreditCardSale">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="cardType" type="tns:DenariiPayCardType" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sExpirationDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCCV2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEmail" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sFirstName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sLastName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCity" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sState" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sZipCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCountry" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPhone" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nAmount" type="s:double" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPreviousReferenceTransactionId" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPreviousAuthorizationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sVerificationReferenceId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPin" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sText1" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sText2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RBStartDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="RBEndDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="RBFrequency" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="RBAmount" type="s:double" />
+            <s:element minOccurs="0" maxOccurs="1" name="sIPAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RBCreditCardSaleResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RBCreditCardSaleResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RBCreditCardSaleReissue">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="cardType" type="tns:DenariiPayCardType" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sExpirationDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCCV2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEmail" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sFirstName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sLastName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCity" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sState" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sZipCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCountry" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPhone" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nAmount" type="s:double" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPreviousReferenceTransactionId" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPreviousAuthorizationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sVerificationReferenceId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPin" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sText1" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sText2" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RBScheduleId" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="RBSubscriptionId" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="storedCardId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="storedCardGuid" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="currencyCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RBCreditCardSaleReissueResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RBCreditCardSaleReissueResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RBCreditCardAuthorization">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="cardType" type="tns:DenariiPayCardType" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sExpirationDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCCV2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEmail" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sFirstName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sLastName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCity" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sState" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sZipCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCountry" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPhone" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nAmount" type="s:double" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPreviousReferenceTransactionId" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPreviousAuthorizationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sVerificationReferenceId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPin" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sText1" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sText2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RBStartDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="RBEndDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="RBFrequency" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="RBAmount" type="s:double" />
+            <s:element minOccurs="0" maxOccurs="1" name="sIPAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RBCreditCardAuthorizationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RBCreditCardAuthorizationResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RBInstantUpgrade">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nReferenceTransactionId" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="amount" type="s:double" />
+            <s:element minOccurs="1" maxOccurs="1" name="RBAmount" type="s:double" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+            <s:element minOccurs="0" maxOccurs="1" name="sIPAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPassThruValue1" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPassThruValue2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPassThruValue3" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPassThruValue4" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPassThruValue5" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sAffiliateId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RBInstantUpgradeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RBInstantUpgradeResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RBCancelSubscription">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nReferenceTransactionId" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RBCancelSubscriptionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RBCancelSubscriptionResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreditCardAuthorize">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="cardType" type="tns:DenariiPayCardType" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sExpirationDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCCV2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEmail" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sFirstName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sLastName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCity" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sState" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sZipCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCountry" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPhone" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nAmount" type="s:double" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPreviousReferenceTransactionId" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPreviousAuthorizationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sVerificationReferenceId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPin" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sText1" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sText2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreditCardAuthorizeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreditCardAuthorizeResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreditCardConfirmation">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="cardType" type="tns:DenariiPayCardType" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sExpirationDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCCV2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEmail" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sFirstName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sLastName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCity" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sState" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sZipCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCountry" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPhone" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nAmount" type="s:double" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPreviousReferenceTransactionId" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPreviousAuthorizationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sVerificationReferenceId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPin" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sText1" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sText2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreditCardConfirmationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreditCardConfirmationResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreditCardSale">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="cardType" type="tns:DenariiPayCardType" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sExpirationDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCCV2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEmail" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sFirstName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sLastName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCity" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sState" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sZipCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCountry" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPhone" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nAmount" type="s:double" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPreviousReferenceTransactionId" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPreviousAuthorizationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sVerificationReferenceId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPin" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sText1" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sText2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreditCardSaleResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreditCardSaleResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreditCardSale_NATS">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="cardType" type="tns:DenariiPayCardType" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sExpirationDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCCV2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEmail" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sFirstName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sLastName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCity" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sState" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sZipCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCountry" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPhone" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nAmount" type="s:double" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPreviousReferenceTransactionId" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPreviousAuthorizationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sVerificationReferenceId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPin" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sText1" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sText2" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sIPAddress" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreditCardSale_NATSResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreditCardSale_NATSResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreditCardRefund">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="cardType" type="tns:DenariiPayCardType" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nAmount" type="s:double" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPreviousReferenceTransactionId" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreditCardRefundResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreditCardRefundResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreditCardVoidSale">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="cardType" type="tns:DenariiPayCardType" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nAmount" type="s:double" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPreviousReferenceTransactionId" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPreviousAuthorizationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreditCardVoidSaleResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreditCardVoidSaleResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreditCardReverseTransaction">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="TransactionID" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreditCardReverseTransactionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreditCardReverseTransactionResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GiftCardGetCardBalance">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPIN" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GiftCardGetCardBalanceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GiftCardGetCardBalanceResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GiftCardGetCardInformation">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPIN" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GiftCardGetCardInformationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GiftCardGetCardInformationResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GiftCardLoadCardBalance">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPIN" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nAmount" type="s:double" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GiftCardLoadCardBalanceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GiftCardLoadCardBalanceResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GiftCardTransferFunds">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sFromCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sFromPIN" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sToCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sToPIN" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nAmount" type="s:double" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GiftCardTransferFundsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GiftCardTransferFundsResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GiftCardActivate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPIN" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GiftCardActivateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GiftCardActivateResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GiftCardReverseTransaction">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPIN" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="TransactionID" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GiftCardReverseTransactionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GiftCardReverseTransactionResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTransactionStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTransactionId" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTransactionStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTransactionStatusResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsRunning">
+        <s:complexType />
+      </s:element>
+      <s:element name="IsRunningResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IsRunningResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CommitVerifiedPendingTransaction">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPreviousReferenceTransactionId" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CommitVerifiedPendingTransactionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CommitVerifiedPendingTransactionResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PerformCustomTransaction">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="transactionType" type="tns:TransactionType" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PerformCustomTransactionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PerformCustomTransactionResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CancelDeclinedPendingTransaction">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nTerminalId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPasscode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPreviousReferenceTransactionId" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="sReasonForDecline" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCurrencyCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="properties" type="tns:ArrayOfIPGProperty" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CancelDeclinedPendingTransactionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CancelDeclinedPendingTransactionResult" type="tns:DenariiPayResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="TestConnection">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="nMerchantId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPassword" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="TestConnectionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="TestConnectionResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="DebitCardGetCardBalanceSoapIn">
+    <wsdl:part name="parameters" element="tns:DebitCardGetCardBalance" />
+  </wsdl:message>
+  <wsdl:message name="DebitCardGetCardBalanceSoapOut">
+    <wsdl:part name="parameters" element="tns:DebitCardGetCardBalanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="DebitCardGetCardInformationSoapIn">
+    <wsdl:part name="parameters" element="tns:DebitCardGetCardInformation" />
+  </wsdl:message>
+  <wsdl:message name="DebitCardGetCardInformationSoapOut">
+    <wsdl:part name="parameters" element="tns:DebitCardGetCardInformationResponse" />
+  </wsdl:message>
+  <wsdl:message name="DebitCardLoadCardBalanceSoapIn">
+    <wsdl:part name="parameters" element="tns:DebitCardLoadCardBalance" />
+  </wsdl:message>
+  <wsdl:message name="DebitCardLoadCardBalanceSoapOut">
+    <wsdl:part name="parameters" element="tns:DebitCardLoadCardBalanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="DebitCardTransferFundsSoapIn">
+    <wsdl:part name="parameters" element="tns:DebitCardTransferFunds" />
+  </wsdl:message>
+  <wsdl:message name="DebitCardTransferFundsSoapOut">
+    <wsdl:part name="parameters" element="tns:DebitCardTransferFundsResponse" />
+  </wsdl:message>
+  <wsdl:message name="DebitCardActivateSoapIn">
+    <wsdl:part name="parameters" element="tns:DebitCardActivate" />
+  </wsdl:message>
+  <wsdl:message name="DebitCardActivateSoapOut">
+    <wsdl:part name="parameters" element="tns:DebitCardActivateResponse" />
+  </wsdl:message>
+  <wsdl:message name="DebitCardReverseTransactionSoapIn">
+    <wsdl:part name="parameters" element="tns:DebitCardReverseTransaction" />
+  </wsdl:message>
+  <wsdl:message name="DebitCardReverseTransactionSoapOut">
+    <wsdl:part name="parameters" element="tns:DebitCardReverseTransactionResponse" />
+  </wsdl:message>
+  <wsdl:message name="RBScheduleLookupSoapIn">
+    <wsdl:part name="parameters" element="tns:RBScheduleLookup" />
+  </wsdl:message>
+  <wsdl:message name="RBScheduleLookupSoapOut">
+    <wsdl:part name="parameters" element="tns:RBScheduleLookupResponse" />
+  </wsdl:message>
+  <wsdl:message name="RBCreditCardSale_NATSSoapIn">
+    <wsdl:part name="parameters" element="tns:RBCreditCardSale_NATS" />
+  </wsdl:message>
+  <wsdl:message name="RBCreditCardSale_NATSSoapOut">
+    <wsdl:part name="parameters" element="tns:RBCreditCardSale_NATSResponse" />
+  </wsdl:message>
+  <wsdl:message name="RBCreditCardAuthorization_NATSSoapIn">
+    <wsdl:part name="parameters" element="tns:RBCreditCardAuthorization_NATS" />
+  </wsdl:message>
+  <wsdl:message name="RBCreditCardAuthorization_NATSSoapOut">
+    <wsdl:part name="parameters" element="tns:RBCreditCardAuthorization_NATSResponse" />
+  </wsdl:message>
+  <wsdl:message name="RBCreditCardSaleSoapIn">
+    <wsdl:part name="parameters" element="tns:RBCreditCardSale" />
+  </wsdl:message>
+  <wsdl:message name="RBCreditCardSaleSoapOut">
+    <wsdl:part name="parameters" element="tns:RBCreditCardSaleResponse" />
+  </wsdl:message>
+  <wsdl:message name="RBCreditCardSaleReissueSoapIn">
+    <wsdl:part name="parameters" element="tns:RBCreditCardSaleReissue" />
+  </wsdl:message>
+  <wsdl:message name="RBCreditCardSaleReissueSoapOut">
+    <wsdl:part name="parameters" element="tns:RBCreditCardSaleReissueResponse" />
+  </wsdl:message>
+  <wsdl:message name="RBCreditCardAuthorizationSoapIn">
+    <wsdl:part name="parameters" element="tns:RBCreditCardAuthorization" />
+  </wsdl:message>
+  <wsdl:message name="RBCreditCardAuthorizationSoapOut">
+    <wsdl:part name="parameters" element="tns:RBCreditCardAuthorizationResponse" />
+  </wsdl:message>
+  <wsdl:message name="RBInstantUpgradeSoapIn">
+    <wsdl:part name="parameters" element="tns:RBInstantUpgrade" />
+  </wsdl:message>
+  <wsdl:message name="RBInstantUpgradeSoapOut">
+    <wsdl:part name="parameters" element="tns:RBInstantUpgradeResponse" />
+  </wsdl:message>
+  <wsdl:message name="RBCancelSubscriptionSoapIn">
+    <wsdl:part name="parameters" element="tns:RBCancelSubscription" />
+  </wsdl:message>
+  <wsdl:message name="RBCancelSubscriptionSoapOut">
+    <wsdl:part name="parameters" element="tns:RBCancelSubscriptionResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreditCardAuthorizeSoapIn">
+    <wsdl:part name="parameters" element="tns:CreditCardAuthorize" />
+  </wsdl:message>
+  <wsdl:message name="CreditCardAuthorizeSoapOut">
+    <wsdl:part name="parameters" element="tns:CreditCardAuthorizeResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreditCardConfirmationSoapIn">
+    <wsdl:part name="parameters" element="tns:CreditCardConfirmation" />
+  </wsdl:message>
+  <wsdl:message name="CreditCardConfirmationSoapOut">
+    <wsdl:part name="parameters" element="tns:CreditCardConfirmationResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreditCardSaleSoapIn">
+    <wsdl:part name="parameters" element="tns:CreditCardSale" />
+  </wsdl:message>
+  <wsdl:message name="CreditCardSaleSoapOut">
+    <wsdl:part name="parameters" element="tns:CreditCardSaleResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreditCardSale_NATSSoapIn">
+    <wsdl:part name="parameters" element="tns:CreditCardSale_NATS" />
+  </wsdl:message>
+  <wsdl:message name="CreditCardSale_NATSSoapOut">
+    <wsdl:part name="parameters" element="tns:CreditCardSale_NATSResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreditCardRefundSoapIn">
+    <wsdl:part name="parameters" element="tns:CreditCardRefund" />
+  </wsdl:message>
+  <wsdl:message name="CreditCardRefundSoapOut">
+    <wsdl:part name="parameters" element="tns:CreditCardRefundResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreditCardVoidSaleSoapIn">
+    <wsdl:part name="parameters" element="tns:CreditCardVoidSale" />
+  </wsdl:message>
+  <wsdl:message name="CreditCardVoidSaleSoapOut">
+    <wsdl:part name="parameters" element="tns:CreditCardVoidSaleResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreditCardReverseTransactionSoapIn">
+    <wsdl:part name="parameters" element="tns:CreditCardReverseTransaction" />
+  </wsdl:message>
+  <wsdl:message name="CreditCardReverseTransactionSoapOut">
+    <wsdl:part name="parameters" element="tns:CreditCardReverseTransactionResponse" />
+  </wsdl:message>
+  <wsdl:message name="GiftCardGetCardBalanceSoapIn">
+    <wsdl:part name="parameters" element="tns:GiftCardGetCardBalance" />
+  </wsdl:message>
+  <wsdl:message name="GiftCardGetCardBalanceSoapOut">
+    <wsdl:part name="parameters" element="tns:GiftCardGetCardBalanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="GiftCardGetCardInformationSoapIn">
+    <wsdl:part name="parameters" element="tns:GiftCardGetCardInformation" />
+  </wsdl:message>
+  <wsdl:message name="GiftCardGetCardInformationSoapOut">
+    <wsdl:part name="parameters" element="tns:GiftCardGetCardInformationResponse" />
+  </wsdl:message>
+  <wsdl:message name="GiftCardLoadCardBalanceSoapIn">
+    <wsdl:part name="parameters" element="tns:GiftCardLoadCardBalance" />
+  </wsdl:message>
+  <wsdl:message name="GiftCardLoadCardBalanceSoapOut">
+    <wsdl:part name="parameters" element="tns:GiftCardLoadCardBalanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="GiftCardTransferFundsSoapIn">
+    <wsdl:part name="parameters" element="tns:GiftCardTransferFunds" />
+  </wsdl:message>
+  <wsdl:message name="GiftCardTransferFundsSoapOut">
+    <wsdl:part name="parameters" element="tns:GiftCardTransferFundsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GiftCardActivateSoapIn">
+    <wsdl:part name="parameters" element="tns:GiftCardActivate" />
+  </wsdl:message>
+  <wsdl:message name="GiftCardActivateSoapOut">
+    <wsdl:part name="parameters" element="tns:GiftCardActivateResponse" />
+  </wsdl:message>
+  <wsdl:message name="GiftCardReverseTransactionSoapIn">
+    <wsdl:part name="parameters" element="tns:GiftCardReverseTransaction" />
+  </wsdl:message>
+  <wsdl:message name="GiftCardReverseTransactionSoapOut">
+    <wsdl:part name="parameters" element="tns:GiftCardReverseTransactionResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTransactionStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTransactionStatus" />
+  </wsdl:message>
+  <wsdl:message name="GetTransactionStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTransactionStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsRunningSoapIn">
+    <wsdl:part name="parameters" element="tns:IsRunning" />
+  </wsdl:message>
+  <wsdl:message name="IsRunningSoapOut">
+    <wsdl:part name="parameters" element="tns:IsRunningResponse" />
+  </wsdl:message>
+  <wsdl:message name="CommitVerifiedPendingTransactionSoapIn">
+    <wsdl:part name="parameters" element="tns:CommitVerifiedPendingTransaction" />
+  </wsdl:message>
+  <wsdl:message name="CommitVerifiedPendingTransactionSoapOut">
+    <wsdl:part name="parameters" element="tns:CommitVerifiedPendingTransactionResponse" />
+  </wsdl:message>
+  <wsdl:message name="PerformCustomTransactionSoapIn">
+    <wsdl:part name="parameters" element="tns:PerformCustomTransaction" />
+  </wsdl:message>
+  <wsdl:message name="PerformCustomTransactionSoapOut">
+    <wsdl:part name="parameters" element="tns:PerformCustomTransactionResponse" />
+  </wsdl:message>
+  <wsdl:message name="CancelDeclinedPendingTransactionSoapIn">
+    <wsdl:part name="parameters" element="tns:CancelDeclinedPendingTransaction" />
+  </wsdl:message>
+  <wsdl:message name="CancelDeclinedPendingTransactionSoapOut">
+    <wsdl:part name="parameters" element="tns:CancelDeclinedPendingTransactionResponse" />
+  </wsdl:message>
+  <wsdl:message name="TestConnectionSoapIn">
+    <wsdl:part name="parameters" element="tns:TestConnection" />
+  </wsdl:message>
+  <wsdl:message name="TestConnectionSoapOut">
+    <wsdl:part name="parameters" element="tns:TestConnectionResponse" />
+  </wsdl:message>
+  <wsdl:portType name="Denarii_x0020_Pay_x0020_Web_x0020_Service_x0020_-_x0020_Version_x0020_2.3Soap">
+    <wsdl:operation name="DebitCardGetCardBalance">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=darkBlue&gt;Returns a debit card balance&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:DebitCardGetCardBalanceSoapIn" />
+      <wsdl:output message="tns:DebitCardGetCardBalanceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DebitCardGetCardInformation">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=darkBlue&gt;Retrieves information for a debit card&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:DebitCardGetCardInformationSoapIn" />
+      <wsdl:output message="tns:DebitCardGetCardInformationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DebitCardLoadCardBalance">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=darkBlue&gt;Loads money to an account&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:DebitCardLoadCardBalanceSoapIn" />
+      <wsdl:output message="tns:DebitCardLoadCardBalanceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DebitCardTransferFunds">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=darkBlue&gt;Transfers money between two accounts&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:DebitCardTransferFundsSoapIn" />
+      <wsdl:output message="tns:DebitCardTransferFundsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DebitCardActivate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=darkBlue&gt;Activates a debit card&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:DebitCardActivateSoapIn" />
+      <wsdl:output message="tns:DebitCardActivateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DebitCardReverseTransaction">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=darkBlue&gt;Reverses a previous transaction&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:DebitCardReverseTransactionSoapIn" />
+      <wsdl:output message="tns:DebitCardReverseTransactionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RBScheduleLookup">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=blueViolet&gt;Looks up for recurring billing schedules - NATS use only&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:RBScheduleLookupSoapIn" />
+      <wsdl:output message="tns:RBScheduleLookupSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RBCreditCardSale_NATS">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=blueViolet&gt;Performs a credit card sale and initiates a recurring billing cycle - NATS use only&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:RBCreditCardSale_NATSSoapIn" />
+      <wsdl:output message="tns:RBCreditCardSale_NATSSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RBCreditCardAuthorization_NATS">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=blueViolet&gt;Performs a credit card sale authorization and initiates a recurring billing cycle - NATS use only&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:RBCreditCardAuthorization_NATSSoapIn" />
+      <wsdl:output message="tns:RBCreditCardAuthorization_NATSSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RBCreditCardSale">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=blueViolet&gt;Performs a credit card sale and initiates a recurring billing cycle&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:RBCreditCardSaleSoapIn" />
+      <wsdl:output message="tns:RBCreditCardSaleSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RBCreditCardSaleReissue">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=blueViolet&gt;Performs a reissue on a failed credit card sale request. This method does not generate a new recurring billing&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:RBCreditCardSaleReissueSoapIn" />
+      <wsdl:output message="tns:RBCreditCardSaleReissueSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RBCreditCardAuthorization">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=blueViolet&gt;Performs a credit card sale authorization and initiates a recurring billing cycle&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:RBCreditCardAuthorizationSoapIn" />
+      <wsdl:output message="tns:RBCreditCardAuthorizationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RBInstantUpgrade">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=blueViolet&gt;Performs an instant upgrade for a recurring billing cycle&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:RBInstantUpgradeSoapIn" />
+      <wsdl:output message="tns:RBInstantUpgradeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RBCancelSubscription">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=blueViolet&gt;Cancels a recurring billing subscription&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:RBCancelSubscriptionSoapIn" />
+      <wsdl:output message="tns:RBCancelSubscriptionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreditCardAuthorize">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=darkRed&gt;Authorizes a credit card sale. Requires a further confirmation&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:CreditCardAuthorizeSoapIn" />
+      <wsdl:output message="tns:CreditCardAuthorizeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreditCardConfirmation">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=darkRed&gt;Confirms a previous CreditCardAuthorize transaction&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:CreditCardConfirmationSoapIn" />
+      <wsdl:output message="tns:CreditCardConfirmationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreditCardSale">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=darkRed&gt;Performs a credit card sale&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:CreditCardSaleSoapIn" />
+      <wsdl:output message="tns:CreditCardSaleSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreditCardSale_NATS">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=darkRed&gt;Performs a credit card sale. For NATS use only&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:CreditCardSale_NATSSoapIn" />
+      <wsdl:output message="tns:CreditCardSale_NATSSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreditCardRefund">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=darkRed&gt;Performs a refund on a credit card based on a previous sale operation&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:CreditCardRefundSoapIn" />
+      <wsdl:output message="tns:CreditCardRefundSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreditCardVoidSale">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=darkRed&gt;Voids a previous credit card sale transaction&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:CreditCardVoidSaleSoapIn" />
+      <wsdl:output message="tns:CreditCardVoidSaleSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreditCardReverseTransaction">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=darkRed&gt;Reverses a previous credit card sale transaction&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:CreditCardReverseTransactionSoapIn" />
+      <wsdl:output message="tns:CreditCardReverseTransactionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GiftCardGetCardBalance">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=darkCyan&gt;Retrieves the balance for a gift card&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:GiftCardGetCardBalanceSoapIn" />
+      <wsdl:output message="tns:GiftCardGetCardBalanceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GiftCardGetCardInformation">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=darkCyan&gt;Retrieves information for a gift card&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:GiftCardGetCardInformationSoapIn" />
+      <wsdl:output message="tns:GiftCardGetCardInformationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GiftCardLoadCardBalance">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=darkCyan&gt;Loads funds to a gift card&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:GiftCardLoadCardBalanceSoapIn" />
+      <wsdl:output message="tns:GiftCardLoadCardBalanceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GiftCardTransferFunds">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=darkCyan&gt;Transfer funds between gift cards&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:GiftCardTransferFundsSoapIn" />
+      <wsdl:output message="tns:GiftCardTransferFundsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GiftCardActivate">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=darkCyan&gt;Activates a gift card&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:GiftCardActivateSoapIn" />
+      <wsdl:output message="tns:GiftCardActivateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GiftCardReverseTransaction">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=darkCyan&gt;Reverses a previous transaction&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:GiftCardReverseTransactionSoapIn" />
+      <wsdl:output message="tns:GiftCardReverseTransactionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionStatus">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=black&gt;Returns the status of a particular transaction&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:GetTransactionStatusSoapIn" />
+      <wsdl:output message="tns:GetTransactionStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsRunning">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=black&gt;Returns an indication whether the service is running or not&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:IsRunningSoapIn" />
+      <wsdl:output message="tns:IsRunningSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CommitVerifiedPendingTransaction">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=black&gt;Commits a previously verified pending transaction&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:CommitVerifiedPendingTransactionSoapIn" />
+      <wsdl:output message="tns:CommitVerifiedPendingTransactionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PerformCustomTransaction">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=black&gt;Performs a custom transaction. Provided for extensibility purposes&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:PerformCustomTransactionSoapIn" />
+      <wsdl:output message="tns:PerformCustomTransactionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CancelDeclinedPendingTransaction">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=black&gt;Cancels a declined pending transaction&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:CancelDeclinedPendingTransactionSoapIn" />
+      <wsdl:output message="tns:CancelDeclinedPendingTransactionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="TestConnection">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;font color=black&gt;Authenticates a merchant&lt;/font&gt;</wsdl:documentation>
+      <wsdl:input message="tns:TestConnectionSoapIn" />
+      <wsdl:output message="tns:TestConnectionSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="Denarii_x0020_Pay_x0020_Web_x0020_Service_x0020_-_x0020_Version_x0020_2.3Soap" type="tns:Denarii_x0020_Pay_x0020_Web_x0020_Service_x0020_-_x0020_Version_x0020_2.3Soap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="DebitCardGetCardBalance">
+      <soap:operation soapAction="http://microsoft.com/webservices/DebitCardGetCardBalance" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DebitCardGetCardInformation">
+      <soap:operation soapAction="http://microsoft.com/webservices/DebitCardGetCardInformation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DebitCardLoadCardBalance">
+      <soap:operation soapAction="http://microsoft.com/webservices/DebitCardLoadCardBalance" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DebitCardTransferFunds">
+      <soap:operation soapAction="http://microsoft.com/webservices/DebitCardTransferFunds" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DebitCardActivate">
+      <soap:operation soapAction="http://microsoft.com/webservices/DebitCardActivate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DebitCardReverseTransaction">
+      <soap:operation soapAction="http://microsoft.com/webservices/DebitCardReverseTransaction" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RBScheduleLookup">
+      <soap:operation soapAction="http://microsoft.com/webservices/RBScheduleLookup" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RBCreditCardSale_NATS">
+      <soap:operation soapAction="http://microsoft.com/webservices/RBCreditCardSale_NATS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RBCreditCardAuthorization_NATS">
+      <soap:operation soapAction="http://microsoft.com/webservices/RBCreditCardAuthorization_NATS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RBCreditCardSale">
+      <soap:operation soapAction="http://microsoft.com/webservices/RBCreditCardSale" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RBCreditCardSaleReissue">
+      <soap:operation soapAction="http://microsoft.com/webservices/RBCreditCardSaleReissue" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RBCreditCardAuthorization">
+      <soap:operation soapAction="http://microsoft.com/webservices/RBCreditCardAuthorization" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RBInstantUpgrade">
+      <soap:operation soapAction="http://microsoft.com/webservices/RBInstantUpgrade" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RBCancelSubscription">
+      <soap:operation soapAction="http://microsoft.com/webservices/RBCancelSubscription" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreditCardAuthorize">
+      <soap:operation soapAction="http://microsoft.com/webservices/CreditCardAuthorize" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreditCardConfirmation">
+      <soap:operation soapAction="http://microsoft.com/webservices/CreditCardConfirmation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreditCardSale">
+      <soap:operation soapAction="http://microsoft.com/webservices/CreditCardSale" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreditCardSale_NATS">
+      <soap:operation soapAction="http://microsoft.com/webservices/CreditCardSale_NATS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreditCardRefund">
+      <soap:operation soapAction="http://microsoft.com/webservices/CreditCardRefund" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreditCardVoidSale">
+      <soap:operation soapAction="http://microsoft.com/webservices/CreditCardVoidSale" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreditCardReverseTransaction">
+      <soap:operation soapAction="http://microsoft.com/webservices/CreditCardReverseTransaction" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GiftCardGetCardBalance">
+      <soap:operation soapAction="http://microsoft.com/webservices/GiftCardGetCardBalance" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GiftCardGetCardInformation">
+      <soap:operation soapAction="http://microsoft.com/webservices/GiftCardGetCardInformation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GiftCardLoadCardBalance">
+      <soap:operation soapAction="http://microsoft.com/webservices/GiftCardLoadCardBalance" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GiftCardTransferFunds">
+      <soap:operation soapAction="http://microsoft.com/webservices/GiftCardTransferFunds" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GiftCardActivate">
+      <soap:operation soapAction="http://microsoft.com/webservices/GiftCardActivate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GiftCardReverseTransaction">
+      <soap:operation soapAction="http://microsoft.com/webservices/GiftCardReverseTransaction" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionStatus">
+      <soap:operation soapAction="http://microsoft.com/webservices/GetTransactionStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsRunning">
+      <soap:operation soapAction="http://microsoft.com/webservices/IsRunning" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CommitVerifiedPendingTransaction">
+      <soap:operation soapAction="http://microsoft.com/webservices/CommitVerifiedPendingTransaction" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PerformCustomTransaction">
+      <soap:operation soapAction="http://microsoft.com/webservices/PerformCustomTransaction" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelDeclinedPendingTransaction">
+      <soap:operation soapAction="http://microsoft.com/webservices/CancelDeclinedPendingTransaction" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TestConnection">
+      <soap:operation soapAction="http://microsoft.com/webservices/TestConnection" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="Denarii_x0020_Pay_x0020_Web_x0020_Service_x0020_-_x0020_Version_x0020_2.3Soap12" type="tns:Denarii_x0020_Pay_x0020_Web_x0020_Service_x0020_-_x0020_Version_x0020_2.3Soap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="DebitCardGetCardBalance">
+      <soap12:operation soapAction="http://microsoft.com/webservices/DebitCardGetCardBalance" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DebitCardGetCardInformation">
+      <soap12:operation soapAction="http://microsoft.com/webservices/DebitCardGetCardInformation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DebitCardLoadCardBalance">
+      <soap12:operation soapAction="http://microsoft.com/webservices/DebitCardLoadCardBalance" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DebitCardTransferFunds">
+      <soap12:operation soapAction="http://microsoft.com/webservices/DebitCardTransferFunds" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DebitCardActivate">
+      <soap12:operation soapAction="http://microsoft.com/webservices/DebitCardActivate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DebitCardReverseTransaction">
+      <soap12:operation soapAction="http://microsoft.com/webservices/DebitCardReverseTransaction" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RBScheduleLookup">
+      <soap12:operation soapAction="http://microsoft.com/webservices/RBScheduleLookup" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RBCreditCardSale_NATS">
+      <soap12:operation soapAction="http://microsoft.com/webservices/RBCreditCardSale_NATS" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RBCreditCardAuthorization_NATS">
+      <soap12:operation soapAction="http://microsoft.com/webservices/RBCreditCardAuthorization_NATS" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RBCreditCardSale">
+      <soap12:operation soapAction="http://microsoft.com/webservices/RBCreditCardSale" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RBCreditCardSaleReissue">
+      <soap12:operation soapAction="http://microsoft.com/webservices/RBCreditCardSaleReissue" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RBCreditCardAuthorization">
+      <soap12:operation soapAction="http://microsoft.com/webservices/RBCreditCardAuthorization" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RBInstantUpgrade">
+      <soap12:operation soapAction="http://microsoft.com/webservices/RBInstantUpgrade" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RBCancelSubscription">
+      <soap12:operation soapAction="http://microsoft.com/webservices/RBCancelSubscription" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreditCardAuthorize">
+      <soap12:operation soapAction="http://microsoft.com/webservices/CreditCardAuthorize" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreditCardConfirmation">
+      <soap12:operation soapAction="http://microsoft.com/webservices/CreditCardConfirmation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreditCardSale">
+      <soap12:operation soapAction="http://microsoft.com/webservices/CreditCardSale" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreditCardSale_NATS">
+      <soap12:operation soapAction="http://microsoft.com/webservices/CreditCardSale_NATS" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreditCardRefund">
+      <soap12:operation soapAction="http://microsoft.com/webservices/CreditCardRefund" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreditCardVoidSale">
+      <soap12:operation soapAction="http://microsoft.com/webservices/CreditCardVoidSale" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreditCardReverseTransaction">
+      <soap12:operation soapAction="http://microsoft.com/webservices/CreditCardReverseTransaction" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GiftCardGetCardBalance">
+      <soap12:operation soapAction="http://microsoft.com/webservices/GiftCardGetCardBalance" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GiftCardGetCardInformation">
+      <soap12:operation soapAction="http://microsoft.com/webservices/GiftCardGetCardInformation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GiftCardLoadCardBalance">
+      <soap12:operation soapAction="http://microsoft.com/webservices/GiftCardLoadCardBalance" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GiftCardTransferFunds">
+      <soap12:operation soapAction="http://microsoft.com/webservices/GiftCardTransferFunds" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GiftCardActivate">
+      <soap12:operation soapAction="http://microsoft.com/webservices/GiftCardActivate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GiftCardReverseTransaction">
+      <soap12:operation soapAction="http://microsoft.com/webservices/GiftCardReverseTransaction" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactionStatus">
+      <soap12:operation soapAction="http://microsoft.com/webservices/GetTransactionStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsRunning">
+      <soap12:operation soapAction="http://microsoft.com/webservices/IsRunning" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CommitVerifiedPendingTransaction">
+      <soap12:operation soapAction="http://microsoft.com/webservices/CommitVerifiedPendingTransaction" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PerformCustomTransaction">
+      <soap12:operation soapAction="http://microsoft.com/webservices/PerformCustomTransaction" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelDeclinedPendingTransaction">
+      <soap12:operation soapAction="http://microsoft.com/webservices/CancelDeclinedPendingTransaction" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TestConnection">
+      <soap12:operation soapAction="http://microsoft.com/webservices/TestConnection" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Denarii_x0020_Pay_x0020_Web_x0020_Service_x0020_-_x0020_Version_x0020_2.3">
+    <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">&lt;H2&gt;Welcome to the DenariiPay Web Service Platform.&lt;/H2&gt;
+&lt;H3&gt;Following is a list of all supported operations. For more information, visit our website:&lt;/H3&gt;&lt;br/&gt;
+&lt;a href='http://www.denariisystems.com' target='denarii'&gt;http://www.denariisystems.com&lt;/a&gt;&lt;br/&gt;
+&lt;a href='http://www.denariisystems.com' target='denarii'&gt;&lt;img border='0' src='images/logo_denarii.png' alt=''/&gt;&lt;/a&gt;
+&lt;br/&gt;&amp;nbsp;&lt;br/&gt;&amp;nbsp;&lt;br/&gt;</wsdl:documentation>
+    <wsdl:port name="Denarii_x0020_Pay_x0020_Web_x0020_Service_x0020_-_x0020_Version_x0020_2.3Soap" binding="tns:Denarii_x0020_Pay_x0020_Web_x0020_Service_x0020_-_x0020_Version_x0020_2.3Soap">
+      <soap:address location="https://www.denariisystems.net/DNR_AQ_Pago/DenariiPay.asmx" />
+    </wsdl:port>
+    <wsdl:port name="Denarii_x0020_Pay_x0020_Web_x0020_Service_x0020_-_x0020_Version_x0020_2.3Soap12" binding="tns:Denarii_x0020_Pay_x0020_Web_x0020_Service_x0020_-_x0020_Version_x0020_2.3Soap12">
+      <soap12:address location="https://www.denariisystems.net/DNR_AQ_Pago/DenariiPay.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,5 @@
+C:\Dev\Dotnet Web\PaymentXP\DifferenceEngine\bin\Debug\DifferenceEngine.dll
+C:\Dev\Dotnet Web\PaymentXP\DifferenceEngine\bin\Debug\DifferenceEngine.pdb
+C:\Dev\Dotnet Web\PaymentXP\DifferenceEngine\obj\Debug\ResolveAssemblyReference.cache
+C:\Dev\Dotnet Web\PaymentXP\DifferenceEngine\obj\Debug\DifferenceEngine.dll
+C:\Dev\Dotnet Web\PaymentXP\DifferenceEngine\obj\Debug\DifferenceEngine.pdb

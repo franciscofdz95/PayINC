@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{0E55CD73-E81D-412B-B316-516B11CA8E92}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RapidConnect.Auth</RootNamespace>
+    <AssemblyName>RapidConnect.Auth</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="RapidConnect.Utility">
+      <HintPath>..\RapidConnect.Utility\bin\Debug\RapidConnect.Utility.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Groups\DebitGrp.cs" />
+    <Compile Include="Fields\FieldEnums.cs" />
+    <Compile Include="Groups\AddtlAmtGrp.cs" />
+    <Compile Include="Groups\AltMerchNameAndAddrGrp.cs" />
+    <Compile Include="Groups\BillPayGrp.cs" />
+    <Compile Include="Groups\CardGrp.cs" />
+    <Compile Include="Groups\CardTypeGroups\AmexGrp.cs" />
+    <Compile Include="Groups\CardTypeGroups\DSGrp.cs" />
+    <Compile Include="Groups\CardTypeGroups\MCGrp.cs" />
+    <Compile Include="Groups\CardTypeGroups\VisaGrp.cs" />
+    <Compile Include="Groups\CommonGrp.cs" />
+    <Compile Include="Groups\CustInfoGrp.cs" />
+    <Compile Include="Groups\ECommGrp.cs" />
+    <Compile Include="Groups\FileDLGrp.cs" />
+    <Compile Include="Groups\GMF\GMFMessageVariants.cs" />
+    <Compile Include="Groups\GMF\Request\AdminRequestDetails.cs" />
+    <Compile Include="Groups\GMF\Request\CreditRequestDetails.cs" />
+    <Compile Include="Groups\GMF\Request\PinlessDebitRequestDetails.cs" />
+    <Compile Include="Groups\GMF\Request\VoidTOReversalRequestDetails.cs" />
+    <Compile Include="Groups\GMF\Response\AdminResponseDetails.cs" />
+    <Compile Include="Groups\GMF\Response\CreditResponseDetails.cs" />
+    <Compile Include="Groups\GMF\Response\PinlessDebitResponseDetails.cs" />
+    <Compile Include="Groups\GMF\Response\RejectResponseDetails.cs" />
+    <Compile Include="Groups\GMF\Response\VoidTOReversalResponseDetails.cs" />
+    <Compile Include="Groups\GroupException.cs" />
+    <Compile Include="Groups\HostDiscDetGrp.cs" />
+    <Compile Include="Groups\OrderGrp.cs" />
+    <Compile Include="Groups\OrigAuthGrp.cs" />
+    <Compile Include="Groups\RctTxtDetGrp.cs" />
+    <Compile Include="Groups\RespGrp.cs" />
+    <Compile Include="Groups\SAGrp.cs" />
+    <Compile Include="Groups\SecrTxnGrp.cs" />
+    <Compile Include="Groups\StoredValueGrp.cs" />
+    <Compile Include="Groups\TknGrp.cs" />
+    <Compile Include="Groups\TLGrp.cs" />
+    <Compile Include="Merchant\IUMFMerchant.cs" />
+    <Compile Include="Merchant\UMFMerchant.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Requests\AdminRequestUMF.cs" />
+    <Compile Include="Requests\AmexRequestUMF.cs" />
+    <Compile Include="Requests\DiscoverRequestUMF.cs" />
+    <Compile Include="Requests\MCRequestUMF.cs" />
+    <Compile Include="Requests\RequestUMF.cs" />
+    <Compile Include="Requests\VisaRequestUMF.cs" />
+    <Compile Include="Responses\ParseRCResponse.cs" />
+    <Compile Include="Responses\ResponseUMF.cs" />
+    <Compile Include="Responses\RCResponseException.cs" />
+    <Compile Include="Transaction\IUMFTransaction.cs" />
+    <Compile Include="Transaction\UMFTransaction.cs" />
+    <Compile Include="UMF_XML_SCHEMA.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

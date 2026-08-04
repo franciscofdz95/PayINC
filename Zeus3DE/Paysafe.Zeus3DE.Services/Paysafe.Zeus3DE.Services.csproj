@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{16C92392-F331-491D-92C5-683C91EA1AF3}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Paysafe.Zeus3DE.Services</RootNamespace>
+    <AssemblyName>Paysafe.Zeus3DE.Services</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\..\ThirdParty\JSON.NET\Bin\Net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Paysafe.Zeus3DE.Services, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\Paysafe.Zeus3DE.Services.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Net" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="3DERequest\Zeus3DERequestService.cs" />
+    <Compile Include="3DECaseAction\Zeus3DECaseActionService.cs" />
+    <Compile Include="3DECaseNote\Zeus3DECaseNoteService.cs" />
+    <Compile Include="3DEResponse\Zeus3DEResponseService.cs" />
+    <Compile Include="3DEVendorReport\Zeus3DEVendorReportService.cs" />
+    <Compile Include="3DEVendorResponse\Zeus3DEVendorResponseService.cs" />
+    <Compile Include="Document\DocumentService.cs" />
+    <Compile Include="MerchantApp\ZeusMerchantAppService.cs" />
+    <Compile Include="MerchantUWNotes\ZeusMerchantUWNotesService.cs" />
+    <Compile Include="Shared\JsonManager.cs" />
+    <Compile Include="Shared\MapperManager.cs" />
+    <Compile Include="Shared\ServerConfiguration.cs" />
+    <Compile Include="UWMerchantCheckList\ZeusUWMerchantCheckListService.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RoleDocument\ZeusRoleDocumentService.cs" />
+    <Compile Include="Service References\MDocService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Shared\ErrorService.cs" />
+    <Compile Include="Shared\ServiceManager.cs" />
+    <Compile Include="StatusHistory\ZeusStatusHistoryService.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Web\Zeus3DERestService\Zeus3DERestService.Model\Paysafe.Zeus3DE.Model.csproj">
+      <Project>{5906ceaf-867e-4d7b-b326-0b9d4d193271}</Project>
+      <Name>Paysafe.Zeus3DE.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\CommonUtility\CommonUtility.csproj">
+      <Project>{5e11485d-c802-4d56-951b-efc1f4e05117}</Project>
+      <Name>CommonUtility</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Paysafe.Zeus3DE.Entity\Paysafe.Zeus3DE.Entity.csproj">
+      <Project>{4fa13b65-1156-4eed-96b2-a70918c6048f}</Project>
+      <Name>Paysafe.Zeus3DE.Entity</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Paysafe.Zeus3DE.Repo.EF\Paysafe.Zeus3DE.Core.csproj">
+      <Project>{c58a0e3a-93bc-4428-a14a-3fca1a6a2d06}</Project>
+      <Name>Paysafe.Zeus3DE.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Paysafe.Zeus3DE.Util\Paysafe.Zeus3DE.Util.csproj">
+      <Project>{2e1c2d3f-79e0-47c2-9021-f60651d9bb52}</Project>
+      <Name>Paysafe.Zeus3DE.Util</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Service References\MDocService\fileupload.wsdl" />   
+    <None Include="Service References\MDocService\Paysafe.Zeus3DE.Services.MDocService.GetFileResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MDocService\Paysafe.Zeus3DE.Services.MDocService.MDoc.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MDocService\Paysafe.Zeus3DE.Services.MDocService.UploadFileResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MDocService\Paysafe.Zeus3DE.Services.MDocService.UploadFileWithSourceAndUserResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MDocService\Paysafe.Zeus3DE.Services.MDocService.UploadFileWithSourceResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MDocService\Paysafe.Zeus3DE.Services.MDocService.UploadResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\MDocService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MDocService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MDocService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MDocService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

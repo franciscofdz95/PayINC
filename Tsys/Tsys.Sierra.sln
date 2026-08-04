@@ -1,0 +1,97 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37027.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TsysUtility", "TsysUtility\TsysUtility.csproj", "{1BB26657-4A8A-4DCE-AAD4-FFC25ED556CB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TsysTestApp", "TsysTestApp\TsysTestApp.csproj", "{4FAA815B-9E7E-4B48-9335-8E54C5AD2ACB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PaymentXP.BusinessObjects", "..\BusinessObjects\PaymentXP.BusinessObjects.csproj", "{C303C360-6DDE-4EB0-8B1B-34B5CACF9DA2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tsys.Sierra.1081.Repository", "Tsys.Sierra.1081.Repository\Tsys.Sierra.1081.Repository.csproj", "{8A171F5C-375D-43D6-82FE-2310C0C5654E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tsys.Sierra.1081.Service", "Tsys.Sierra.1081.Service\Tsys.Sierra.1081.Service.csproj", "{6C37BB9C-3F84-4FBC-8B35-8829C0CC81AD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tsys.Sierra.1081", "Tsys.Sierra.1081\Tsys.Sierra.1081.csproj", "{266170BC-538F-418E-AB61-8E0E48D5AFB8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tsys.Sierra.1080", "Tsys.Sierra.1080\Tsys.Sierra.1080.csproj", "{9C9D45AD-F9B6-413E-AD53-C99EC763B104}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommonUtility", "..\CommonUtility\CommonUtility.csproj", "{5E11485D-C802-4D56-951B-EFC1F4E05117}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1BB26657-4A8A-4DCE-AAD4-FFC25ED556CB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1BB26657-4A8A-4DCE-AAD4-FFC25ED556CB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1BB26657-4A8A-4DCE-AAD4-FFC25ED556CB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1BB26657-4A8A-4DCE-AAD4-FFC25ED556CB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4FAA815B-9E7E-4B48-9335-8E54C5AD2ACB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4FAA815B-9E7E-4B48-9335-8E54C5AD2ACB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4FAA815B-9E7E-4B48-9335-8E54C5AD2ACB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4FAA815B-9E7E-4B48-9335-8E54C5AD2ACB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C303C360-6DDE-4EB0-8B1B-34B5CACF9DA2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C303C360-6DDE-4EB0-8B1B-34B5CACF9DA2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C303C360-6DDE-4EB0-8B1B-34B5CACF9DA2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C303C360-6DDE-4EB0-8B1B-34B5CACF9DA2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8A171F5C-375D-43D6-82FE-2310C0C5654E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8A171F5C-375D-43D6-82FE-2310C0C5654E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8A171F5C-375D-43D6-82FE-2310C0C5654E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8A171F5C-375D-43D6-82FE-2310C0C5654E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6C37BB9C-3F84-4FBC-8B35-8829C0CC81AD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6C37BB9C-3F84-4FBC-8B35-8829C0CC81AD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6C37BB9C-3F84-4FBC-8B35-8829C0CC81AD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6C37BB9C-3F84-4FBC-8B35-8829C0CC81AD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{266170BC-538F-418E-AB61-8E0E48D5AFB8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{266170BC-538F-418E-AB61-8E0E48D5AFB8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{266170BC-538F-418E-AB61-8E0E48D5AFB8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{266170BC-538F-418E-AB61-8E0E48D5AFB8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9C9D45AD-F9B6-413E-AD53-C99EC763B104}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9C9D45AD-F9B6-413E-AD53-C99EC763B104}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9C9D45AD-F9B6-413E-AD53-C99EC763B104}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9C9D45AD-F9B6-413E-AD53-C99EC763B104}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5E11485D-C802-4D56-951B-EFC1F4E05117}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5E11485D-C802-4D56-951B-EFC1F4E05117}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5E11485D-C802-4D56-951B-EFC1F4E05117}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5E11485D-C802-4D56-951B-EFC1F4E05117}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1DD3E202-F9D6-4426-860B-A98BC3AFC6C0}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 9
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://mon-pxpc-tfs-01.corp.paysafe.com:8080/tfs/defaultcollection
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = TsysTestApp\\TsysTestApp.csproj
+		SccProjectName1 = TsysTestApp
+		SccLocalPath1 = TsysTestApp
+		SccProjectUniqueName2 = TsysUtility\\TsysUtility.csproj
+		SccProjectName2 = TsysUtility
+		SccLocalPath2 = TsysUtility
+		SccProjectUniqueName3 = ..\\BusinessObjects\\PaymentXP.BusinessObjects.csproj
+		SccProjectName3 = ../BusinessObjects
+		SccLocalPath3 = ..\\BusinessObjects
+		SccProjectUniqueName4 = Tsys.Sierra.1081.Repository\\Tsys.Sierra.1081.Repository.csproj
+		SccProjectName4 = Tsys.Sierra.1081.Repository
+		SccLocalPath4 = Tsys.Sierra.1081.Repository
+		SccProjectUniqueName5 = Tsys.Sierra.1081.Service\\Tsys.Sierra.1081.Service.csproj
+		SccProjectName5 = Tsys.Sierra.1081.Service
+		SccLocalPath5 = Tsys.Sierra.1081.Service
+		SccProjectUniqueName6 = Tsys.Sierra.1081\\Tsys.Sierra.1081.csproj
+		SccProjectName6 = Tsys.Sierra.1081
+		SccLocalPath6 = Tsys.Sierra.1081
+		SccProjectUniqueName7 = Tsys.Sierra.1080\\Tsys.Sierra.1080.csproj
+		SccProjectName7 = Tsys.Sierra.1080
+		SccLocalPath7 = Tsys.Sierra.1080
+		SccProjectUniqueName8 = ..\\CommonUtility\\CommonUtility.csproj
+		SccProjectName8 = ../CommonUtility
+		SccLocalPath8 = ..\\CommonUtility
+	EndGlobalSection
+EndGlobal

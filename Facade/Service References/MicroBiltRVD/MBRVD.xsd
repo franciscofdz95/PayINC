@@ -1,0 +1,663 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schema.microbilt.com/messages/MBRVD/v1_0" elementFormDefault="qualified" targetNamespace="http://schema.microbilt.com/messages/MBRVD/v1_0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="https://creditserver.microbilt.com/WebServices/MBrVd/MBRVD.svc?xsd=xsd2" namespace="http://schema.microbilt.com/globals" />
+  <xs:import schemaLocation="https://creditserver.microbilt.com/WebServices/MBrVd/MBRVD.svc?xsd=xsd3" namespace="http://schema.microbilt.com/messages/MBCLV/v1_1" />
+  <xs:complexType name="MBRVDRq_Type">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schema.microbilt.com/globals" minOccurs="0" maxOccurs="1" ref="q1:MsgRqHdr" />
+      <xs:element xmlns:q2="http://schema.microbilt.com/globals" minOccurs="0" maxOccurs="1" ref="q2:RequestedAmt" />
+      <xs:element xmlns:q3="http://schema.microbilt.com/globals" minOccurs="0" maxOccurs="1" ref="q3:PmtFreq" />
+      <xs:element xmlns:q4="http://schema.microbilt.com/globals" minOccurs="0" maxOccurs="1" ref="q4:PersonInfo" />
+      <xs:element xmlns:q5="http://schema.microbilt.com/globals" minOccurs="0" maxOccurs="unbounded" ref="q5:BankAccount" />
+      <xs:element xmlns:q6="http://schema.microbilt.com/globals" minOccurs="0" maxOccurs="unbounded" ref="q6:IncomeInfo" />
+      <xs:element xmlns:q7="http://schema.microbilt.com/globals" minOccurs="0" maxOccurs="unbounded" name="References" type="q7:ContactInfo_Type" />
+      <xs:element xmlns:q8="http://schema.microbilt.com/globals" minOccurs="0" maxOccurs="1" ref="q8:CheckAmt" />
+      <xs:element xmlns:q9="http://schema.microbilt.com/globals" minOccurs="0" maxOccurs="1" ref="q9:CheckNum" />
+      <xs:element xmlns:q10="http://schema.microbilt.com/globals" minOccurs="0" maxOccurs="1" ref="q10:RuleNum" />
+      <xs:element xmlns:q11="http://schema.microbilt.com/globals" minOccurs="0" maxOccurs="1" ref="q11:LaneId" />
+      <xs:element xmlns:q12="http://schema.microbilt.com/globals" minOccurs="0" maxOccurs="unbounded" ref="q12:Message" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="MBRVDRs_Type">
+    <xs:sequence>
+      <xs:element xmlns:q13="http://schema.microbilt.com/globals" minOccurs="0" maxOccurs="1" ref="q13:MsgRsHdr" />
+      <xs:element minOccurs="0" maxOccurs="1" name="RESPONSE">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="1" name="REQUESTINGSYSTEM">
+              <xs:complexType>
+                <xs:complexContent mixed="false">
+                  <xs:extension base="tns:REQUESTINGSYSTEMType" />
+                </xs:complexContent>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="HEADER" type="tns:HEADERType" />
+            <xs:element minOccurs="0" maxOccurs="1" name="STATUS">
+              <xs:complexType>
+                <xs:complexContent mixed="false">
+                  <xs:extension base="tns:STATUSType" />
+                </xs:complexContent>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="CONTENT">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element minOccurs="0" maxOccurs="1" name="DECISION" type="tns:DECISIONType" />
+                  <xs:element minOccurs="0" maxOccurs="1" name="SERVICEDETAILS">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element minOccurs="0" maxOccurs="1" name="IDV" type="tns:IDVerificationResponseType" />
+                        <xs:element minOccurs="0" maxOccurs="1" name="PDA" type="tns:PDAResponseType" />
+                        <xs:element minOccurs="0" maxOccurs="1" name="DDA" type="tns:DDAResponseType" />
+                        <xs:element minOccurs="0" maxOccurs="1" name="CONSUMERSTABILITY" type="tns:ConsumerStabilityResponseType" />
+                        <xs:element minOccurs="0" maxOccurs="1" name="ABA" type="tns:ABAResponseType" />
+                        <xs:element minOccurs="0" maxOccurs="1" name="OFAC" type="tns:OFACResponseType" />
+                        <xs:element minOccurs="0" maxOccurs="1" name="INSIGHT" type="tns:INSIGHTResponseType" />
+                        <xs:element minOccurs="0" maxOccurs="1" name="MICR" type="tns:micr-validationType" />
+                        <xs:element minOccurs="0" maxOccurs="1" name="MICR-ACH" type="tns:micr-validationType" />
+                        <xs:element minOccurs="0" maxOccurs="1" name="MICR-MATCH" type="tns:MICR-MATCHType" />
+                        <xs:element minOccurs="0" maxOccurs="1" name="BANK-INFORMATION" type="tns:BANK-INFORMATIONType" />
+                        <xs:element minOccurs="0" maxOccurs="1" name="AGGREGATES">
+                          <xs:complexType>
+                            <xs:sequence>
+                              <xs:any />
+                            </xs:sequence>
+                          </xs:complexType>
+                        </xs:element>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+          <xs:attribute name="transaction" type="xs:string" />
+          <xs:attribute name="subTransaction" type="xs:string" />
+          <xs:attribute name="timeStamp" type="xs:string" />
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="REQUESTINGSYSTEMType">
+    <xs:attribute name="id" type="xs:string" />
+    <xs:attribute name="appName" type="xs:string" />
+    <xs:attribute name="appVersion" type="xs:string" />
+    <xs:attribute name="originationTimestamp" type="xs:string" />
+  </xs:complexType>
+  <xs:complexType name="HEADERType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="HIERARCHY">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="1" name="account" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="1" name="merchant" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="1" name="lob" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="1" name="product" type="xs:string" />
+          </xs:sequence>
+          <xs:attribute name="corporation" type="xs:string" />
+          <xs:attribute name="company" type="xs:string" />
+          <xs:attribute name="division" type="xs:string" />
+          <xs:attribute name="market" type="xs:string" />
+          <xs:attribute name="processCode" type="xs:string" />
+        </xs:complexType>
+      </xs:element>
+      <xs:element minOccurs="0" maxOccurs="1" name="username" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="agent" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="STATUSType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="applicationNumber" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="subTransId" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="error">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="1" name="message" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="1" name="hints">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element minOccurs="0" maxOccurs="1" name="hint">
+                    <xs:complexType>
+                      <xs:simpleContent>
+                        <xs:extension base="xs:string">
+                          <xs:attribute name="id" type="xs:string" />
+                        </xs:extension>
+                      </xs:simpleContent>
+                    </xs:complexType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+          <xs:attribute name="code" type="xs:string" />
+          <xs:attribute xmlns:q14="http://schema.microbilt.com/messages/MBCLV/v1_1" name="type" type="q14:STATUSTypeErrorType" />
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute xmlns:q15="http://schema.microbilt.com/messages/MBCLV/v1_1" name="action" type="q15:STATUSTypeAction" />
+    <xs:attribute xmlns:q16="http://schema.microbilt.com/messages/MBCLV/v1_1" name="type" type="q16:STATUSTypeType" />
+  </xs:complexType>
+  <xs:complexType name="DECISIONType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="decision">
+        <xs:complexType>
+          <xs:simpleContent>
+            <xs:extension base="xs:string">
+              <xs:attribute name="code" type="xs:string" />
+            </xs:extension>
+          </xs:simpleContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element minOccurs="0" maxOccurs="1" name="decisionTimestamp" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="recommendedLoanAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" maxOccurs="1" name="maxLoanAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" maxOccurs="1" name="SCORES" type="tns:ArrayOfSCORESTypeScore" />
+      <xs:element minOccurs="0" maxOccurs="1" name="REASONS" type="tns:ArrayOfREASONSTypeReason" />
+      <xs:element minOccurs="0" maxOccurs="1" name="PROPERTIES" type="tns:ArrayOfPROPERTIESTypeProperty" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfSCORESTypeScore">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="score">
+        <xs:complexType>
+          <xs:simpleContent>
+            <xs:extension base="xs:string">
+              <xs:attribute name="type" type="xs:string" />
+            </xs:extension>
+          </xs:simpleContent>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfREASONSTypeReason">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="reason">
+        <xs:complexType>
+          <xs:simpleContent>
+            <xs:extension base="xs:string">
+              <xs:attribute name="code" type="xs:string" />
+            </xs:extension>
+          </xs:simpleContent>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfPROPERTIESTypeProperty">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="property">
+        <xs:complexType>
+          <xs:simpleContent>
+            <xs:extension base="xs:string">
+              <xs:attribute name="name" type="xs:string" />
+            </xs:extension>
+          </xs:simpleContent>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="IDVerificationResponseType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="error" type="tns:errorType" />
+      <xs:element minOccurs="0" maxOccurs="1" name="score" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="ssnValidCode" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="addressValidCode" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="phoneValidCode" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="ssnNameMatch" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="ssnAddressMatch" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="ssnDOBWarning" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="nameAddressMatch" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="namePhoneMatch" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="phoneAddressMatch" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="deceasedIndicator" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="fraudWarning" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="OFACAlert" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="bankruptcyFlag" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="highRiskEmail" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="suspiciousAddress" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="suspiciousSSN" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="suspiciousDOB" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="suspiciousDocuments" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="suspiciousPhone" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="highRiskAddress" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="firstNameAddressPhoneMatch" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="firstNameAddressSSNMatch" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="lastNameAddressPhoneMatch" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="lastNameAddressSSNMatch" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="firstNameLastNameAddressPhoneMatch" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="firstNameLastNameAddressSSNMatch" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="DLNameMatch" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="DLValidFormat" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="DLDOBMatch" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="nameWorkPhoneMatch" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="DLVerificationCode" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="workPhoneValidCode" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="ALERTS" type="tns:ArrayOfIDVerificationResponseTypeAlert" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="errorType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="description" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="hint" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="severity" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="message" type="xs:string" />
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string" />
+    <xs:attribute name="code" type="xs:string" />
+    <xs:attribute name="type" type="xs:string" />
+  </xs:complexType>
+  <xs:complexType name="ArrayOfIDVerificationResponseTypeAlert">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="alert">
+        <xs:complexType>
+          <xs:simpleContent>
+            <xs:extension base="xs:string">
+              <xs:attribute name="code" type="xs:string" />
+              <xs:attribute name="description" type="xs:string" />
+            </xs:extension>
+          </xs:simpleContent>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="PDAResponseType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="error" type="tns:errorType" />
+      <xs:element minOccurs="0" maxOccurs="1" name="summary" type="tns:PDAResponseSummaryType" />
+      <xs:element minOccurs="0" maxOccurs="1" name="detail" type="tns:PDAResponseDetailType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="PDAResponseSummaryType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="inquiries" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="event-position" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="leads-purchased-current" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="leads-purchased-24-hrs" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="leads-purchased-7-days" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="inquiries-24-hrs" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="inquiries-7-days" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="inquiries-30-days" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="inquiry-events-24-hrs" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="inquiry-events-7-days" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="inquiry-events-30-days" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="recent-inquiries" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="last-inquiry-date" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="loans" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="loans-current" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="last-loan-date" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="bad-loans" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="bad-loan-date" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="merchants" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="status" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="status-date" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="bad-loan-merchants" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="recent-merchants" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="loans-collections" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="skips" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="loans-written-off" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="loans-past-due" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="loans-discharged" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="fdic-loan-days" type="xs:integer" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="PDAResponseDetailType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="inq">
+        <xs:complexType>
+          <xs:attribute name="date" type="xs:string" />
+          <xs:attribute name="time" type="xs:string" />
+          <xs:attribute name="merchant" type="xs:string" />
+          <xs:attribute name="city-state-zip" type="xs:string" />
+          <xs:attribute name="phone" type="xs:string" />
+          <xs:attribute name="same-day-inquiries" type="xs:integer" />
+        </xs:complexType>
+      </xs:element>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="loan">
+        <xs:complexType>
+          <xs:attribute name="date" type="xs:string" />
+          <xs:attribute name="amount" type="xs:decimal" />
+          <xs:attribute name="status" type="xs:string" />
+          <xs:attribute name="merchant" type="xs:string" />
+          <xs:attribute name="city-state-zip" type="xs:string" />
+          <xs:attribute name="phone" type="xs:string" />
+          <xs:attribute name="previous-bad" type="xs:string" />
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="DDAResponseType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="error">
+        <xs:complexType>
+          <xs:complexContent mixed="false">
+            <xs:extension base="tns:errorType" />
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element minOccurs="0" maxOccurs="1" name="ssn" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="dda-inquiries">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="1" name="days-first" type="xs:integer" />
+            <xs:element minOccurs="0" maxOccurs="1" name="days-recent" type="xs:integer" />
+            <xs:element minOccurs="0" maxOccurs="1" name="inquiry-periods" type="tns:ArrayOfDDAResponseTypeDdainquiriesPeriod" />
+            <xs:element minOccurs="0" maxOccurs="1" name="inquiry-detail" type="tns:ArrayOfDDAResponseTypeDdainquiriesDetail" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element minOccurs="0" maxOccurs="1" name="dda-orders">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="1" name="accounts" type="xs:integer" />
+            <xs:element minOccurs="0" maxOccurs="1" name="days-recent" type="xs:integer" />
+            <xs:element minOccurs="0" maxOccurs="1" name="days-first" type="xs:integer" />
+            <xs:element minOccurs="0" maxOccurs="1" name="min-checks" type="xs:integer" />
+            <xs:element minOccurs="0" maxOccurs="1" name="max-checks" type="xs:integer" />
+            <xs:element minOccurs="0" maxOccurs="1" name="avg-checks" type="xs:integer" />
+            <xs:element minOccurs="0" maxOccurs="1" name="orders-periods" type="tns:ArrayOfDDAResponseTypeDdaordersPeriod" />
+            <xs:element minOccurs="0" maxOccurs="1" name="checks-periods" type="tns:ArrayOfDDAResponseTypeDdaordersPeriod1" />
+            <xs:element minOccurs="0" maxOccurs="1" name="orders-detail" type="tns:ArrayOfDDAResponseTypeDdaordersDetail" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element minOccurs="0" maxOccurs="1" name="dda-retail">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="1" name="days-recent-open" type="xs:integer" />
+            <xs:element minOccurs="0" maxOccurs="1" name="days-recent-paid" type="xs:integer" />
+            <xs:element minOccurs="0" maxOccurs="1" name="amt-max-open" type="xs:decimal" />
+            <xs:element minOccurs="0" maxOccurs="1" name="amt-max-paid" type="xs:decimal" />
+            <xs:element minOccurs="0" maxOccurs="1" name="min-check-open" type="xs:integer" />
+            <xs:element minOccurs="0" maxOccurs="1" name="min-check-paid" type="xs:integer" />
+            <xs:element minOccurs="0" maxOccurs="1" name="days-min-pay" type="xs:integer" />
+            <xs:element minOccurs="0" maxOccurs="1" name="days-max-pay" type="xs:integer" />
+            <xs:element minOccurs="0" maxOccurs="1" name="days-span" type="xs:integer" />
+            <xs:element minOccurs="0" maxOccurs="1" name="open-periods" type="tns:ArrayOfDDAResponseTypeDdaretailPeriod" />
+            <xs:element minOccurs="0" maxOccurs="1" name="paid-periods" type="tns:ArrayOfDDAResponseTypeDdaretailPeriod1" />
+            <xs:element minOccurs="0" maxOccurs="1" name="retail-detail" type="tns:ArrayOfDDAResponseTypeDdaretailDetail" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element minOccurs="0" maxOccurs="1" name="dda-closures">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="1" name="fraud" type="xs:integer" />
+            <xs:element minOccurs="0" maxOccurs="1" name="days-recent" type="xs:integer" />
+            <xs:element minOccurs="0" maxOccurs="1" name="days-first" type="xs:integer" />
+            <xs:element minOccurs="0" maxOccurs="1" name="days-average" type="xs:integer" />
+            <xs:element minOccurs="0" maxOccurs="1" name="closures-periods" type="tns:ArrayOfDDAResponseTypeDdaclosuresPeriod" />
+            <xs:element minOccurs="0" maxOccurs="1" name="closures-detail" type="tns:ArrayOfDDAResponseTypeDdaclosuresDetail" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfDDAResponseTypeDdainquiriesPeriod">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="period">
+        <xs:complexType>
+          <xs:attribute name="days" type="xs:integer" />
+          <xs:attribute name="quantity" type="xs:integer" />
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfDDAResponseTypeDdainquiriesDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="detail">
+        <xs:complexType>
+          <xs:attribute name="date" type="xs:string" />
+          <xs:attribute name="name" type="xs:string" />
+          <xs:attribute name="state" type="xs:string" />
+          <xs:attribute name="zip" type="xs:string" />
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfDDAResponseTypeDdaordersPeriod">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="period">
+        <xs:complexType>
+          <xs:attribute name="days" type="xs:integer" />
+          <xs:attribute name="quantity" type="xs:integer" />
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfDDAResponseTypeDdaordersPeriod1">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="period">
+        <xs:complexType>
+          <xs:attribute name="days" type="xs:integer" />
+          <xs:attribute name="quantity" type="xs:integer" />
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfDDAResponseTypeDdaordersDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="detail">
+        <xs:complexType>
+          <xs:attribute name="name" type="xs:string" />
+          <xs:attribute name="quantity" type="xs:integer" />
+          <xs:attribute name="start" type="xs:string" />
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfDDAResponseTypeDdaretailPeriod">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="period">
+        <xs:complexType>
+          <xs:attribute name="days" type="xs:integer" />
+          <xs:attribute name="quantity" type="xs:integer" />
+          <xs:attribute name="amount" type="xs:decimal" />
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfDDAResponseTypeDdaretailPeriod1">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="period">
+        <xs:complexType>
+          <xs:attribute name="days" type="xs:integer" />
+          <xs:attribute name="quantity" type="xs:integer" />
+          <xs:attribute name="amount" type="xs:decimal" />
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfDDAResponseTypeDdaretailDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="detail">
+        <xs:complexType>
+          <xs:attribute name="date" type="xs:string" />
+          <xs:attribute name="name" type="xs:string" />
+          <xs:attribute name="check" type="xs:string" />
+          <xs:attribute name="amount" type="xs:decimal" />
+          <xs:attribute name="paid" type="xs:string" />
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfDDAResponseTypeDdaclosuresPeriod">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="period">
+        <xs:complexType>
+          <xs:attribute name="days" type="xs:integer" />
+          <xs:attribute name="quantity" type="xs:integer" />
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfDDAResponseTypeDdaclosuresDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="detail">
+        <xs:complexType>
+          <xs:attribute name="date" type="xs:string" />
+          <xs:attribute name="name" type="xs:string" />
+          <xs:attribute name="state" type="xs:string" />
+          <xs:attribute name="amount" type="xs:decimal" />
+          <xs:attribute name="paid" type="xs:string" />
+          <xs:attribute name="zip" type="xs:string" />
+          <xs:attribute name="reason" type="xs:string" />
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ConsumerStabilityResponseType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="error">
+        <xs:complexType>
+          <xs:complexContent mixed="false">
+            <xs:extension base="tns:errorType" />
+          </xs:complexContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="cs-item" type="tns:ConsuerStabilityCSItemType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ConsuerStabilityCSItemType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="name" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="days-15" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="days-30" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="days-60" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="days-90" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="days-different-value" type="xs:integer" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ABAResponseType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="error" type="tns:errorType" />
+      <xs:element minOccurs="0" maxOccurs="1" name="aba-count" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="account-count" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="aba-detail">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="1" name="aba" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="1" name="bank-name" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="1" name="last-seen" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="1" name="state" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="1" name="times-seen" type="xs:integer" />
+            <xs:element xmlns:q17="http://schema.microbilt.com/messages/MBCLV/v1_1" minOccurs="0" maxOccurs="1" name="chex-systems" type="q17:ABAResponseTypeAbadetailChexsystems" />
+            <xs:element xmlns:q18="http://schema.microbilt.com/messages/MBCLV/v1_1" minOccurs="0" maxOccurs="1" name="ach" type="q18:ABAResponseTypeAbadetailAch" />
+            <xs:element minOccurs="0" maxOccurs="1" name="loan-range-indicator" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="1" name="loan-default-differential" type="xs:float" />
+            <xs:element xmlns:q19="http://schema.microbilt.com/messages/MBCLV/v1_1" minOccurs="0" maxOccurs="1" name="star-check" type="q19:MatchCodeType" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="OFACResponseType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="ofac-result" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="ofac-name" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="ofac-list" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="ofac-remarks" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="INSIGHTResponseType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="micr-ssns" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="phone-consumer-count" type="xs:integer" />
+      <xs:element minOccurs="0" maxOccurs="1" name="first-name" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="last-name" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="address">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="1" name="street" />
+            <xs:element minOccurs="0" maxOccurs="1" name="city" />
+            <xs:element minOccurs="0" maxOccurs="1" name="state" />
+            <xs:element minOccurs="0" maxOccurs="1" name="zip" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="micr-validationType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="error" type="tns:errorType" />
+      <xs:element minOccurs="0" maxOccurs="1" name="aba" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="account-number" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="response-code" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="response-desc" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="MICR-MATCHType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="error" type="tns:errorType" />
+      <xs:element minOccurs="0" maxOccurs="1" name="score" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="REASONS" type="tns:ArrayOfREASONSTypeReason" />
+      <xs:element minOccurs="0" maxOccurs="1" name="SSNsWithThisMICR" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="matchelement">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="1" name="result" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="1" name="match">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element minOccurs="0" maxOccurs="1" name="firstSeen" type="xs:string" />
+                  <xs:element minOccurs="0" maxOccurs="1" name="lastSeen" type="xs:string" />
+                  <xs:element minOccurs="0" maxOccurs="1" name="timesSeen" type="xs:string" />
+                  <xs:element minOccurs="0" maxOccurs="1" name="probability" type="xs:string" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="mismatch">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element minOccurs="0" maxOccurs="1" name="lastSeen" type="xs:string" />
+                  <xs:element minOccurs="0" maxOccurs="1" name="timesSeen" type="xs:string" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" maxOccurs="1" name="reason" type="xs:string" />
+          </xs:sequence>
+          <xs:attribute xmlns:q20="http://schema.microbilt.com/messages/MBCLV/v1_1" name="name" type="q20:MICRMATCHTypeMatchelementName" />
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="BANK-INFORMATIONType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="error" type="tns:errorType" />
+      <xs:element minOccurs="0" maxOccurs="1" name="BANKACCOUNTSUMMARY">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="1" name="riskLevel" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="1" name="possibleNonDDAAccount" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="1" name="unableToValidate" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="1" name="score" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="1" name="timesSeen" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="1" name="lastSeen" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="1" name="firstSeen" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element minOccurs="0" maxOccurs="1" name="BANKDETAIL">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="1" name="aba-count" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="1" name="account-count" type="xs:string" />
+            <xs:element minOccurs="0" maxOccurs="unbounded" name="aba-detail">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element minOccurs="0" maxOccurs="1" name="aba" type="xs:string" />
+                  <xs:element minOccurs="0" maxOccurs="1" name="bank-name" type="xs:string" />
+                  <xs:element minOccurs="0" maxOccurs="1" name="state" type="xs:string" />
+                  <xs:element minOccurs="0" maxOccurs="1" name="last-seen" type="xs:string" />
+                  <xs:element minOccurs="0" maxOccurs="1" name="times-seen" type="xs:string" />
+                  <xs:element minOccurs="0" maxOccurs="1" name="ach" type="xs:string" />
+                  <xs:element minOccurs="0" maxOccurs="1" name="loan-range-indicator" type="xs:string" />
+                  <xs:element minOccurs="0" maxOccurs="1" name="loan-default-differential" type="xs:string" />
+                  <xs:element minOccurs="0" maxOccurs="1" name="applicationABA" type="xs:string" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>

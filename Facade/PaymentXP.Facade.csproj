@@ -1,0 +1,180 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{B88D24FF-1177-4C8D-A163-5DF1A94382F5}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>PaymentXP.Facade</RootNamespace>
+    <AssemblyName>PaymentXP.Facade</AssemblyName>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>2.0</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EPPlus">
+      <HintPath>..\ThirdParty\EPPlus\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\ThirdParty\log4net-1.2.11\bin\net\4.0\release\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AchMerchantFacade.cs" />
+    <Compile Include="AchTransactionFacade.cs" />
+    <Compile Include="AlertNotification.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ChargebackFacade.cs" />
+    <Compile Include="ComplianceFacade.cs" />
+    <Compile Include="Constants.cs" />
+    <Compile Include="CreditCardTransactionFacade.cs" />
+    <Compile Include="DocumentFacade.cs" />
+    <Compile Include="LeadFacade.cs" />
+    <Compile Include="LogonTokenFacade.cs" />
+    <Compile Include="CachedLookupFacade.cs" />
+    <Compile Include="MicroBiltFacade.cs" />
+    <Compile Include="NotificationService.cs" />
+    <Compile Include="OTPService.cs" />
+    <Compile Include="PCCSFacade.cs" />
+    <Compile Include="ProductSubscriptionService.cs" />   
+    <Compile Include="ReportingFacade.cs" />
+    <Compile Include="ResourceService.cs" />
+    <Compile Include="Service References\MicroBiltRVD\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="TicketNotification.cs" />
+    <Compile Include="EquipmentFacade.cs" />
+    <Compile Include="MerchantFacade.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TokenFacade.cs" />
+    <Compile Include="UserFacade.cs" />
+    <Compile Include="WebHostFacade.cs" />
+    <Compile Include="WebHost\iWebHost.cs" />
+    <Compile Include="WebHost\MIDModification.cs" />
+    <Compile Include="WebHost\WebHost.cs" />
+    <Compile Include="WebHost\WebHostACH.cs" />
+    <Compile Include="WebHost\WebHostAuthNet.cs" />
+    <Compile Include="WebHost\WebHostCreditCard.cs" />
+    <Compile Include="WebHost\WebHostFactory.cs" />
+    <Compile Include="WebHost\WebHostMerchant.cs" />
+    <Compile Include="WebHost\WebHostPayPal.cs" />
+    <Compile Include="WebHost\WebHostSecurePay.cs" />
+    <Compile Include="WSComplianceFacade.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="WebHost\AuthNet\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MicroBiltRVD\MBRVD.wsdl" />
+    <None Include="Service References\MicroBiltRVD\MBRVD.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MicroBiltRVD\MBRVD1.wsdl" />
+    <None Include="Service References\MicroBiltRVD\MBRVD1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MicroBiltRVD\MBRVD2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MicroBiltRVD\MBRVD3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MicroBiltRVD\PaymentXP.Facade.MicroBiltRVD.MBRVDRs_Type.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\MicroBiltRVD\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MicroBiltRVD\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MicroBiltRVD\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MicroBiltRVD\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BusinessObjects\PaymentXP.BusinessObjects.csproj">
+      <Project>{c303c360-6dde-4eb0-8b1b-34b5cacf9da2}</Project>
+      <Name>PaymentXP.BusinessObjects</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CommonUtility\CommonUtility.csproj">
+      <Project>{5e11485d-c802-4d56-951b-efc1f4e05117}</Project>
+      <Name>CommonUtility</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DataObjects\PaymentXP.DataObjects.csproj">
+      <Project>{d8578f9a-b7ba-4723-9d30-90310312e3e3}</Project>
+      <Name>PaymentXP.DataObjects</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Meritus.AccountUpdater\Meritus.AccountUpdater.Core\Meritus.AccountUpdater.Core.csproj">
+      <Project>{08722aee-8be9-4899-a177-9e17e8471f16}</Project>
+      <Name>Meritus.AccountUpdater.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Meritus.AccountUpdater\Meritus.AccountUpdater.Infrastructure\Meritus.AccountUpdater.Infrastructure.csproj">
+      <Project>{db6110a2-8b8d-44b1-9123-270d912ea3a6}</Project>
+      <Name>Meritus.AccountUpdater.Infrastructure</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PCCS\PaymentXP.PCCS.csproj">
+      <Project>{668dadd3-8d02-40fa-84d0-03ad47d8bf32}</Project>
+      <Name>PaymentXP.PCCS</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{266170BC-538F-418E-AB61-8E0E48D5AFB8}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Tsys.Sierra1081</RootNamespace>
+    <AssemblyName>Tsys.Sierra.1081</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="TsysUtility">
+      <HintPath>..\..\Tsys\TsysUtility\bin\Debug\TsysUtility.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Client\ITsysClient.cs" />
+    <Compile Include="Client\Tsys1081Client.cs" />
+    <Compile Include="Client\TsysClient.cs" />
+    <Compile Include="Client\TsysClientException.cs" />
+    <Compile Include="Records\BaseRecord.cs" />
+    <Compile Include="Records\ODG\BatchRecord.cs" />
+    <Compile Include="Records\DetailRecord.cs" />
+    <Compile Include="Records\DetailRecord2.cs" />
+    <Compile Include="Records\Enumerations.cs" />
+    <Compile Include="Records\HeaderRecord.cs" />
+    <Compile Include="Records\Level3LineItem.cs" />
+    <Compile Include="Records\Level3MasterCardLineItem.cs" />
+    <Compile Include="Records\Level3VisaLineItem.cs" />
+    <Compile Include="Records\ODG\Header\HeaderODG5.cs" />
+    <Compile Include="Records\IOptionalDataGroup.cs" />
+    <Compile Include="Records\ODG\ODG12.cs" />
+    <Compile Include="Records\ODG\ODG2.cs" />
+    <Compile Include="Records\ODG\ODG21.cs" />
+    <Compile Include="Records\ODG\ODG22.cs" />
+    <Compile Include="Records\ODG\ODG23.cs" />
+    <Compile Include="Records\ODG\ODG25.cs" />
+    <Compile Include="Records\ODG\ODG26.cs" />
+    <Compile Include="Records\ODG\ODG27.cs" />
+    <Compile Include="Records\ODG\ODG3.cs" />
+    <Compile Include="Records\ODG\ODG32.cs" />
+    <Compile Include="Records\ODG\ODG38.cs" />
+    <Compile Include="Records\ODG\ODG39.cs" />
+    <Compile Include="Records\ODG\ODG41.cs" />
+    <Compile Include="Records\ODG\OptDataGroupMap.cs" />
+    <Compile Include="Records\ODG\OptionalDataGroup.cs" />
+    <Compile Include="Records\ODG\OptionalDataGroupException.cs" />
+    <Compile Include="Records\RecordEnums.cs" />
+    <Compile Include="Records\ParameterRecord.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Records\RecordConstants.cs" />
+    <Compile Include="Records\RecordException.cs" />
+    <Compile Include="Records\TrailerRecord.cs" />
+    <Compile Include="Records\TrailerRecordResponse.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Transactions\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

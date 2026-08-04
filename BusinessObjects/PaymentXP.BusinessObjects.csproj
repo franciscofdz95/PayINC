@@ -1,0 +1,539 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{C303C360-6DDE-4EB0-8B1B-34B5CACF9DA2}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>PaymentXP.BusinessObjects</RootNamespace>
+    <AssemblyName>PaymentXP.BusinessObjects</AssemblyName>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>2.0</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="log4net">
+      <HintPath>..\ThirdParty\log4net-1.2.11\bin\net\4.0\release\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\ThirdParty\JSON.NET\Bin\Net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Otp.NET, Version=1.2.2.0, Culture=neutral, PublicKeyToken=38a48df817e173a6, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\ThirdParty\OTP.Net\Otp.NET.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Net" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.DataVisualization" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Acl\LogonToken.cs" />
+    <Compile Include="Acl\MerchantIPAccess.cs" />
+    <Compile Include="Acl\Office.cs" />
+    <Compile Include="Acl\UserFilter.cs" />
+    <Compile Include="Acl\UserPasswordReset.cs" />
+    <Compile Include="Acl\UserPermissions.cs" />
+    <Compile Include="AgentAlert.cs" />
+    <Compile Include="Api\ApiErrors.cs" />
+    <Compile Include="Api\ApiResource.cs" />
+    <Compile Include="Api\ApiField.cs" />
+    <Compile Include="Api\ApiParam.cs" />
+    <Compile Include="App\AppsBankFile.cs" />
+    <Compile Include="App\AppsDetails.cs" />
+    <Compile Include="App\Apps.cs" />
+    <Compile Include="App\AppsConfigs.cs" />
+    <Compile Include="App\AppsFooterMessage.cs" />
+    <Compile Include="App\AppsOwnerships.cs" />
+    <Compile Include="App\AppsFees.cs" />
+    <Compile Include="App\AppsProductFulfillment.cs" />
+    <Compile Include="App\AppsSettings.cs" />
+    <Compile Include="App\AppsVendors.cs" />
+    <Compile Include="Base.cs" />
+    <Compile Include="BaseAlert.cs" />
+    <Compile Include="ChangeHistory.cs" />
+    <Compile Include="ChangeLogMaster.cs" />
+    <Compile Include="Chargebacks\CBCase.cs" />
+    <Compile Include="Chargebacks\CBCaseStatus.cs" />
+    <Compile Include="Chargebacks\CBCaseStatusLog.cs" />
+    <Compile Include="Chargebacks\CBDefLog.cs" />
+    <Compile Include="Chargebacks\CBDisputeTemplate.cs" />
+    <Compile Include="Chargebacks\CBDocument.cs" />
+    <Compile Include="Chargebacks\CBDocumentType.cs" />
+    <Compile Include="Chargebacks\CBReasonCodes.cs" />
+    <Compile Include="Chargebacks\CBResponse.cs" />
+    <Compile Include="Chargebacks\CBRulesetAVS.cs" />
+    <Compile Include="Chargebacks\CBRulesetBase.cs" />
+    <Compile Include="Chargebacks\CBRulesetCVV.cs" />
+    <Compile Include="Chargebacks\CBRulesetPricePoint.cs" />
+    <Compile Include="Chargebacks\CBRulesetStandard.cs" />
+    <Compile Include="Chargebacks\ICBUniversalReasonCode.cs" />
+    <Compile Include="CommonFunctions.cs" />
+    <Compile Include="Contact.cs" />
+    <Compile Include="CRM\CRM.cs" />
+    <Compile Include="Document\AgentDoc.cs" />
+    <Compile Include="Document\CBeResponseDoc.cs" />
+    <Compile Include="Document\ChargebackDoc.cs" />
+    <Compile Include="Document\LeadDoc.cs" />
+    <Compile Include="Document\MerchantDoc.cs" />
+    <Compile Include="Document\SalesPartnerDoc.cs" />
+    <Compile Include="Document\TicketDoc.cs" />
+    <Compile Include="EmailAddress.cs" />
+    <Compile Include="Interface\IMerchantCardFee.cs" />
+    <Compile Include="Leads\LeadSourceRep.cs" />
+    <Compile Include="Logging\ILogging.cs" />
+    <Compile Include="Logging\Log.cs" />
+    <Compile Include="Logging\SortYearMonthFileAppender.cs" />
+    <Compile Include="MerchantClass.cs" />
+    <Compile Include="FraudXP\MicroBilt\MBRequest.cs" />
+    <Compile Include="FraudXP\MicroBilt\MBResponse.cs" />
+    <Compile Include="MerchantScoreCard.cs" />
+    <Compile Include="MerchantScoreCardItem.cs" />
+    <Compile Include="NetConnectExperian\BusinessProfile.cs" />
+    <Compile Include="NetConnectExperian\NetConnect_ARFXMLResponse.cs" />
+    <Compile Include="NetConnectExperian\NetConnect_WebDelivery.cs" />
+    <Compile Include="NetConnectExperian\PremierProfile.cs" />
+    <Compile Include="Notify\AgentNotification.cs" />
+    <Compile Include="Notify\INotification.cs" />
+    <Compile Include="Notify\INotificationMessage.cs" />
+    <Compile Include="Notify\InternalNotification.cs" />
+    <Compile Include="Notify\MerchantNotification.cs" />
+    <Compile Include="Notify\MerchantNotifications.cs" />
+    <Compile Include="Notify\Notification.cs" />
+    <Compile Include="Notify\NotificationMessage.cs" />
+    <Compile Include="PCCS\HttpRequest.cs" />
+    <Compile Include="PCCS\HttpResponse.cs" />
+    <Compile Include="PCCS\PCCSRequestData.cs" />
+    <Compile Include="PCCS\PCCSResponseData.cs" />
+    <Compile Include="Product\RDRReseller.cs" />
+    <Compile Include="Product\RDRRules.cs" />
+    <Compile Include="Product\RDR\ProductRuleHistory.cs" />
+    <Compile Include="Product\RDR\ProductRuleView.cs" />
+    <Compile Include="Tickets\TicketNoteModel.cs" />
+    <Compile Include="Transaction\Nashville\Common\BaseNashvilleServerObject.cs" />
+    <Compile Include="Transaction\Nashville\Common\Flows\FieldValues.cs" />
+    <Compile Include="Transaction\Nashville\Common\Flows\FlowMaker.cs" />
+    <Compile Include="Transaction\Nashville\Common\Flows\IDataFiller.cs" />
+    <Compile Include="Transaction\Nashville\Common\Flows\InitialRecurringFlow.cs" />
+    <Compile Include="Transaction\Nashville\Common\Flows\OnlineRefundFlow.cs" />
+    <Compile Include="Transaction\Nashville\Common\Flows\RecurringFlow.cs" />
+    <Compile Include="Transaction\Nashville\Common\Flows\DefaultFlow.cs" />
+    <Compile Include="Transaction\Nashville\Common\TableSD\TableSD.cs" />
+    <Compile Include="Transaction\Nashville\Common\TableSD\TableSDBase.cs" />
+    <Compile Include="Transaction\Nashville\Common\TableSD\TagAR.cs" />
+    <Compile Include="Transaction\Nashville\Common\TableSD\TagEI.cs" />
+    <Compile Include="Transaction\Nashville\Common\TableSD\TagFI.cs" />
+    <Compile Include="Transaction\Nashville\Common\TableSD\TagMR.cs" />
+    <Compile Include="Transaction\Nashville\Common\TableSD\TagOR.cs" />
+    <Compile Include="Transaction\Nashville\Common\TableSD\TagPF.cs" />
+    <Compile Include="Transaction\Nashville\Common\TableSD\TagVC.cs" />
+    <Compile Include="Transaction\Nashville\Server\NashvilleServerObjectV4.cs" />
+    <Compile Include="Transaction\TransLimitFilters.cs" />
+    <Compile Include="Transaction\Tsys\Server\MerchantAuthConfig.cs" />
+    <Compile Include="Vendor\Vendor.cs" />
+    <Compile Include="Zeus\AgentAllocation.cs" />
+    <Compile Include="Reserve\RDBBase.cs" />
+    <Compile Include="Reserve\RDBImportError.cs" />
+    <Compile Include="Reserve\RDBSummary.cs" />
+    <Compile Include="Reserve\RDBUpload.cs" />
+    <Compile Include="Tickets\TicketDepartment.cs" />
+    <Compile Include="Tickets\TicketTemplate.cs" />
+    <Compile Include="Transaction\Ach_BankRoutineNo.cs" />
+    <Compile Include="Transaction\Nashville\Server\FDRStore.cs" />
+    <Compile Include="Transaction\IPaymentToken.cs" />
+    <Compile Include="Transaction\HostedPaymentToken.cs" />
+    <Compile Include="Transaction\Mobile\MobileTransaction.cs" />
+    <Compile Include="Transaction\Nashville\Server\FDRStoreServerObject.cs" />
+    <Compile Include="Transaction\OTP\OTPKey.cs" />
+    <Compile Include="Transaction\OTP\OTPKeyLogs.cs" />
+    <Compile Include="Transaction\OTP\OTPObject.cs" />
+    <Compile Include="Transaction\RapidConnect\Exceptions\RCException.cs" />
+    <Compile Include="Transaction\RapidConnect\Exceptions\RCValidationException.cs" />
+    <Compile Include="Transaction\Tsys\Server\TsysServerObject_cert.cs" />
+    <Compile Include="Transaction\Tsys\Server\TsysServerObject_L3.cs" />
+    <Compile Include="Transaction\Tsys\GatewayProxy\TsysClientProxy.cs" />
+    <Compile Include="Transaction\Tsys\Server\TsysXPLogging.cs" />
+    <Compile Include="Zeus\CBAssociationProgram.cs" />
+    <Compile Include="Zeus\Compliance.cs" />
+    <Compile Include="Zeus\CreditDecisionCall.cs" />
+    <Compile Include="Zeus\IEmployee.cs" />
+    <Compile Include="Zeus\ConsentAPIResponse.cs" />
+    <Compile Include="Zeus\LevelDataFields.cs" />
+    <Compile Include="Zeus\MerchantAccountFee.cs" />
+    <Compile Include="Zeus\MerchantBoarding.cs" />
+    <Compile Include="Zeus\MerchantCardFee.cs" />
+    <Compile Include="Zeus\MerchantDescriptor.cs" />
+    <Compile Include="Product\Contract.cs" />
+    <Compile Include="Product\Fee.cs" />
+    <Compile Include="FraudXP\FXPRule.cs" />
+    <Compile Include="FraudXP\FXPRuleSet.cs" />
+    <Compile Include="FraudXP\FXPSetting.cs" />
+    <Compile Include="FraudXP\XPCondition.cs" />
+    <Compile Include="FraudXP\FXPMerchantFilter.cs" />
+    <Compile Include="FraudXP\XPRule.cs" />
+    <Compile Include="Interface\IAgent.cs" />
+    <Compile Include="Interface\IMerchant.cs" />
+    <Compile Include="Interface\iSchedule.cs" />
+    <Compile Include="Iovation\add_evid.cs" />
+    <Compile Include="Iovation\check_trans.cs" />
+    <Compile Include="Iovation\get_evid.cs" />
+    <Compile Include="Leads\Attachments.cs" />
+    <Compile Include="Leads\EmailBlaster.cs" />
+    <Compile Include="Leads\LeadServices.cs" />
+    <Compile Include="Logging\XPLogger.cs" />
+    <Compile Include="MaxMind\MaxMindService.cs" />
+    <Compile Include="MaxMind\MaxMindRequest.cs" />
+    <Compile Include="MaxMind\MaxMindResponse.cs" />
+    <Compile Include="MerchantAlert.cs" />
+    <Compile Include="Notifications.cs" />
+    <Compile Include="ParameterIgnore.cs" />
+    <Compile Include="Product\Product.cs" />
+    <Compile Include="Product\Subscription.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Phone.cs" />
+    <Compile Include="ReceiptConfigurations\ReceiptConfiguration.cs" />
+    <Compile Include="Reporting\ReportColumn.cs" />
+    <Compile Include="Reporting\ReportError.cs" />
+    <Compile Include="Reporting\ReportException.cs" />
+    <Compile Include="Reporting\ReportParameter.cs" />
+    <Compile Include="Reporting\Report.cs" />
+    <Compile Include="Reporting\ReportSet.cs" />
+    <Compile Include="Reporting\ReportSetting.cs" />
+    <Compile Include="Reserve\RDBDiversion.cs" />
+    <Compile Include="Reserve\RDBDivert.cs" />
+    <Compile Include="Reserve\RDBReject.cs" />
+    <Compile Include="Reserve\RDBRelease.cs" />
+    <Compile Include="Reserve\RDBReserve.cs" />
+    <Compile Include="MRule.cs" />
+    <Compile Include="MRuleParam.cs" />
+    <Compile Include="Transaction\BillRetry\BillRetry.cs" />
+    <Compile Include="Transaction\BillRetry\BillRetryAction.cs" />
+    <Compile Include="Transaction\BillRetry\BillRetryConfiguration.cs" />
+    <Compile Include="Transaction\BillRetry\DeclineCode.cs" />
+    <Compile Include="Transaction\Borgun\ProcessorBorgun.cs" />
+    <Compile Include="Transaction\ChangeLogs.cs" />
+    <Compile Include="TableHandler.cs" />
+    <Compile Include="Tickets\Ticket.cs" />
+    <Compile Include="Tickets\TicketCategories.cs" />
+    <Compile Include="Tickets\TicketNotes.cs" />
+    <Compile Include="Tickets\TicketStatusHistory.cs" />
+    <Compile Include="Transaction\AchJournal.cs" />
+    <Compile Include="Transaction\AchTransaction.cs" />
+    <Compile Include="Acl\ControlObject.cs" />
+    <Compile Include="Transaction\AuthNet\AuthNetResponse.cs" />
+    <Compile Include="Transaction\Common\Constant.cs" />
+    <Compile Include="Transaction\Common\Logger.cs" />
+    <Compile Include="Transaction\Common\Util.cs" />
+    <Compile Include="Transaction\Compass\Exceptions\CompassValidationException.cs" />
+    <Compile Include="Transaction\Compass\IRemoteCompassService.cs" />
+    <Compile Include="Transaction\Compass\RemoteCompassService.cs" />
+    <Compile Include="Transaction\Constants.cs" />
+    <Compile Include="Transaction\GatewayPageItem.cs" />
+    <Compile Include="Transaction\IRemoteGatewayService.cs" />
+    <Compile Include="Transaction\MerchantCardCurrency.cs" />
+    <Compile Include="Transaction\MPSEmailTemplate.cs" />
+    <Compile Include="Transaction\MPSLogo.cs" />
+    <Compile Include="Transaction\PayPal\Common\PayPalLogger.cs" />
+    <Compile Include="Transaction\Platform.cs" />
+    <Compile Include="Transaction\ProcessorPayPal.cs" />
+    <Compile Include="Transaction\CreditCardBlock.cs" />
+    <Compile Include="Transaction\CurrencyCode.cs" />
+    <Compile Include="Transaction\DeviceBlock.cs" />
+    <Compile Include="Transaction\Compass\CompassClient.cs" />
+    <Compile Include="Transaction\Compass\CompassSocketData.cs" />
+    <Compile Include="Transaction\Compass\Exceptions\CompassException.cs" />
+    <Compile Include="Transaction\Compass\ProcessorCompass.cs" />
+    <Compile Include="Transaction\FDR\Common\DateElement.cs" />
+    <Compile Include="Transaction\FDR\Common\FDRConstant.cs" />
+    <Compile Include="Transaction\FDR\Common\FDREmail.cs" />
+    <Compile Include="Transaction\FDR\Common\FDRLogger.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Transaction\FDR\Common\FDRUtil.cs" />
+    <Compile Include="Transaction\FDR\Server\FDRServerObject.cs" />
+    <Compile Include="Transaction\FDR\Server\FDRSocket.cs" />
+    <Compile Include="Transaction\FDR\Server\RemServerObject.cs" />
+    <Compile Include="Transaction\GenericStatus.cs" />
+    <Compile Include="Transaction\Invoice.cs" />
+    <Compile Include="Transaction\InvoiceDetails.cs" />
+    <Compile Include="Transaction\InvoiceItem.cs" />
+    <Compile Include="Transaction\IPBlock.cs" />
+    <Compile Include="Transaction\Nashville\Common\DateElement.cs" />
+    <Compile Include="Transaction\Nashville\Common\NashvilleConstant.cs" />
+    <Compile Include="Transaction\Nashville\Common\NashvilleEmail.cs" />
+    <Compile Include="Transaction\Nashville\Common\NashvilleLogger.cs" />
+    <Compile Include="Transaction\Nashville\Common\NashvilleUtil.cs" />
+    <Compile Include="Transaction\Nashville\Server\NashvilleServerObject.cs" />
+    <Compile Include="Transaction\Nashville\Server\NashvilleSocket.cs" />
+    <Compile Include="Transaction\Nashville\Server\RemServerObject.cs" />
+    <Compile Include="Transaction\NMI\Server\NMIServerObject.cs" />
+    <Compile Include="Transaction\PayPal\Server\PayPalServerObject.cs" />
+    <Compile Include="Transaction\Processor.cs" />
+    <Compile Include="Transaction\ProcessorNashville.cs" />
+    <Compile Include="Transaction\ProcessorNMI.cs" />
+    <Compile Include="Transaction\ProcessorSecurePay.cs" />
+    <Compile Include="Transaction\ProcessorTsys.cs" />
+    <Compile Include="Transaction\MPSTheme.cs" />
+    <Compile Include="Transaction\BillRetry\RecurringLog.cs" />
+    <Compile Include="Transaction\Response.cs" />
+    <Compile Include="Transaction\ProcessorFactory.cs" />
+    <Compile Include="Transaction\ProcessorNMC.cs" />
+    <Compile Include="Transaction\Customer.cs" />
+    <Compile Include="Interface\iProcessor.cs" />
+    <Compile Include="Transaction\ProcessorFDR.cs" />
+    <Compile Include="Transaction\CreditCardTransaction.cs" />
+    <Compile Include="Transaction\DataHandler.cs" />
+    <Compile Include="Transaction\Enum.cs" />
+    <Compile Include="Transaction\GenericListItem.cs" />
+    <Compile Include="Transaction\AchPresetTransaction.cs" />
+    <Compile Include="Transaction\AchReturn.cs" />
+    <Compile Include="Acl\UserPortal.cs" />
+    <Compile Include="Acl\UserRole.cs" />
+    <Compile Include="Transaction\ResponseCC.cs" />
+    <Compile Include="Transaction\ResponseCustomer.cs" />
+    <Compile Include="Transaction\ResponsePreset.cs" />
+    <Compile Include="Transaction\Schedule.cs" />
+    <Compile Include="Transaction\SearchParameter.cs" />
+    <Compile Include="Transaction\SecurePay\Server\SecurePayServerObject.cs" />
+    <Compile Include="Transaction\SocketData.cs" />
+    <Compile Include="Transaction\StandardEntryClassCode.cs" />
+    <Compile Include="Transaction\TermsCondition.cs" />
+    <Compile Include="Transaction\Token.cs" />
+    <Compile Include="Transaction\Transaction.cs" />
+    <Compile Include="Transaction\ResponseACH.cs" />
+    <Compile Include="Acl\User.cs" />
+    <Compile Include="Acl\UserForm.cs" />
+    <Compile Include="ColorUtility.cs" />
+    <Compile Include="ConfigurationCollections.cs" />
+    <Compile Include="ConfigurationConstants.cs" />
+    <Compile Include="ConfigurationElements.cs" />
+    <Compile Include="Interface\iAch.cs" />
+    <Compile Include="Interface\iCreditCard.cs" />
+    <Compile Include="Interface\iTransaction.cs" />
+    <Compile Include="Leads\Agent.cs" />
+    <Compile Include="Leads\AgentPayout.cs" />
+    <Compile Include="Leads\Appointment.cs" />
+    <Compile Include="Leads\CallResult.cs" />
+    <Compile Include="Leads\Communication.cs" />
+    <Compile Include="Leads\FollowupStatus.cs" />
+    <Compile Include="Leads\Lead.cs" />
+    <Compile Include="Leads\LeadNotes.cs" />
+    <Compile Include="Leads\LeadSource.cs" />
+    <Compile Include="Leads\Status.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RiskCategory.cs" />
+    <Compile Include="Transaction\ACHTransactionWS.cs" />
+    <Compile Include="Transaction\TransactionItem.cs" />
+    <Compile Include="Transaction\Tsys\Server\RemServerObject.cs" />
+    <Compile Include="Transaction\Tsys\Server\TsysServerObject.cs" />
+    <Compile Include="Transaction\WebsiteURL.cs" />
+    <Compile Include="VerificationProgressStatus.cs" />
+    <Compile Include="Web References\BorgunGateway\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="WindowProperties.cs" />
+    <Compile Include="Zeus\AchMerchant.cs" />
+    <Compile Include="Zeus\AgentAlerts.cs" />
+    <Compile Include="Zeus\AgentFee.cs" />
+    <Compile Include="Zeus\AlertDetails.cs" />
+    <Compile Include="Zeus\CashAdvance.cs" />
+    <Compile Include="Zeus\ComplianceMerchantLevel.cs" />
+    <Compile Include="Zeus\CreditScoreHistory.cs" />
+    <Compile Include="Zeus\ETF.cs" />
+    <Compile Include="Zeus\MDoc.cs" />
+    <Compile Include="Zeus\MDocType.cs" />
+    <Compile Include="Zeus\MerchantAlerts.cs" />
+    <Compile Include="Zeus\MerchantAppsOnlineAgentFees.cs" />
+    <Compile Include="Zeus\MerchantAppType.cs" />
+    <Compile Include="Zeus\MerchantNoteCodes.cs" />
+    <Compile Include="Zeus\MerchantNotes.cs" />
+    <Compile Include="Zeus\MerchantPremierProfile.cs" />
+    <Compile Include="Zeus\MerchantProcessingFee.cs" />
+    <Compile Include="Zeus\MeritusQuote.cs" />
+    <Compile Include="Zeus\CreditDetailVerifications.cs" />
+    <Compile Include="Zeus\Deployment\TerminalDeployment.cs" />
+    <Compile Include="Zeus\DocImage.cs" />
+    <Compile Include="Zeus\Equipment.cs" />
+    <Compile Include="Zeus\MerchantServices.cs" />
+    <Compile Include="Zeus\MeritusAlert.cs" />
+    <Compile Include="Zeus\MerchantApp.cs" />
+    <Compile Include="Zeus\MerchantRequiredDocument.cs" />
+    <Compile Include="Zeus\MerchantRiskParameter.cs" />
+    <Compile Include="Zeus\MeritusNews.cs" />
+    <Compile Include="Zeus\NmiAffiliatePlanId.cs" />
+    <Compile Include="Product\RDR\ProductRule.cs" />
+    <Compile Include="Product\RDR\ProductRuleDetail.cs" />
+    <Compile Include="Product\RDR\REF_Attribute.cs" />
+    <Compile Include="Product\RDR\REF_AttributeUIControlValue.cs" />
+    <Compile Include="Product\RDR\REF_Operator.cs" />
+    <Compile Include="Zeus\QAAppError.cs" />
+    <Compile Include="Zeus\QATicketErrors.cs" />
+    <Compile Include="Zeus\Zeus3DEData.cs" />
+    <Compile Include="Zeus\Owner.cs" />
+    <Compile Include="Zeus\PendingTerminal.cs" />
+    <Compile Include="Zeus\PrivateLabel.cs" />
+    <Compile Include="Zeus\Terminals.cs" />
+    <Compile Include="Zeus\TradeReference.cs" />
+    <Compile Include="Zeus\UFAMVData.cs" />
+    <Compile Include="Zeus\Underwriting.cs" />
+    <Compile Include="Zeus\UWConditionDocument.cs" />
+    <Compile Include="Zeus\UWConditions.cs" />
+    <Compile Include="Zeus\UWFinancials.cs" />
+    <Compile Include="Zeus\UWFulfillment.cs" />
+    <Compile Include="Zeus\UWHeirarchyApprovalLimit.cs" />
+    <Compile Include="Zeus\UWRiskEvaluation.cs" />
+    <Compile Include="Zeus\Verifications.cs" />
+    <Compile Include="Zeus\VerificationsMerchantApps.cs" />
+    <Compile Include="Zeus\VerificationsSources.cs" />
+    <Compile Include="Zeus\WSCompliance.cs" />
+    <Compile Include="Zeus\WSComplianceItem.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Leads\App.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Transaction\Nashville\Common\NsoClassDiagram.cd" />
+    <None Include="Web References\BorgunGateway\Authorization.wsdl" />
+    <None Include="Web References\BorgunGateway\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="bin\Debug\" />
+    <Folder Include="Transaction\Tsys\Common\" />
+    <Folder Include="Zeus\Product\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="https://gatewaytest.borgun.is/ws/Heimir.pub.ws:Authorization%3fwsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\BorgunGateway\</RelPath>
+      <UpdateFromURL>https://gatewaytest.borgun.is/ws/Heimir.pub.ws:Authorization%3fwsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>PaymentXP_BusinessObjects_is_borgun_gatewaytest_Authorization</CachedSettingsPropName>
+    </WebReferenceUrl>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CommonUtility\CommonUtility.csproj">
+      <Project>{5e11485d-c802-4d56-951b-efc1f4e05117}</Project>
+      <Name>CommonUtility</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Tsys\Tsys.Sierra.1080\Tsys.Sierra.1080.csproj">
+      <Project>{9c9d45ad-f9b6-413e-ad53-c99ec763b104}</Project>
+      <Name>Tsys.Sierra.1080</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

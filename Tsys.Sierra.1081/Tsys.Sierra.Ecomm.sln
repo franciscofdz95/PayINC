@@ -1,0 +1,74 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tsys.Sierra.1081", "Tsys.Sierra.1081\Tsys.Sierra.1081.csproj", "{266170BC-538F-418E-AB61-8E0E48D5AFB8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PaymentXP.BusinessObjects", "..\BusinessObjects\PaymentXP.BusinessObjects.csproj", "{C303C360-6DDE-4EB0-8B1B-34B5CACF9DA2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommonUtility", "..\CommonUtility\CommonUtility.csproj", "{5E11485D-C802-4D56-951B-EFC1F4E05117}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PaymentXP.Facade", "..\Facade\PaymentXP.Facade.csproj", "{B88D24FF-1177-4C8D-A163-5DF1A94382F5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PaymentXP.DataObjects", "..\DataObjects\PaymentXP.DataObjects.csproj", "{D8578F9A-B7BA-4723-9D30-90310312E3E3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TsysEcommerceApp", "TsysEcommerceApp\TsysEcommerceApp.csproj", "{31D96FF3-3534-4085-A27E-D6B3F0183FE1}"
+EndProject
+Global
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 7
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://mpssand:8080/tfs/defaultcollection
+		SccProjectUniqueName0 = Tsys.Sierra.1081\\Tsys.Sierra.1081.csproj
+		SccProjectName0 = Tsys.Sierra.1081
+		SccLocalPath0 = Tsys.Sierra.1081
+		SccProjectUniqueName1 = ..\\BusinessObjects\\PaymentXP.BusinessObjects.csproj
+		SccProjectName1 = ../BusinessObjects
+		SccLocalPath1 = ..\\BusinessObjects
+		SccProjectUniqueName2 = ..\\CommonUtility\\CommonUtility.csproj
+		SccProjectName2 = ../CommonUtility
+		SccLocalPath2 = ..\\CommonUtility
+		SccProjectUniqueName3 = ..\\Facade\\PaymentXP.Facade.csproj
+		SccProjectName3 = ../Facade
+		SccLocalPath3 = ..\\Facade
+		SccProjectUniqueName4 = ..\\DataObjects\\PaymentXP.DataObjects.csproj
+		SccProjectName4 = ../DataObjects
+		SccLocalPath4 = ..\\DataObjects
+		SccProjectUniqueName5 = TsysEcommerceApp\\TsysEcommerceApp.csproj
+		SccProjectName5 = TsysEcommerceApp
+		SccLocalPath5 = TsysEcommerceApp
+		SccLocalPath6 = .
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{266170BC-538F-418E-AB61-8E0E48D5AFB8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{266170BC-538F-418E-AB61-8E0E48D5AFB8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{266170BC-538F-418E-AB61-8E0E48D5AFB8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{266170BC-538F-418E-AB61-8E0E48D5AFB8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C303C360-6DDE-4EB0-8B1B-34B5CACF9DA2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C303C360-6DDE-4EB0-8B1B-34B5CACF9DA2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C303C360-6DDE-4EB0-8B1B-34B5CACF9DA2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C303C360-6DDE-4EB0-8B1B-34B5CACF9DA2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5E11485D-C802-4D56-951B-EFC1F4E05117}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5E11485D-C802-4D56-951B-EFC1F4E05117}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5E11485D-C802-4D56-951B-EFC1F4E05117}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5E11485D-C802-4D56-951B-EFC1F4E05117}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B88D24FF-1177-4C8D-A163-5DF1A94382F5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B88D24FF-1177-4C8D-A163-5DF1A94382F5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B88D24FF-1177-4C8D-A163-5DF1A94382F5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B88D24FF-1177-4C8D-A163-5DF1A94382F5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D8578F9A-B7BA-4723-9D30-90310312E3E3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D8578F9A-B7BA-4723-9D30-90310312E3E3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D8578F9A-B7BA-4723-9D30-90310312E3E3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D8578F9A-B7BA-4723-9D30-90310312E3E3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{31D96FF3-3534-4085-A27E-D6B3F0183FE1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{31D96FF3-3534-4085-A27E-D6B3F0183FE1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{31D96FF3-3534-4085-A27E-D6B3F0183FE1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{31D96FF3-3534-4085-A27E-D6B3F0183FE1}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

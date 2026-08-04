@@ -1,0 +1,30 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WP7_Sample", "ReadSample\WP7_Sample.csproj", "{2B9B34B1-2048-454F-8796-28BB81C80B8C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WP7Builder", "WP7Builder\WP7Builder.csproj", "{616464D3-7F7E-44A8-9622-BD255AAECFA5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2B9B34B1-2048-454F-8796-28BB81C80B8C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B9B34B1-2048-454F-8796-28BB81C80B8C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2B9B34B1-2048-454F-8796-28BB81C80B8C}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{2B9B34B1-2048-454F-8796-28BB81C80B8C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2B9B34B1-2048-454F-8796-28BB81C80B8C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2B9B34B1-2048-454F-8796-28BB81C80B8C}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{616464D3-7F7E-44A8-9622-BD255AAECFA5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{616464D3-7F7E-44A8-9622-BD255AAECFA5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{616464D3-7F7E-44A8-9622-BD255AAECFA5}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{616464D3-7F7E-44A8-9622-BD255AAECFA5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{616464D3-7F7E-44A8-9622-BD255AAECFA5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{616464D3-7F7E-44A8-9622-BD255AAECFA5}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

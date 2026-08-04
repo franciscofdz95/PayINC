@@ -1,0 +1,9 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="PaymentXP.BusinessObjects.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="PaymentXP_BusinessObjects_is_borgun_gatewaytest_Authorization" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://WM8TEST02.europay.is:5555/ws/Heimir.pub.ws:Authorization/Heimir_pub_ws_Authorization_Port</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

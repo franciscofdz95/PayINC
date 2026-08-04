@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A1726A3B-A4BA-4D99-9AE7-5C287145BBF4}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Meritus</RootNamespace>
+    <AssemblyName>Meritus.Entities</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>%24/Development/Source/Library/Meritus 2.0/Entities/Meritus.Entities</SccProjectName>
+    <SccLocalPath>.</SccLocalPath>
+    <SccAuxPath>http://localhost:8080/tfs/defaultcollection</SccAuxPath>
+    <SccProvider>{4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Leads\ILead.cs" />
+    <Compile Include="Merchants\IMerchantRepository.cs" />
+    <Compile Include="Merchants\MerchantException.cs" />
+    <Compile Include="Security\Authentication.cs" />
+    <Compile Include="Security\IAuthentication.cs" />
+    <Compile Include="Transactions\AchTransaction.cs" />
+    <Compile Include="Documents\DocumentException.cs" />
+    <Compile Include="Documents\IDocument.cs" />
+    <Compile Include="Documents\IDocumentRepository.cs" />
+    <Compile Include="GroupField\GroupField.cs" />
+    <Compile Include="GroupField\GroupFieldAnswer.cs" />
+    <Compile Include="GroupField\GroupFieldException.cs" />
+    <Compile Include="GroupField\IGroupField.cs" />
+    <Compile Include="GroupField\IGroupFieldAnswer.cs" />
+    <Compile Include="GroupField\IGroupFieldRepository.cs" />
+    <Compile Include="Logging\ILogging.cs" />
+    <Compile Include="Logging\IValidationError.cs" />
+    <Compile Include="Logging\Log.cs" />
+    <Compile Include="Logging\ValidationError.cs" />
+    <Compile Include="Merchants\IMerchant.cs" />
+    <Compile Include="Owners\IOwner.cs" />
+    <Compile Include="Owners\Owner.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SalesPartners\ISalesPartner.cs" />
+    <Compile Include="Security\Group.cs" />
+    <Compile Include="Security\IForms.cs" />
+    <Compile Include="Security\IGroup.cs" />
+    <Compile Include="Security\IGroupRepository.cs" />
+    <Compile Include="Security\IPermission.cs" />
+    <Compile Include="Security\IPermissionRepository.cs" />
+    <Compile Include="Security\IPortal.cs" />
+    <Compile Include="Security\IUser.cs" />
+    <Compile Include="Security\IUserRepository.cs" />
+    <Compile Include="Security\Permissions.cs" />
+    <Compile Include="Security\Portal.cs" />
+    <Compile Include="Security\SecurityException.cs" />
+    <Compile Include="Security\User.cs" />
+    <Compile Include="TradeReferences\ITradeReference.cs" />
+    <Compile Include="TradeReferences\TradeReference.cs" />
+    <Compile Include="Transactions\IAchTransaction.cs" />
+    <Compile Include="Transactions\IAchTransactionRepository.cs" />
+    <Compile Include="Transactions\TransactionException.cs" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

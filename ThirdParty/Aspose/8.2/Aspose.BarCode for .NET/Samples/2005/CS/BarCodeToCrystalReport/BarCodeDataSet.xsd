@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<xs:schema id="BarCodeDataSet" targetNamespace="http://tempuri.org/BarCodeDataSet.xsd" elementFormDefault="qualified" attributeFormDefault="qualified" xmlns="http://tempuri.org/User.xsd" xmlns:mstns="http://tempuri.org/BarCodeDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:codegen="urn:schemas-microsoft-com:xml-msprop">
+	<xs:element name="BarCodeDataSet" msdata:IsDataSet="true">
+		<xs:complexType>
+			<xs:choice maxOccurs="unbounded">
+				<xs:element name="dtBarCode" codegen:typedName="drBarCode" codegen:typedPlural="dtBarCode">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="ProductID" type="xs:string" nillable="true" codegen:nullValue="_null" />
+							<xs:element name="BarCodeImage" type="xs:base64Binary" nillable="true" codegen:nullValue="_null" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{91C86411-62EE-46FD-B5F4-D40BE3C05666}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Meritus.AppXP</RootNamespace>
+    <AssemblyName>Meritus.AppXP.Contracts</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>%24/Development/Source/Library/Meritus.AppXP/Meritus.AppXP.Contracts</SccProjectName>
+    <SccLocalPath>.</SccLocalPath>
+    <SccAuxPath>http://localhost:8080/tfs/defaultcollection</SccAuxPath>
+    <SccProvider>{4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="MPSUtil">
+      <HintPath>..\..\Meritus.Util\MPSUtil\bin\Debug\MPSUtil.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Apps\ACHApplication.cs" />
+    <Compile Include="Apps\AppException.cs" />
+    <Compile Include="Apps\Application.cs" />
+    <Compile Include="Apps\ApplicationTemplate.cs" />
+    <Compile Include="Apps\AppTemplateException.cs" />
+    <Compile Include="Apps\AppValidationException.cs" />
+    <Compile Include="Apps\IApplication.cs" />
+    <Compile Include="Apps\IApplicationRepository.cs" />
+    <Compile Include="Apps\IApplicationTemplateRepository.cs" />
+    <Compile Include="Apps\RetailApplication.cs" />
+    <Compile Include="Apps\WellsFargoApplication.cs" />
+    <Compile Include="Apps\WoodForestApplication.cs" />
+    <Compile Include="Apps\WoodForestDirectSalesApplication.cs" />
+    <Compile Include="Apps\WoodForestExpApplication.cs" />
+    <Compile Include="Apps\WoodForestPropMgmtApplication.cs" />
+    <Compile Include="Campaigns\CampaignException.cs" />
+    <Compile Include="Campaigns\ICampaign.cs" />
+    <Compile Include="Campaigns\ICampaignRepository.cs" />
+    <Compile Include="Campaigns\ILead.cs" />
+    <Compile Include="Documents\DocumentException.cs" />
+    <Compile Include="Documents\DocuSignDocument.cs" />
+    <Compile Include="Documents\DocuSignException.cs" />
+    <Compile Include="Documents\DocuSignField.cs" />
+    <Compile Include="Documents\IDocument.cs" />
+    <Compile Include="Documents\IDocumentRepository.cs" />
+    <Compile Include="Documents\IDocuSignDocHistory.cs" />
+    <Compile Include="Documents\IDocuSignField.cs" />
+    <Compile Include="Documents\IDocuSignRepository.cs" />
+    <Compile Include="Equipment\EquipmentException.cs" />
+    <Compile Include="Equipment\EquipmentTemplate.cs" />
+    <Compile Include="Equipment\EquipmentTemplateException.cs" />
+    <Compile Include="Equipment\IEquipment.cs" />
+    <Compile Include="Equipment\IEquipmentRepository.cs" />
+    <Compile Include="Equipment\IEquipmentTemplateRepository.cs" />
+    <Compile Include="Fees\FeeException.cs" />
+    <Compile Include="Fees\FeeTemplate.cs" />
+    <Compile Include="Fees\FeeTemplateException.cs" />
+    <Compile Include="Fees\IFee.cs" />
+    <Compile Include="Fees\IFeeRepository.cs" />
+    <Compile Include="Fees\IFeeTemplateRepository.cs" />
+    <Compile Include="Logging\ILogging.cs" />
+    <Compile Include="Logging\Log.cs" />
+    <Compile Include="Owners\IOwner.cs" />
+    <Compile Include="Owners\Owner.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Security\IDocuSignRole.cs" />
+    <Compile Include="Security\IGroup.cs" />
+    <Compile Include="Security\IGroupRepository.cs" />
+    <Compile Include="Security\IPermission.cs" />
+    <Compile Include="Security\IPermissionRepository.cs" />
+    <Compile Include="Security\IUser.cs" />
+    <Compile Include="Security\IUserRepository.cs" />
+    <Compile Include="Security\SecurityException.cs" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

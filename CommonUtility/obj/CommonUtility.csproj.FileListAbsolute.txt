@@ -1,0 +1,13 @@
+C:\Dev\Dotnet Web\PaymentXP\CommonUtility\bin\Release\CommonUtility.dll
+C:\Dev\Dotnet Web\PaymentXP\CommonUtility\bin\Release\CommonUtility.pdb
+C:\Dev\Dotnet Web\PaymentXP\CommonUtility\obj\Release\ResolveAssemblyReference.cache
+C:\Dev\Dotnet Web\PaymentXP\CommonUtility\obj\Release\CommonUtility.dll
+C:\Dev\Dotnet Web\PaymentXP\CommonUtility\obj\Release\CommonUtility.pdb
+C:\Dev\Dotnet Web\PaymentXP\CommonUtility\bin\Release\SecureBlackbox.dll
+C:\Dev\Dotnet Web\PaymentXP\CommonUtility\bin\Release\SecureBlackbox.PGP.dll
+C:\Dev\Dotnet Web\PaymentXP\CommonUtility\bin\Release\SecureBlackbox.PKI.dll
+C:\Dev\Dotnet Web\PaymentXP\CommonUtility\bin\Debug\CommonUtility.dll
+C:\Dev\Dotnet Web\PaymentXP\CommonUtility\bin\Debug\CommonUtility.pdb
+C:\Dev\Dotnet Web\PaymentXP\CommonUtility\obj\Debug\ResolveAssemblyReference.cache
+C:\Dev\Dotnet Web\PaymentXP\CommonUtility\obj\Debug\CommonUtility.dll
+C:\Dev\Dotnet Web\PaymentXP\CommonUtility\obj\Debug\CommonUtility.pdb

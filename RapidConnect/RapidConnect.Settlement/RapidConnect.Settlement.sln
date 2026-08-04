@@ -1,0 +1,68 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RapidConnect.Settlement", "Rapidconnect.Settlement\RapidConnect.Settlement.csproj", "{96BD55DA-32E9-4692-99FD-2ACD7FA21E2C}"
+	ProjectSection(ProjectDependencies) = postProject
+		{0E6F6693-42CA-4B52-B936-D5A0633983B6} = {0E6F6693-42CA-4B52-B936-D5A0633983B6}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RapidConnect.Settlement.Core", "Rapidconnect.Settlement.Core\RapidConnect.Settlement.Core.csproj", "{0E6F6693-42CA-4B52-B936-D5A0633983B6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommonUtility", "..\..\CommonUtility\CommonUtility.csproj", "{5E11485D-C802-4D56-951B-EFC1F4E05117}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RapidConnect.Utility", "..\RapidConnect.Utility\RapidConnect.Utility.csproj", "{3762BD17-1319-4FA3-8CC6-D4FF1DDF0B2F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RapidConnect.Settlement.Model", "Rapidconnect.Settlement.Model\RapidConnect.Settlement.Model.csproj", "{23C1E45D-FECE-4182-A6A9-349C77D8F6FC}"
+EndProject
+Global
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 6
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://mpssand:8080/tfs/defaultcollection
+		SccProjectUniqueName0 = ..\\..\\CommonUtility\\CommonUtility.csproj
+		SccProjectName0 = ../../CommonUtility
+		SccLocalPath0 = ..\\..\\CommonUtility
+		SccLocalPath1 = .
+		SccProjectUniqueName2 = Rapidconnect.Settlement.Core\\RapidConnect.Settlement.Core.csproj
+		SccProjectName2 = Rapidconnect.Settlement.Core
+		SccLocalPath2 = Rapidconnect.Settlement.Core
+		SccProjectUniqueName3 = Rapidconnect.Settlement.Model\\RapidConnect.Settlement.Model.csproj
+		SccProjectName3 = Rapidconnect.Settlement.Model
+		SccLocalPath3 = Rapidconnect.Settlement.Model
+		SccProjectUniqueName4 = Rapidconnect.Settlement\\RapidConnect.Settlement.csproj
+		SccProjectName4 = Rapidconnect.Settlement
+		SccLocalPath4 = Rapidconnect.Settlement
+		SccProjectUniqueName5 = ..\\RapidConnect.Utility\\RapidConnect.Utility.csproj
+		SccProjectName5 = ../RapidConnect.Utility
+		SccLocalPath5 = ..\\RapidConnect.Utility
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{96BD55DA-32E9-4692-99FD-2ACD7FA21E2C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{96BD55DA-32E9-4692-99FD-2ACD7FA21E2C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{96BD55DA-32E9-4692-99FD-2ACD7FA21E2C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{96BD55DA-32E9-4692-99FD-2ACD7FA21E2C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E6F6693-42CA-4B52-B936-D5A0633983B6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E6F6693-42CA-4B52-B936-D5A0633983B6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E6F6693-42CA-4B52-B936-D5A0633983B6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E6F6693-42CA-4B52-B936-D5A0633983B6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5E11485D-C802-4D56-951B-EFC1F4E05117}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5E11485D-C802-4D56-951B-EFC1F4E05117}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5E11485D-C802-4D56-951B-EFC1F4E05117}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5E11485D-C802-4D56-951B-EFC1F4E05117}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3762BD17-1319-4FA3-8CC6-D4FF1DDF0B2F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3762BD17-1319-4FA3-8CC6-D4FF1DDF0B2F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3762BD17-1319-4FA3-8CC6-D4FF1DDF0B2F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3762BD17-1319-4FA3-8CC6-D4FF1DDF0B2F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{23C1E45D-FECE-4182-A6A9-349C77D8F6FC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{23C1E45D-FECE-4182-A6A9-349C77D8F6FC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{23C1E45D-FECE-4182-A6A9-349C77D8F6FC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{23C1E45D-FECE-4182-A6A9-349C77D8F6FC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

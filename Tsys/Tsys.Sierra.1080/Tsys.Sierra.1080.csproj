@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{9C9D45AD-F9B6-413E-AD53-C99EC763B104}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Tsys.Sierra1080</RootNamespace>
+    <AssemblyName>Tsys.Sierra.1080</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Groups\GroupException.cs" />
+    <Compile Include="Groups\GroupIII\G3v028.cs" />
+    <Compile Include="Groups\GroupIII\G3v029.cs" />
+    <Compile Include="Groups\GroupIII\G3v048.cs" />
+    <Compile Include="Groups\GroupIII\G3v067.cs" />
+    <Compile Include="Logging\ILogging.cs" />
+    <Compile Include="Logging\TAS1080Logging.cs" />
+    <Compile Include="Merchant\ITASMerchant.cs" />
+    <Compile Include="Merchant\TASMerchant.cs" />
+    <Compile Include="Fields\FieldEnums.cs" />
+    <Compile Include="Groups\Group1080.cs" />
+    <Compile Include="Groups\GroupIII\G3.cs" />
+    <Compile Include="Groups\GroupIII\G3v001.cs" />
+    <Compile Include="Groups\GroupIII\G3v007.cs" />
+    <Compile Include="Groups\GroupIII\G3v014.cs" />
+    <Compile Include="Groups\GroupIII\G3v017.cs" />
+    <Compile Include="Groups\GroupIII\G3v019.cs" />
+    <Compile Include="Groups\GroupIII\G3v020.cs" />
+    <Compile Include="Groups\GroupIII\G3v022.cs" />
+    <Compile Include="Groups\GroupIII\G3v026.cs" />
+    <Compile Include="Groups\GroupIII\G3v027.cs" />
+    <Compile Include="Groups\GroupIII\G3v033.cs" />
+    <Compile Include="Groups\GroupIII\G3v034.cs" />
+    <Compile Include="Groups\GroupIII\G3v049.cs" />
+    <Compile Include="Groups\GroupIII\G3v061.cs" />
+    <Compile Include="Groups\GroupI\G1.cs" />
+    <Compile Include="Requests\AMEXRequest1080.cs" />
+    <Compile Include="Requests\DiscoverRequest1080.cs" />
+    <Compile Include="Requests\MCRequest1080.cs" />
+    <Compile Include="Requests\Request1080.cs" />
+    <Compile Include="Requests\VisaRequest1080.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Response\ITASG3Response.cs" />
+    <Compile Include="Response\ITASResponse.cs" />
+    <Compile Include="Response\ParseTASResponse.cs" />
+    <Compile Include="Response\TASResponse.cs" />
+    <Compile Include="Response\TASResponseException.cs" />
+    <Compile Include="Transaction\ITASTransaction.cs" />
+    <Compile Include="Transaction\TASTransaction.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TsysUtility\TsysUtility.csproj">
+      <Project>{1bb26657-4a8a-4dce-aad4-ffc25ed556cb}</Project>
+      <Name>TsysUtility</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

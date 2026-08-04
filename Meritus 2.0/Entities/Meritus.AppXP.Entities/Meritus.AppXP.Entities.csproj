@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{F0BB470C-AF83-4325-9D8E-49ACA79FE51B}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Meritus.AppXP</RootNamespace>
+    <AssemblyName>Meritus.AppXP.Entities</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Apps\ACHApplication.cs" />
+    <Compile Include="Apps\AppException.cs" />
+    <Compile Include="Apps\AppField.cs" />
+    <Compile Include="Apps\Application.cs" />
+    <Compile Include="Apps\ApplicationTemplate.cs" />
+    <Compile Include="Apps\AppTemplateException.cs" />
+    <Compile Include="Apps\AppValidationException.cs" />
+    <Compile Include="Apps\IApplication.cs" />
+    <Compile Include="Apps\IApplicationRepository.cs" />
+    <Compile Include="Apps\IApplicationTemplateRepository.cs" />
+    <Compile Include="Apps\CreditCardApplication.cs" />
+    <Compile Include="Apps\WellsFargoApplication.cs" />
+    <Compile Include="Apps\WellsFargoCapoApplication.cs" />
+    <Compile Include="Apps\WoodForestApplication.cs" />
+    <Compile Include="Apps\WoodForestDirectSalesApplication.cs" />
+    <Compile Include="Apps\WoodForestExpApplication.cs" />
+    <Compile Include="Apps\WoodForestPropMgmtApplication.cs" />
+    <Compile Include="Campaigns\Campaign.cs" />
+    <Compile Include="Campaigns\CampaignException.cs" />
+    <Compile Include="Campaigns\ICampaign.cs" />
+    <Compile Include="Campaigns\ICampaignRepository.cs" />
+    <Compile Include="Documents\AppDocument.cs" />
+    <Compile Include="Documents\AppDocumentException.cs" />
+    <Compile Include="Documents\DocuSign\DocuSignCredential.cs" />
+    <Compile Include="Documents\DocuSign\DocuSignDocument.cs" />
+    <Compile Include="Documents\DocuSign\DocuSignEnvelopeHistory.cs" />
+    <Compile Include="Documents\DocuSign\DocuSignException.cs" />
+    <Compile Include="Documents\DocuSign\DocuSignField.cs" />
+    <Compile Include="Documents\DocuSign\DocuSignView.cs" />
+    <Compile Include="Documents\DocuSign\IDocuSignView.cs" />
+    <Compile Include="Documents\IAppDocument.cs" />
+    <Compile Include="Documents\IAppDocumentRepository.cs" />
+    <Compile Include="Documents\DocuSign\IDocuSignEnvelopeHistory.cs" />
+    <Compile Include="Documents\DocuSign\IDocuSignField.cs" />
+    <Compile Include="Documents\DocuSign\IDocuSignRepository.cs" />
+    <Compile Include="Equipment\AppEquipment.cs" />
+    <Compile Include="Equipment\Equipment.cs" />
+    <Compile Include="Equipment\EquipmentException.cs" />
+    <Compile Include="Equipment\EquipmentTemplate.cs" />
+    <Compile Include="Equipment\EquipmentTemplateException.cs" />
+    <Compile Include="Equipment\IEquipment.cs" />
+    <Compile Include="Equipment\IEquipmentRepository.cs" />
+    <Compile Include="Equipment\IEquipmentTemplateRepository.cs" />
+    <Compile Include="Fees\AppFee.cs" />
+    <Compile Include="Fees\Fee.cs" />
+    <Compile Include="Fees\FeeException.cs" />
+    <Compile Include="Fees\FeeTemplate.cs" />
+    <Compile Include="Fees\FeeTemplateException.cs" />
+    <Compile Include="Fees\IFee.cs" />
+    <Compile Include="Fees\IFeeRepository.cs" />
+    <Compile Include="Fees\IFeeTemplateRepository.cs" />
+    <Compile Include="Owners\AppOwner.cs" />
+    <Compile Include="Owners\AppTradeReference.cs" />
+    <Compile Include="Owners\IAppOwner.cs" />
+    <Compile Include="Owners\IAppOwnerRepository.cs" />
+    <Compile Include="Owners\IAppTradeReferenceRepository.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Questions\AppQuestion.cs" />
+    <Compile Include="Questions\IQuestion.cs" />
+    <Compile Include="Questions\IQuestionRepository.cs" />
+    <Compile Include="Questions\IQuestionTemplateRepository.cs" />
+    <Compile Include="Questions\Question.cs" />
+    <Compile Include="Questions\QuestionException.cs" />
+    <Compile Include="Questions\QuestionTemplate.cs" />
+    <Compile Include="Questions\QuestionTemplateException.cs" />
+    <Compile Include="Security\AppAuthentication.cs" />
+    <Compile Include="Security\AppSecurityException.cs" />
+    <Compile Include="Security\IDocuSignRole.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Common\Meritus.Common\Meritus.Common.csproj">
+      <Project>{0a3d5159-bc64-4048-a906-87458b32038a}</Project>
+      <Name>Meritus.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Meritus.Entities\Meritus.Entities.csproj">
+      <Project>{a1726a3b-a4ba-4d99-9ae7-5c287145bbf4}</Project>
+      <Name>Meritus.Entities</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

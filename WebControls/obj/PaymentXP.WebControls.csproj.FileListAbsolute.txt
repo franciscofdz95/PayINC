@@ -1,0 +1,9 @@
+C:\Dev\Dotnet Web\PaymentXP\WebControls\bin\Debug\PaymentXP.WebControls.dll
+C:\Dev\Dotnet Web\PaymentXP\WebControls\bin\Debug\PaymentXP.WebControls.pdb
+C:\Dev\Dotnet Web\PaymentXP\WebControls\obj\Debug\ResolveAssemblyReference.cache
+C:\Dev\Dotnet Web\PaymentXP\WebControls\obj\Debug\PaymentXP.WebControls.Editor.CSSEditor.ascx
+C:\Dev\Dotnet Web\PaymentXP\WebControls\obj\Debug\PaymentXP.WebControls.Editor.CSSEditor.js
+C:\Dev\Dotnet Web\PaymentXP\WebControls\obj\Debug\PaymentXP.WebControls.Editor.jquery-latest.min.js
+C:\Dev\Dotnet Web\PaymentXP\WebControls\obj\Debug\PaymentXP.WebControls.Editor.jquery-ui-1.8.13.custom.min.js
+C:\Dev\Dotnet Web\PaymentXP\WebControls\obj\Debug\PaymentXP.WebControls.dll
+C:\Dev\Dotnet Web\PaymentXP\WebControls\obj\Debug\PaymentXP.WebControls.pdb

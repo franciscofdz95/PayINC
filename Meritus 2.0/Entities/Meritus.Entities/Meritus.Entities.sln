@@ -1,0 +1,106 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Meritus.Entities", "Meritus.Entities.csproj", "{A1726A3B-A4BA-4D99-9AE7-5C287145BBF4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Meritus.Common", "..\..\Common\Meritus.Common\Meritus.Common.csproj", "{0A3D5159-BC64-4048-A906-87458B32038A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Meritus.AppXP.Entities", "..\Meritus.AppXP.Entities\Meritus.AppXP.Entities.csproj", "{F0BB470C-AF83-4325-9D8E-49ACA79FE51B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Meritus.Managers", "..\..\Managers\Meritus.Managers\Meritus.Managers.csproj", "{000D220A-2F1B-4127-8FD5-D2B8A8EBC318}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Meritus.AppXP.Managers", "..\..\Managers\Meritus.AppXP.Managers\Meritus.AppXP.Managers.csproj", "{B0E7A367-F4E4-4BD5-8C5A-F1272BB3267E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Meritus.Repositories", "..\..\Repositories\Meritus.Repositories\Meritus.Repositories.csproj", "{1DC1DCD8-98B5-4D2C-91CE-E453CAEA9CAA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Meritus.AppXP.Repositories", "..\..\Repositories\Meritus.AppXP.Repositories\Meritus.AppXP.Repositories.csproj", "{05A3047C-87D8-4444-9278-4FF96FB5BC0E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Common", "Common", "{0116CE01-A31E-4AE9-8275-C3B86DC0ABC9}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Entities", "Entities", "{B1D8676A-8430-4A9E-8628-6D9C8CCDCC2C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Repositories", "Repositories", "{76031005-3E55-4476-9562-BF6C025579F5}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Managers", "Managers", "{723F0E30-7B51-462A-96C3-84ED0F73CE36}"
+EndProject
+Global
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 8
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://mpssand:8080/tfs/defaultcollection
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = Meritus.Entities.csproj
+		SccProjectTopLevelParentUniqueName1 = Meritus.Entities.sln
+		SccLocalPath1 = .
+		SccProjectUniqueName2 = ..\\..\\Common\\Meritus.Common\\Meritus.Common.csproj
+		SccProjectTopLevelParentUniqueName2 = Meritus.Entities.sln
+		SccProjectName2 = ../../Common/Meritus.Common
+		SccLocalPath2 = ..\\..\\Common\\Meritus.Common
+		SccProjectUniqueName3 = ..\\Meritus.AppXP.Entities\\Meritus.AppXP.Entities.csproj
+		SccProjectTopLevelParentUniqueName3 = Meritus.Entities.sln
+		SccProjectName3 = ../Meritus.AppXP.Entities
+		SccLocalPath3 = ..\\Meritus.AppXP.Entities
+		SccProjectUniqueName4 = ..\\..\\Managers\\Meritus.Managers\\Meritus.Managers.csproj
+		SccProjectTopLevelParentUniqueName4 = Meritus.Entities.sln
+		SccProjectName4 = ../../Managers/Meritus.Managers
+		SccLocalPath4 = ..\\..\\Managers\\Meritus.Managers
+		SccProjectUniqueName5 = ..\\..\\Managers\\Meritus.AppXP.Managers\\Meritus.AppXP.Managers.csproj
+		SccProjectTopLevelParentUniqueName5 = Meritus.Entities.sln
+		SccProjectName5 = ../../Managers/Meritus.AppXP.Managers
+		SccLocalPath5 = ..\\..\\Managers\\Meritus.AppXP.Managers
+		SccProjectUniqueName6 = ..\\..\\Repositories\\Meritus.Repositories\\Meritus.Repositories.csproj
+		SccProjectTopLevelParentUniqueName6 = Meritus.Entities.sln
+		SccProjectName6 = ../../Repositories/Meritus.Repositories
+		SccLocalPath6 = ..\\..\\Repositories\\Meritus.Repositories
+		SccProjectUniqueName7 = ..\\..\\Repositories\\Meritus.AppXP.Repositories\\Meritus.AppXP.Repositories.csproj
+		SccProjectTopLevelParentUniqueName7 = Meritus.Entities.sln
+		SccProjectName7 = ../../Repositories/Meritus.AppXP.Repositories
+		SccLocalPath7 = ..\\..\\Repositories\\Meritus.AppXP.Repositories
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A1726A3B-A4BA-4D99-9AE7-5C287145BBF4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1726A3B-A4BA-4D99-9AE7-5C287145BBF4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1726A3B-A4BA-4D99-9AE7-5C287145BBF4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1726A3B-A4BA-4D99-9AE7-5C287145BBF4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0A3D5159-BC64-4048-A906-87458B32038A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0A3D5159-BC64-4048-A906-87458B32038A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0A3D5159-BC64-4048-A906-87458B32038A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0A3D5159-BC64-4048-A906-87458B32038A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F0BB470C-AF83-4325-9D8E-49ACA79FE51B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F0BB470C-AF83-4325-9D8E-49ACA79FE51B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F0BB470C-AF83-4325-9D8E-49ACA79FE51B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F0BB470C-AF83-4325-9D8E-49ACA79FE51B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{000D220A-2F1B-4127-8FD5-D2B8A8EBC318}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{000D220A-2F1B-4127-8FD5-D2B8A8EBC318}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{000D220A-2F1B-4127-8FD5-D2B8A8EBC318}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{000D220A-2F1B-4127-8FD5-D2B8A8EBC318}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B0E7A367-F4E4-4BD5-8C5A-F1272BB3267E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B0E7A367-F4E4-4BD5-8C5A-F1272BB3267E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B0E7A367-F4E4-4BD5-8C5A-F1272BB3267E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B0E7A367-F4E4-4BD5-8C5A-F1272BB3267E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1DC1DCD8-98B5-4D2C-91CE-E453CAEA9CAA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1DC1DCD8-98B5-4D2C-91CE-E453CAEA9CAA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1DC1DCD8-98B5-4D2C-91CE-E453CAEA9CAA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1DC1DCD8-98B5-4D2C-91CE-E453CAEA9CAA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{05A3047C-87D8-4444-9278-4FF96FB5BC0E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{05A3047C-87D8-4444-9278-4FF96FB5BC0E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{05A3047C-87D8-4444-9278-4FF96FB5BC0E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{05A3047C-87D8-4444-9278-4FF96FB5BC0E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{0A3D5159-BC64-4048-A906-87458B32038A} = {0116CE01-A31E-4AE9-8275-C3B86DC0ABC9}
+		{A1726A3B-A4BA-4D99-9AE7-5C287145BBF4} = {B1D8676A-8430-4A9E-8628-6D9C8CCDCC2C}
+		{F0BB470C-AF83-4325-9D8E-49ACA79FE51B} = {B1D8676A-8430-4A9E-8628-6D9C8CCDCC2C}
+		{05A3047C-87D8-4444-9278-4FF96FB5BC0E} = {76031005-3E55-4476-9562-BF6C025579F5}
+		{1DC1DCD8-98B5-4D2C-91CE-E453CAEA9CAA} = {76031005-3E55-4476-9562-BF6C025579F5}
+		{000D220A-2F1B-4127-8FD5-D2B8A8EBC318} = {723F0E30-7B51-462A-96C3-84ED0F73CE36}
+		{B0E7A367-F4E4-4BD5-8C5A-F1272BB3267E} = {723F0E30-7B51-462A-96C3-84ED0F73CE36}
+	EndGlobalSection
+EndGlobal

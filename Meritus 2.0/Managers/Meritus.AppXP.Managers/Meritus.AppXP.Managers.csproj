@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{B0E7A367-F4E4-4BD5-8C5A-F1272BB3267E}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Meritus.AppXP</RootNamespace>
+    <AssemblyName>Meritus.AppXP.Managers</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>%24/Development/Source/Library/Meritus 2.0/Managers/Meritus.AppXP.Managers</SccProjectName>
+    <SccLocalPath>.</SccLocalPath>
+    <SccAuxPath>http://localhost:8080/tfs/defaultcollection</SccAuxPath>
+    <SccProvider>{4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Meritus.AppXP.Entities, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Entities\Meritus.AppXP.Entities\bin\Debug\Meritus.AppXP.Entities.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Apps\ApplicationService.cs" />
+    <Compile Include="Apps\AppTemplateService.cs" />
+    <Compile Include="Campaigns\CampaignService.cs" />
+    <Compile Include="Documents\AppDocumentService.cs" />
+    <Compile Include="Documents\DocuSign\DocuSignService.cs" />
+    <Compile Include="Equipment\EquipmentService.cs" />
+    <Compile Include="Equipment\EquipmentTemplateService.cs" />
+    <Compile Include="Fees\AppFeeService.cs" />
+    <Compile Include="Fees\FeeTemplateService.cs" />
+    <Compile Include="Apps\AppOwnerService.cs" />
+    <Compile Include="Apps\AppTradeReferenceService.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Questions\QuestionService.cs" />
+    <Compile Include="Questions\QuestionTemplateService.cs" />
+    <Compile Include="Security\AppSecurityService.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Entities\Meritus.Entities\Meritus.Entities.csproj">
+      <Project>{a1726a3b-a4ba-4d99-9ae7-5c287145bbf4}</Project>
+      <Name>Meritus.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Repositories\Meritus.AppXP.Repositories\Meritus.AppXP.Repositories.csproj">
+      <Project>{05a3047c-87d8-4444-9278-4ff96fb5bc0e}</Project>
+      <Name>Meritus.AppXP.Repositories</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Repositories\Meritus.Repositories\Meritus.Repositories.csproj">
+      <Project>{1dc1dcd8-98b5-4d2c-91ce-e453caea9caa}</Project>
+      <Name>Meritus.Repositories</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Meritus.Managers\Meritus.Managers.csproj">
+      <Project>{000d220a-2f1b-4127-8fd5-d2b8a8ebc318}</Project>
+      <Name>Meritus.Managers</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

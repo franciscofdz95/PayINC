@@ -1,0 +1,8 @@
+C:\Dev\Dotnet Web\PaymentXP\DenariiPayAPI\bin\Debug\PaymentXP.DenariiAPI.dll.config
+C:\Dev\Dotnet Web\PaymentXP\DenariiPayAPI\bin\Debug\PaymentXP.DenariiAPI.dll
+C:\Dev\Dotnet Web\PaymentXP\DenariiPayAPI\bin\Debug\PaymentXP.DenariiAPI.pdb
+C:\Dev\Dotnet Web\PaymentXP\DenariiPayAPI\bin\Debug\CommonUtility.dll
+C:\Dev\Dotnet Web\PaymentXP\DenariiPayAPI\bin\Debug\CommonUtility.pdb
+C:\Dev\Dotnet Web\PaymentXP\DenariiPayAPI\obj\Debug\ResolveAssemblyReference.cache
+C:\Dev\Dotnet Web\PaymentXP\DenariiPayAPI\obj\Debug\PaymentXP.DenariiAPI.dll
+C:\Dev\Dotnet Web\PaymentXP\DenariiPayAPI\obj\Debug\PaymentXP.DenariiAPI.pdb

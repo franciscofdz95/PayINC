@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schema.microbilt.com/messages/MBCLV/v1_1" elementFormDefault="qualified" targetNamespace="http://schema.microbilt.com/messages/MBCLV/v1_1" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="STATUSTypeErrorType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="APPLICATION" />
+      <xs:enumeration value="SYSTEM" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="STATUSTypeAction">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="RESEND" />
+      <xs:enumeration value="DONE" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="STATUSTypeType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="SUCCESS" />
+      <xs:enumeration value="ERROR" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ABAResponseTypeAbadetailChexsystems">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Y" />
+      <xs:enumeration value="N" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ABAResponseTypeAbadetailAch">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Y" />
+      <xs:enumeration value="N" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="MatchCodeType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Y" />
+      <xs:enumeration value="N" />
+      <xs:enumeration value="E" />
+      <xs:enumeration value="X" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="MICRMATCHTypeMatchelementName">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="micr" />
+      <xs:enumeration value="lastName" />
+      <xs:enumeration value="address" />
+      <xs:enumeration value="homephone" />
+      <xs:enumeration value="SSN" />
+      <xs:enumeration value="driverslicense" />
+      <xs:enumeration value="cellphone" />
+      <xs:enumeration value="email" />
+      <xs:enumeration value="dob" />
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

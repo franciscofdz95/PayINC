@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{23C1E45D-FECE-4182-A6A9-349C77D8F6FC}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Paysafe.Rapidconnect.Settlement.Model</RootNamespace>
+    <AssemblyName>Rapidconnect.Settlement.Model</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Platform.cs" />
+    <Compile Include="Records\4. Enriched Record\MasterCard Records\XD02Record.cs" />
+    <Compile Include="Records\4. Enriched Record\MasterCard Records\XE02Record.cs" />
+    <Compile Include="Records\4. Enriched Record\SpecialConditionRecord.cs" />
+    <Compile Include="Records\4. Enriched Record\Visa Records\XD01Record.cs" />
+    <Compile Include="Records\4. Enriched Record\Visa Records\XD05Record.cs" />
+    <Compile Include="Records\IBaseRecord.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Records\1. Merchant Record\MerchantRecord.cs" />
+    <Compile Include="Records\2. Descriptor Record\DescriptorRecord.cs" />
+    <Compile Include="Records\2. Descriptor Record\ExpandedRecord.cs" />
+    <Compile Include="Records\2. Descriptor Record\Extended Descriptor\ExtendedDescriptor.cs" />
+    <Compile Include="Records\3. Batch Record\BatchRecord.cs" />
+    <Compile Include="Records\4. Enriched Record\EnrichedRecord.cs" />
+    <Compile Include="Records\5. Detailed Record\DetailedRecord.cs" />
+    <Compile Include="Records\6. Trailer Record\TRecord.cs" />
+    <Compile Include="Records\BaseRecord.cs" />
+    <Compile Include="Transaction\TransactionBase.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\RapidConnect.Utility\RapidConnect.Utility.csproj">
+      <Project>{3762bd17-1319-4fa3-8cc6-d4ff1ddf0b2f}</Project>
+      <Name>RapidConnect.Utility</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Records\4. Enriched Record\AMEX Records\" />
+    <Folder Include="Records\4. Enriched Record\Discover Records\" />
+    <Folder Include="Shared\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

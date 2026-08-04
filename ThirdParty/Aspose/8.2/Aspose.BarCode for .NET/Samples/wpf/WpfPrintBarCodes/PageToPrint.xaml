@@ -1,0 +1,18 @@
+﻿<UserControl x:Class="WpfPrintBarCodes.PageToPrint"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:WPF="clr-namespace:Aspose.BarCode.WPF;assembly=Aspose.BarCode.WPF"
+    Height="1056" Width="816">
+    <Grid>
+        <Label Height="28" HorizontalAlignment="Left" Margin="40,182,0,0" Name="label1" VerticalAlignment="Top" Width="120">ID:</Label>
+        <Label Height="28" Margin="173,182,34,0" Name="lblID" VerticalAlignment="Top"></Label>
+        <Label Height="28" HorizontalAlignment="Left" Margin="40,216,0,0" Name="label3" VerticalAlignment="Top" Width="120">Name:</Label>
+        <Label Height="28" Margin="173,216,34,0" Name="lblName" VerticalAlignment="Top"></Label>
+        <Label Height="28" HorizontalAlignment="Left" Margin="40,249,0,0" Name="label5" VerticalAlignment="Top" Width="120">Address:</Label>
+        <Label Height="28" Margin="173,249,34,0" Name="lblAddress" VerticalAlignment="Top"></Label>
+        <Label Height="28" HorizontalAlignment="Left" Margin="40,283,0,0" Name="label7" VerticalAlignment="Top" Width="120">Other Details</Label>
+        <Label Height="28" Margin="173,283,247,0" Name="label8" VerticalAlignment="Top">Load some other details ......</Label>
+        <Label Height="28" Margin="173,318,247,0" Name="label2" VerticalAlignment="Top">... ...... .... .</Label>
+        <WPF:BarCodeElement Height="95" Margin="101,0,0,929" Name="barCodeControl1" VerticalAlignment="Bottom" xmlns:my="clr-namespace:Aspose.BarCode;assembly=Aspose.BarCode.WPF" SymbologyType="DataMatrix" HorizontalAlignment="Left" Width="263" />
+    </Grid>
+</UserControl>

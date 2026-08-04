@@ -1,0 +1,65 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Meritus.AccountUpdater.Infrastructure", "Meritus.AccountUpdater.Infrastructure\Meritus.AccountUpdater.Infrastructure.csproj", "{DB6110A2-8B8D-44B1-9123-270D912EA3A6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Meritus.AccountUpdater.Core", "Meritus.AccountUpdater.Core\Meritus.AccountUpdater.Core.csproj", "{08722AEE-8BE9-4899-A177-9E17E8471F16}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Meritus.AccountUpdater.Service", "Meritus.AccountUpdater.Service\Meritus.AccountUpdater.Service.csproj", "{4B41FF09-3DBA-4FE7-BFF9-C102C6FDE914}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DBConn", "..\DBConn\DBConn.csproj", "{78A3D26F-6315-479C-B887-58D51333CCA3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommonUtility", "..\CommonUtility\CommonUtility.csproj", "{5E11485D-C802-4D56-951B-EFC1F4E05117}"
+EndProject
+Global
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 6
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://mpssand:8080/tfs/defaultcollection
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = Meritus.AccountUpdater.Core\\Meritus.AccountUpdater.Core.csproj
+		SccProjectName1 = Meritus.AccountUpdater.Core
+		SccLocalPath1 = Meritus.AccountUpdater.Core
+		SccProjectUniqueName2 = Meritus.AccountUpdater.Infrastructure\\Meritus.AccountUpdater.Infrastructure.csproj
+		SccProjectName2 = Meritus.AccountUpdater.Infrastructure
+		SccLocalPath2 = Meritus.AccountUpdater.Infrastructure
+		SccProjectUniqueName3 = Meritus.AccountUpdater.Service\\Meritus.AccountUpdater.Service.csproj
+		SccProjectName3 = Meritus.AccountUpdater.Service
+		SccLocalPath3 = Meritus.AccountUpdater.Service
+		SccProjectUniqueName4 = ..\\DBConn\\DBConn.csproj
+		SccProjectName4 = ../DBConn
+		SccLocalPath4 = ..\\DBConn
+		SccProjectUniqueName5 = ..\\CommonUtility\\CommonUtility.csproj
+		SccProjectName5 = ../CommonUtility
+		SccLocalPath5 = ..\\CommonUtility
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DB6110A2-8B8D-44B1-9123-270D912EA3A6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DB6110A2-8B8D-44B1-9123-270D912EA3A6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DB6110A2-8B8D-44B1-9123-270D912EA3A6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DB6110A2-8B8D-44B1-9123-270D912EA3A6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{08722AEE-8BE9-4899-A177-9E17E8471F16}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{08722AEE-8BE9-4899-A177-9E17E8471F16}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{08722AEE-8BE9-4899-A177-9E17E8471F16}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{08722AEE-8BE9-4899-A177-9E17E8471F16}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4B41FF09-3DBA-4FE7-BFF9-C102C6FDE914}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4B41FF09-3DBA-4FE7-BFF9-C102C6FDE914}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4B41FF09-3DBA-4FE7-BFF9-C102C6FDE914}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4B41FF09-3DBA-4FE7-BFF9-C102C6FDE914}.Release|Any CPU.Build.0 = Release|Any CPU
+		{78A3D26F-6315-479C-B887-58D51333CCA3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{78A3D26F-6315-479C-B887-58D51333CCA3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{78A3D26F-6315-479C-B887-58D51333CCA3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{78A3D26F-6315-479C-B887-58D51333CCA3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5E11485D-C802-4D56-951B-EFC1F4E05117}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5E11485D-C802-4D56-951B-EFC1F4E05117}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5E11485D-C802-4D56-951B-EFC1F4E05117}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5E11485D-C802-4D56-951B-EFC1F4E05117}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="102549d1-b1b7-4333-adcf-53bed2ce4ae8" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="https://creditserver.microbilt.com/WebServices/MBRVD/MBRVD.svc?wsdl" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="MBRVD.xsd" MetadataType="Schema" ID="7f35c0c8-3709-4f43-9e7b-03989cb90648" SourceId="1" SourceUrl="https://creditserver.microbilt.com/WebServices/MBrVd/MBRVD.svc?xsd=xsd1" />
+    <MetadataFile FileName="MBRVD.wsdl" MetadataType="Wsdl" ID="1593dc84-41c5-4773-9c29-8e033282d102" SourceId="1" SourceUrl="https://creditserver.microbilt.com/WebServices/MBrVd/MBRVD.svc?wsdl=wsdl0" />
+    <MetadataFile FileName="MBRVD1.xsd" MetadataType="Schema" ID="b7df0218-4bbe-4559-bd68-16ef0a311ae9" SourceId="1" SourceUrl="https://creditserver.microbilt.com/WebServices/MBrVd/MBRVD.svc?xsd=xsd2" />
+    <MetadataFile FileName="MBRVD2.xsd" MetadataType="Schema" ID="1d3ab73c-293b-466b-8b62-1ca321f2137e" SourceId="1" SourceUrl="https://creditserver.microbilt.com/WebServices/MBrVd/MBRVD.svc?xsd=xsd3" />
+    <MetadataFile FileName="MBRVD3.xsd" MetadataType="Schema" ID="231d4c7c-db34-41ce-b8be-d10d74d4a41e" SourceId="1" SourceUrl="https://creditserver.microbilt.com/WebServices/MBrVd/MBRVD.svc?xsd=xsd0" />
+    <MetadataFile FileName="MBRVD1.wsdl" MetadataType="Wsdl" ID="48ca9f23-000a-4539-b36f-2de4d113fdb7" SourceId="1" SourceUrl="https://creditserver.microbilt.com/WebServices/MBRVD/MBRVD.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

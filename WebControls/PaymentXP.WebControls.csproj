@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{1AE760D4-9E99-4612-A5FC-A2716A4B15BA}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>PaymentXP.WebControls</RootNamespace>
+    <AssemblyName>PaymentXP.WebControls</AssemblyName>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>2.0</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile />
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BaseCompositeControl.cs" />
+    <Compile Include="DataEntry\Field.cs" />
+    <Compile Include="DataEntry\LabelField.cs" />
+    <Compile Include="DropDowns\StateDropDown.cs" />
+    <Compile Include="Editor\CSSEditor.cs" />
+    <Compile Include="Editor\CSSEditor.designer.cs">
+      <DependentUpon>CSSEditor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Editor\LogoUploadingEventArgs.cs" />
+    <Compile Include="Editor\LogoUploadingEventHandler.cs" />
+    <Compile Include="Editor\Setting.cs" />
+    <Compile Include="Editor\Settings.cs" />
+    <Compile Include="Editor\wucRDRProductRulesSetup.ascx.cs">
+      <DependentUpon>wucRDRProductRulesSetup.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editor\wucRDRProductRulesSetup.ascx.designer.cs">
+      <DependentUpon>wucRDRProductRulesSetup.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UserControlBase.ascx.cs">
+      <DependentUpon>UserControlBase.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Editor\CSSEditor.ascx">
+      <SubType>ASPXCodeBehind</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Editor\CSSEditor.js" />
+    <EmbeddedResource Include="Editor\jquery-3.7.1.min.js" />
+    <EmbeddedResource Include="Editor\jquery-ui-1.8.13.custom.min.js" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BusinessObjects\PaymentXP.BusinessObjects.csproj">
+      <Project>{c303c360-6dde-4eb0-8b1b-34b5cacf9da2}</Project>
+      <Name>PaymentXP.BusinessObjects</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DataObjects\PaymentXP.DataObjects.csproj">
+      <Project>{d8578f9a-b7ba-4723-9d30-90310312e3e3}</Project>
+      <Name>PaymentXP.DataObjects</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Facade\PaymentXP.Facade.csproj">
+      <Project>{b88d24ff-1177-4c8d-a163-5df1a94382f5}</Project>
+      <Name>PaymentXP.Facade</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="css\font-awesome.min.css" />
+    <EmbeddedResource Include="Editor\jquery-ui.1.12.1.min.js" />
+    <EmbeddedResource Include="js\ProductsRules.js" />
+    <EmbeddedResource Include="css\StyleCustom.css" />
+    <EmbeddedResource Include="fonts\fontawesome-webfont.svg" />
+    <EmbeddedResource Include="UserControlBase.ascx" />
+    <EmbeddedResource Include="Editor\wucRDRProductRulesSetup.ascx" />
+    <EmbeddedResource Include="Images\black.gif" />
+    <EmbeddedResource Include="Images\blue.gif" />
+    <EmbeddedResource Include="Images\gray.gif" />
+    <EmbeddedResource Include="Images\green.gif" />
+    <EmbeddedResource Include="Images\orange.gif" />
+    <EmbeddedResource Include="Images\purple.gif" />
+    <EmbeddedResource Include="Images\red.gif" />
+    <EmbeddedResource Include="Images\white.gif" />
+    <EmbeddedResource Include="Images\yellow.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="fonts\fontawesome-webfont.eot" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="fonts\fontawesome-webfont.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="fonts\fontawesome-webfont.woff" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="fonts\FontAwesome.otf" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Extensions\ProductRuleExtensions.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Editor\jquery-migrate-3.4.0.min.js" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!--<Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />-->
+	<Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != '' And Exists('$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets')" />
+	<Import Project="$(SolutionDir)\packages\MSBuild.Microsoft.VisualStudio.Web.targets.14.0.0\tools\VSToolsPath\WebApplications\Microsoft.WebApplication.targets" Condition="('$(VSToolsPath)' == '' Or !Exists('$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets')) And Exists('$(SolutionDir)\packages\MSBuild.Microsoft.VisualStudio.Web.targets.14.0.0\tools\VSToolsPath\WebApplications\Microsoft.WebApplication.targets')" />
+	<!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

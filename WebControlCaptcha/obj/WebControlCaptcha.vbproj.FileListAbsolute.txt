@@ -1,0 +1,8 @@
+C:\Dev\Dotnet Web\PaymentXP\WebControlCaptcha\bin\WebControlCaptcha.dll
+C:\Dev\Dotnet Web\PaymentXP\WebControlCaptcha\bin\WebControlCaptcha.pdb
+C:\Dev\Dotnet Web\PaymentXP\WebControlCaptcha\bin\WebControlCaptcha.xml
+C:\Dev\Dotnet Web\PaymentXP\WebControlCaptcha\obj\Debug\ResolveAssemblyReference.cache
+C:\Dev\Dotnet Web\PaymentXP\WebControlCaptcha\obj\Debug\WebControlCaptcha.CaptchaControl.bmp
+C:\Dev\Dotnet Web\PaymentXP\WebControlCaptcha\obj\Debug\WebControlCaptcha.dll
+C:\Dev\Dotnet Web\PaymentXP\WebControlCaptcha\obj\Debug\WebControlCaptcha.xml
+C:\Dev\Dotnet Web\PaymentXP\WebControlCaptcha\obj\Debug\WebControlCaptcha.pdb
