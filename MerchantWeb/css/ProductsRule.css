@@ -1,0 +1,55 @@
+﻿.ps .modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    padding-top: 97px; /* Location of the box */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgb(0,0,0); /* Fallback color */
+    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+.ps .modal-content {
+    background-color: #fefefe;
+    margin: auto;
+    padding: 19px;
+    border: 1px solid #888;
+    width: 80%;
+}
+
+.ps .box-agree {
+    display: none;
+}
+
+.ps .btn-agree {
+    color: white;
+    background-color: #7887E6;
+    width: 67px;
+    height: 29px;
+    cursor: pointer;
+}
+
+    .ps .btn-agree:disabled {
+        border: 1px solid #999999;
+        background-color: #647c91;
+        color: #36396f;
+        cursor: default;
+    }
+
+.ps .btn-cancel {
+    color: black;
+    background-color: #e5e5e5;
+    width: 67px;
+    height: 29px;
+    cursor: pointer;
+}
+
+.rdrInformation {
+    padding-bottom: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+    text-align: justify
+}

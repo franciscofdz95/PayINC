@@ -1,0 +1,232 @@
+<%@ Page Language="C#" MasterPageFile="~/MasterPageNoMenu.master" AutoEventWireup="true" CodeFile="frmSelectMerchant.aspx.cs" Inherits="frmSelectMerchant" Title="Select Merchant" %>
+<%@ Register TagPrefix="igtbldocexp" Namespace="Infragistics.WebUI.UltraWebGrid.DocumentExport" Assembly="Infragistics2.WebUI.UltraWebGrid.DocumentExport.v8.1, Version=8.1.20081.2123, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" %>
+<%@ Register TagPrefix="ig" Namespace="Infragistics.Web.UI.LayoutControls" Assembly="Infragistics2.WebUI.WebResizingExtender.v8.1, Version=8.1.20081.2123, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" %>
+<%@ Register TagPrefix="igtblexp" Namespace="Infragistics.WebUI.UltraWebGrid.ExcelExport" Assembly="Infragistics2.WebUI.UltraWebGrid.ExcelExport.v8.1, Version=8.1.20081.2123, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" %>
+<%@ Register TagPrefix="igsch" Namespace="Infragistics.WebUI.WebSchedule" Assembly="Infragistics2.WebUI.WebDateChooser.v8.1, Version=8.1.20081.2123, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" %>
+<%@ Register TagPrefix="igtbl" Namespace="Infragistics.WebUI.UltraWebGrid" Assembly="Infragistics2.WebUI.UltraWebGrid.v8.1, Version=8.1.20081.2123, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
+<script language='JavaScript' type="text/javascript">
+
+function SetFocus()
+{
+    document.getElementById('<%=BusinessDBAName.ClientID %>').focus();
+}
+window.onload = SetFocus;
+</script> 
+<table width="100%">
+    <tr><td>
+    <table>
+        <tr><td class="lblLeft"><b>User Name:</b></td><td><asp:Label ID="lblUserName" runat="server"></asp:Label></td></tr>
+    </table>
+        
+        </td><td class="lblRight"><asp:LinkButton id="lnkLogout" onclick="lblLogout_Click" runat="server" CausesValidation="false">Logout</asp:LinkButton>
+        </td></tr>
+</table>
+<br />
+    <asp:Panel ID="pnlSearch" runat="server" Height="" Width="">
+<fieldset><legend>Merchant Search</legend>
+<table>
+<tr>
+<td>
+DBA:</td>
+<td>
+<asp:TextBox ID="BusinessDBAName" runat="server" EnableViewState="False" Width="100px"></asp:TextBox></td>
+    <td>
+        ZID:</td>
+    <td>
+        <asp:TextBox ID="ID" runat="server" EnableViewState="False" Width="100px"></asp:TextBox>
+        <asp:RangeValidator ID="RangeValidator4" runat="server" ControlToValidate="ID" Display="None"
+            ErrorMessage="Invalid ZID" MaximumValue="2147483647" MinimumValue="1" Type="Integer"></asp:RangeValidator></td>
+<td>
+Contact Name:</td>
+<td>
+<asp:TextBox ID="BusinessContact" runat="server" Width="100px" EnableViewState="False"></asp:TextBox></td>
+<td>
+Phone:</td>
+<td>
+<asp:TextBox ID="BusinessPhone" runat="server" Width="100px" EnableViewState="False"></asp:TextBox></td>
+<td>
+Fax:</td>
+<td colspan="1">
+<asp:TextBox ID="BusinessFax" runat="server" Width="100px" EnableViewState="False"></asp:TextBox></td>
+</tr>
+
+
+</table>
+
+<center> <p><asp:Button ID="btnSearch" runat="server" Text="Search" OnClick="btnSearch_Click"  />&nbsp;<asp:Button
+ID="btnReset" runat="server" Text="Reset" OnClick="btnReset_Click" /></p></center>
+
+</fieldset>
+<br />
+    </asp:Panel>
+
+<fieldset><legend>Merchant List</legend>
+<div class="buckethdrright" align="right">
+<asp:Label ID="lblRecordCount" runat="server" Text=""></asp:Label>&nbsp;</div>
+
+<igtbl:UltraWebGrid ID="grd" runat="server" Height="350px" Width="100%" Browser="Xml" OnInitializeLayout="grd_InitializeLayout" OnItemCommand="grd_ItemCommand" >
+<Bands>
+<igtbl:UltraGridBand>
+<AddNewRow View="NotSet" Visible="NotSet">
+</AddNewRow>
+<Columns>
+<igtbl:TemplatedColumn BaseColumnName="ID" Key="ID" Width="55px">
+<HeaderStyle HorizontalAlign="Center" />
+<CellTemplate>
+<asp:LinkButton ID="lbtnMerchantID" runat="server" CommandName="Edit" Text='<%# DataBinder.Eval(Container.DataItem,"ID")%>'></asp:LinkButton>
+</CellTemplate>
+<Header Caption="ZID">
+</Header>
+<CellStyle HorizontalAlign="Left">
+</CellStyle>
+</igtbl:TemplatedColumn>
+
+<igtbl:UltraGridColumn BaseColumnName="AchID" Key="AchID" Width="55px">
+<Header Caption="ACH ID">
+<RowLayoutColumnInfo OriginX="1" />
+</Header>
+<Footer>
+<RowLayoutColumnInfo OriginX="1" />
+</Footer>
+</igtbl:UltraGridColumn>
+<igtbl:UltraGridColumn BaseColumnName="BusinessDBAName" Key="BusinessDBAName" Width="200px">
+<Header Caption="DBA Name">
+<RowLayoutColumnInfo OriginX="2" />
+</Header>
+<Footer>
+<RowLayoutColumnInfo OriginX="2" />
+</Footer>
+</igtbl:UltraGridColumn>
+<igtbl:UltraGridColumn BaseColumnName="SettlePlatformMID" Key="SettlePlatformMID" Width="100px">
+<Header Caption="MID">
+<RowLayoutColumnInfo OriginX="2" />
+</Header>
+<Footer>
+<RowLayoutColumnInfo OriginX="2" />
+</Footer>
+</igtbl:UltraGridColumn>
+
+
+
+<igtbl:UltraGridColumn BaseColumnName="AgentFullName" Key="AgentFullName" Width="150px">
+<Header Caption="Agent">
+<RowLayoutColumnInfo OriginX="3" />
+</Header>
+<Footer>
+<RowLayoutColumnInfo OriginX="3" />
+</Footer>
+</igtbl:UltraGridColumn>
+<igtbl:UltraGridColumn BaseColumnName="BusinessCity" Key="BusinessCity" Width="100px">
+<Header Caption="City">
+<RowLayoutColumnInfo OriginX="4" />
+</Header>
+<Footer>
+<RowLayoutColumnInfo OriginX="4" />
+</Footer>
+</igtbl:UltraGridColumn>
+<igtbl:UltraGridColumn BaseColumnName="Status" Key="Status" Width="200px">
+<Header Caption="Status">
+<RowLayoutColumnInfo OriginX="5" />
+</Header>
+<Footer>
+<RowLayoutColumnInfo OriginX="5" />
+</Footer>
+</igtbl:UltraGridColumn>
+
+<igtbl:UltraGridColumn BaseColumnName="DateUpdated" Key="DateUpdated" Format="MM/dd/yyyy">
+<Header Caption="Date Updated">
+<RowLayoutColumnInfo OriginX="6" />
+</Header>
+<Footer>
+<RowLayoutColumnInfo OriginX="6" />
+</Footer>
+</igtbl:UltraGridColumn>
+
+<igtbl:UltraGridColumn BaseColumnName="UserUpdated" Key="UserUpdated">
+<Header Caption="User Updated">
+<RowLayoutColumnInfo OriginX="7" />
+</Header>
+<Footer>
+<RowLayoutColumnInfo OriginX="7" />
+</Footer>
+</igtbl:UltraGridColumn>
+
+<igtbl:UltraGridColumn BaseColumnName="MerchantAppUID" Hidden="True" Key="MerchantAppUID">
+<Header Caption="MerchantAppUID">
+<RowLayoutColumnInfo OriginX="8" />
+</Header>
+<Footer>
+<RowLayoutColumnInfo OriginX="8" />
+</Footer>
+</igtbl:UltraGridColumn>
+</Columns>
+</igtbl:UltraGridBand>
+</Bands>
+<DisplayLayout AllowColSizingDefault="Free" AllowColumnMovingDefault="OnServer" AllowDeleteDefault="Yes"
+AllowSortingDefault="OnClient" AllowUpdateDefault="Yes" BorderCollapseDefault="Separate"
+HeaderClickActionDefault="SortMulti" Name="grd" RowHeightDefault="20px"
+RowSelectorsDefault="No" SelectTypeRowDefault="Extended" StationaryMargins="Header"
+StationaryMarginsOutlookGroupBy="True" TableLayout="Fixed" Version="4.00" ViewType="OutlookGroupBy" AutoGenerateColumns="False" LoadOnDemand="Xml">
+<GroupByBox Hidden="True">
+<BoxStyle BackColor="ActiveBorder" BorderColor="Window">
+</BoxStyle>
+</GroupByBox>
+<GroupByRowStyleDefault BackColor="Control" BorderColor="Window">
+</GroupByRowStyleDefault>
+<ActivationObject BorderColor="" BorderWidth="">
+</ActivationObject>
+<FooterStyleDefault BackColor="LightGray" BorderStyle="Solid" BorderWidth="1px">
+<BorderDetails ColorLeft="White" ColorTop="White" WidthLeft="1px" WidthTop="1px" />
+</FooterStyleDefault>
+<RowStyleDefault BackColor="Window" BorderColor="Silver" BorderStyle="Solid" BorderWidth="1px"
+Font-Names="Microsoft Sans Serif" Font-Size="8.25pt">
+<BorderDetails ColorLeft="Window" ColorTop="Window" />
+<Padding Left="3px" />
+</RowStyleDefault>
+<FilterOptionsDefault>
+<FilterOperandDropDownStyle BackColor="White" BorderColor="Silver" BorderStyle="Solid"
+BorderWidth="1px" CustomRules="overflow:auto;" Font-Names="Verdana,Arial,Helvetica,sans-serif"
+Font-Size="11px">
+<Padding Left="2px" />
+</FilterOperandDropDownStyle>
+<FilterHighlightRowStyle BackColor="#151C55" ForeColor="White">
+</FilterHighlightRowStyle>
+<FilterDropDownStyle BackColor="White" BorderColor="Silver" BorderStyle="Solid" BorderWidth="1px"
+CustomRules="overflow:auto;" Font-Names="Verdana,Arial,Helvetica,sans-serif"
+Font-Size="11px" Height="300px" Width="200px">
+<Padding Left="2px" />
+</FilterDropDownStyle>
+</FilterOptionsDefault>
+<HeaderStyleDefault BackColor="LightGray" BorderStyle="Solid" HorizontalAlign="Left">
+<BorderDetails ColorLeft="White" ColorTop="White" WidthLeft="1px" WidthTop="1px" />
+</HeaderStyleDefault>
+<EditCellStyleDefault BorderStyle="None" BorderWidth="0px">
+</EditCellStyleDefault>
+<FrameStyle BackColor="Window" BorderColor="InactiveCaption" BorderStyle="Solid"
+BorderWidth="1px" Font-Names="Microsoft Sans Serif" Font-Size="8.25pt" Height="350px"
+Width="100%">
+</FrameStyle>
+<Pager MinimumPagesForDisplay="2" AllowPaging="True" PageSize="50">
+<PagerStyle BackColor="LightGray" BorderStyle="Solid" BorderWidth="1px">
+<BorderDetails ColorLeft="White" ColorTop="White" WidthLeft="1px" WidthTop="1px" />
+</PagerStyle>
+</Pager>
+<AddNewBox Hidden="False">
+<BoxStyle BackColor="Window" BorderColor="InactiveCaption" BorderStyle="Solid" BorderWidth="1px">
+<BorderDetails ColorLeft="White" ColorTop="White" WidthLeft="1px" WidthTop="1px" />
+</BoxStyle>
+</AddNewBox>
+</DisplayLayout>
+</igtbl:UltraWebGrid>
+
+
+</fieldset>
+<br />
+<div style="text-align:right;">
+<asp:Button ID="btnSelect" runat="server" Text="Select" OnClick="btnSelect_Click" Visible="False" />&nbsp;</div>
+
+
+</asp:Content>
+

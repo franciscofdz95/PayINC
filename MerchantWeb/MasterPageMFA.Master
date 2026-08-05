@@ -1,0 +1,20 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MasterPageMFA.master.cs" Inherits="MerchantWeb.MasterPageMFA" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <link href="css/MFA.css?v1.1" rel="stylesheet" />
+    <title></title>
+</head>
+<body>
+    
+    <form id="form1" runat="server">
+         
+        <div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>

@@ -1,0 +1,219 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="frmChargebackMonitor.aspx.cs"
+    Title="Chargeback Monitor" Inherits="frmChargebackMonitor" MasterPageFile="~/MasterPageReport.master" %>
+
+<%@ MasterType VirtualPath="~/MasterPageReport.master" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
+    <%--    <div class="page">
+        <uc1:BreadCrumb ID="bcBreadCrumbs" runat="server" />
+    </div>--%>
+    <div class="pageheader">
+        Chargeback Monitor
+        <div class="headerDesc">
+            This report will help you forecast your expected chargeback count for the month
+            and provide data on how to reach your target ratio.
+        </div>
+    </div>
+    <div style="padding-left: 10px;">
+        <asp:Panel ID="pnlDetail" runat="server" Width="100%">
+            <table cellpadding="2" cellspacing="2" border="0" style="text-align: left;">
+                <tr>
+                    <th class="lblEdit">
+                        Report Date From:</th>
+                    <td>
+                        <asp:DropDownList ID="ddpRun" runat="server" Width="100px">
+                        </asp:DropDownList>
+                    </td>
+                </tr>
+                <tr>
+                    <th class="lblEdit">
+                        Target Ratio Goal:</th>
+                    <td>
+                        <asp:TextBox runat="server" ID="txtTarget" Width="95px"></asp:TextBox>
+                    </td>
+                </tr>
+                <%--   <tr>
+                    <th class="lblEdit">
+                        Report Date To:</th>
+                    <td>
+                        <igsch:WebDateChooser ID="wdcToDate" runat="server"  ToolTip="To Date"
+                            Width="130px">
+                        </igsch:WebDateChooser>
+                    </td>
+               </tr>
+                <tr>
+                    <th class="lblEdit">
+                        Batch Number:</th>
+                    <td>
+                        <asp:TextBox ID="txtBatchNumber" runat="server" MaxLength="10" Width="125px"></asp:TextBox>
+                        <asp:RangeValidator ID="RangeValidator4" runat="server" ControlToValidate="txtBatchNumber"
+                            Display="dynamic" Text="Invalid Batch" ErrorMessage="Invalid Batch" MaximumValue="2147483647"
+                            MinimumValue="1" Type="Integer"></asp:RangeValidator>
+                    </td>
+                </tr>--%>
+                <tr>
+                    <th class="lblEdit">
+                    </th>
+                    <td>
+                        <asp:Button ID="btnSearch" runat="server" Text="Search" OnClick="btnSearch_Click" />&nbsp;
+                        <asp:Button ID="btnReset" runat="server" Text="Clear" CausesValidation="False" OnClick="btnReset_Click"
+                            PostBackUrl="~/web/SecureReportForms/frmChargebackMonitor.aspx?fd=0" />
+                    </td>
+                </tr>
+            </table>
+            <asp:Label runat="server" ID="lblText" Style="font-size: smaller;"></asp:Label>
+        </asp:Panel>
+        <br />
+        <div class="title1">
+            Visa Chargeback<br />
+            <hr style="border: solid 2px red;" />
+        </div>
+        <asp:Panel ID="pnlVisa" runat="server" Visible="False">
+            <table cellpadding="2" cellspacing="1" width="100%">
+                <tr>
+                    <td align="left">
+                        <%--  Page Size:
+                        <asp:DropDownList ID="cboPageSize" runat="server" AutoPostBack="True" OnSelectedIndexChanged="cboPageSize_SelectedIndexChanged">
+                            <asp:ListItem>10</asp:ListItem>
+                            <asp:ListItem>15</asp:ListItem>
+                            <asp:ListItem>20</asp:ListItem>
+                            <asp:ListItem>25</asp:ListItem>
+                            <asp:ListItem Selected="True">50</asp:ListItem>
+                            <asp:ListItem>100</asp:ListItem>
+                        </asp:DropDownList>--%>
+                    </td>
+                    <td class="lblRight">
+                        <asp:Label ID="lblRecordCount" runat="server" Text=""></asp:Label></td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <asp:GridView ID="grdVisa" runat="server" AutoGenerateColumns="False" Font-Names="Verdana"
+                            Font-Size="X-Small" CellPadding="3" ShowFooter="True" OnPageIndexChanging="grdVisa_PageIndexChanging"
+                            OnRowDataBound="grdVisa_RowDataBound" CssClass="mGrid" AllowSorting="true">
+                            <PagerStyle CssClass="pgr" />
+                            <HeaderStyle CssClass="header" />
+                            <AlternatingRowStyle CssClass="alt" />
+                            <FooterStyle CssClass="footer" />
+                            <PagerSettings Mode="NumericFirstLast" FirstPageText="&#171;" LastPageText="&#187;" />
+                            <Columns>
+                                <asp:BoundField DataField="DBA" HeaderText="DBA" />
+                                <asp:BoundField DataField="TransCnt" HeaderText="Sales Cnt" NullDisplayText="0" />
+                                <asp:BoundField DataField="CBCount" HeaderText="CB Cnt" NullDisplayText="0" />
+                                <asp:BoundField DataField="CBRatio" HeaderText="CB Ratio" DataFormatString="{0:0.0000}" />
+                                <asp:BoundField DataField="ForecastSalesCnt" HeaderText="Forecast Sales Cnt" NullDisplayText="0" />
+                                <asp:BoundField DataField="ForecastCBCnt" HeaderText="Forecast CB Cnt" NullDisplayText="0" />
+                                <asp:BoundField HeaderText="Forecast CB Ratio" DataField="ForecastCBRatio" DataFormatString="{0:0.0000}" />
+                                <asp:BoundField HeaderText="Target Ratio Goal" DataField="TargetRatioGoal" DataFormatString="{0:0.00}" />
+                                <asp:BoundField HeaderText="Forecast Max CB Cnt" DataField="ForecastMaxCBCnt" NullDisplayText="0" />
+                                <asp:BoundField HeaderText="Avg add Sales Needed Per Day" DataField="AvgAddSalesNeededPerDay" />
+                                <asp:BoundField HeaderText="Add Sales Needed by Month End" DataField="AddSalesNeededbyMonthEnd" />
+                            </Columns>
+                        </asp:GridView>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="left" colspan="2">
+                        <div class="bucketfooter">
+                            <div class="bucketfooter">
+                                <table width="100%">
+                                    <tr>
+                                        <td align="left" style="width: 33%;">
+                                            <asp:LinkButton ID="btnExpExcelRetrievalsDay" runat="server" OnClick="btnExpExcelRetrievalsDay_Click">
+                                                <span style="height: 25px; vertical-align: middle;">
+                                                    <asp:Image ID="Image2" runat="server" SkinID="SaveExcel" /></span> <span style="margin-left: 5px;">
+                                                        Save Excel</span></asp:LinkButton>&nbsp;&nbsp;
+                                        </td>
+                                        <%--<td align="right">
+                                            Export:&nbsp;</td>
+                                        <td align="left">
+                                            <asp:RadioButtonList ID="rdExport" runat="server" RepeatColumns="2">
+                                                <asp:ListItem Selected="true" Value="0">Current Page</asp:ListItem>
+                                                <asp:ListItem Value="1">All Pages</asp:ListItem>
+                                            </asp:RadioButtonList></td>--%>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </asp:Panel>
+        <asp:Panel ID="pnlNoVisa" runat="server" Height="" Width="" Visible="false">
+            No Records Found...
+        </asp:Panel>
+        <br />
+        <div class="title1">
+            Mastercard Chargeback
+            <hr class="line" />
+        </div>
+        <asp:Panel ID="pnlMC" runat="server" Visible="False">
+            <table cellpadding="2" cellspacing="1" width="100%">
+                <tr>
+                    <td align="left">
+                        <%-- Page Size:
+                        <asp:DropDownList ID="DropDownList1" runat="server" AutoPostBack="True" OnSelectedIndexChanged="cboPageSize_SelectedIndexChanged">
+                            <asp:ListItem>10</asp:ListItem>
+                            <asp:ListItem>15</asp:ListItem>
+                            <asp:ListItem>20</asp:ListItem>
+                            <asp:ListItem>25</asp:ListItem>
+                            <asp:ListItem Selected="True">50</asp:ListItem>
+                            <asp:ListItem>100</asp:ListItem>
+                        </asp:DropDownList>--%>
+                    </td>
+                    <td class="lblRight">
+                        <asp:Label ID="Label1" runat="server" Text=""></asp:Label></td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <asp:GridView ID="grdMC" runat="server" AutoGenerateColumns="False" Font-Names="Verdana"
+                            Font-Size="X-Small" CellPadding="3" ShowFooter="True" OnPageIndexChanging="grdVisa_PageIndexChanging"
+                            OnRowDataBound="grdVisa_RowDataBound" CssClass="mGrid" AllowSorting="true">
+                            <PagerStyle CssClass="pgr" />
+                            <HeaderStyle CssClass="header" />
+                            <AlternatingRowStyle CssClass="alt" />
+                            <FooterStyle CssClass="footer" />
+                            <PagerSettings Mode="NumericFirstLast" FirstPageText="&#171;" LastPageText="&#187;" />
+                            <Columns>
+                                <asp:BoundField DataField="DBA" HeaderText="DBA" />
+                                <asp:BoundField DataField="PTransCnt" HeaderText="Sales Cnt" NullDisplayText="0" />
+                                <asp:BoundField DataField="CBCount" HeaderText="Chargeback Cnt" NullDisplayText="0" />
+                                <asp:BoundField DataField="CBRatio" HeaderText="CB Ratio" DataFormatString="{0:0.00}" />
+                                <asp:BoundField DataField="ForecastCBCnt" HeaderText="Forecast CB Cnt" NullDisplayText="0" />
+                                <asp:BoundField HeaderText="Forecast CB Ratio" DataField="ForecastCBRatio" DataFormatString="{0:0.00}" />
+                                <asp:BoundField HeaderText="Target Ratio Goal" DataField="TargetRatioGoal" DataFormatString="{0:0.00}" />
+                                <asp:BoundField HeaderText="Forecast Max CB Cnt" DataField="MaxCBCnt" NullDisplayText="0" />
+                            </Columns>
+                        </asp:GridView>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="left" colspan="2">
+                        <div class="bucketfooter">
+                            <div class="bucketfooter">
+                                <table width="100%">
+                                    <tr>
+                                        <td align="left" style="width: 33%;">
+                                            <asp:LinkButton ID="LinkButton1" runat="server" OnClick="btnExp_Click">
+                                                <span style="height: 25px; vertical-align: middle;">
+                                                    <asp:Image ID="Image1" runat="server" SkinID="SaveExcel" /></span> <span style="margin-left: 5px;">
+                                                        Save Excel</span></asp:LinkButton>&nbsp;&nbsp;
+                                        </td>
+                                        <%-- <td align="right">
+                                            Export:&nbsp;</td>
+                                        <td align="left">
+                                            <asp:RadioButtonList ID="RadioButtonList1" runat="server" RepeatColumns="2">
+                                                <asp:ListItem Selected="true" Value="0">Current Page</asp:ListItem>
+                                                <asp:ListItem Value="1">All Pages</asp:ListItem>
+                                            </asp:RadioButtonList></td>--%>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </asp:Panel>
+        <asp:Panel ID="pnlNoMC" runat="server" Height="" Width="" Visible="false">
+            No Records Found...
+        </asp:Panel>
+    </div>
+</asp:Content>

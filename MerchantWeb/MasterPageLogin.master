@@ -1,0 +1,91 @@
+<%@ Master Language="C#" AutoEventWireup="true"
+    Inherits="MasterPageLogin" CodeBehind="~/MasterPageLogin.master.cs" %>
+
+<%@ Register Src="ucontrol/HeadInit.ascx" TagName="HeadInit" TagPrefix="uc4" %>
+<%@ Register Assembly="System.Web.Extensions, Version=1.0.61025.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+    Namespace="System.Web.UI" TagPrefix="asp" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title></title>
+    <uc4:HeadInit ID="HeadInit1" runat="server" />
+
+    <!-- stylesheets includes -->
+    <link href="css/customstyle.css" rel="stylesheet" />
+    <link href="css/jquerycustom.css" rel="stylesheet" />
+
+    <!-- OneTrust Cookies Consent Notice start -->
+    <script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript" charset="UTF-8" data-domain-script="1f395798-6480-4123-9fdd-0cf98b0c6b6e-test"></script>
+    <script type="text/javascript">
+        function OptanonWrapper() { }
+    </script>
+    <!-- OneTrust Cookies Consent Notice end -->
+
+    <!-- javascript includes -->
+    <%--PXP-12144 Start by Sanidhya Kumar--%>
+    <script type="text/javascript" src="js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="js/jquery-migrate-3.4.0.min.js"></script>
+    <%--PXP-12144 End by Sanidhya Kumar--%>
+    <script type="text/javascript" src="js/jquery.cycle.js"></script>
+
+</head>
+<body class="loginBody">
+    <form id="form1" runat="server" autocomplete="off">
+        <asp:ScriptManager ID="ScriptManager1" runat="server">
+        </asp:ScriptManager>
+        <%-- Update design for PXP-6982 By Ali Khan --%>
+        <div class="login-flow-container">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-lg-12 col-12">
+                        <div class="header clearfix">
+                            <asp:LinkButton ID="lnkLogo" runat="server" CausesValidation="false" OnClick="lnkLogo_Click">
+                                <asp:Image ID="imgLogo" runat="server" AlternateText="Paysafe" ImageUrl="~/images/paysafelogonew.png" />
+                            </asp:LinkButton>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container page-main">
+                <div class="row">
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+            </div>
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-lg-12 col-12">
+                        <div class="footer">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="row">
+                                        <div class="col-lg-6 text-left">
+                                           &copy;<span id="footerMessage" runat="server"></span>                                           
+                                        </div>
+                                        <div class="col-lg-13 text-right">
+                                            <asp:HyperLink runat="server" Target="_blank" NavigateUrl="~/TermofUse.htm" ID="hypTerms">Terms of Use</asp:HyperLink>
+                                        </div>
+                                        <div class="col-lg-13 text-right">
+                                            <asp:HyperLink runat="server" Target="_blank" NavigateUrl="https://www.paysafe.com/en/paysafegroup/comprehensive-privacy-policy/" ID="hypPrivacy">Privacy Notice</asp:HyperLink>
+                                        </div>
+                                        <div class="col-lg-13 text-right">
+                                            <asp:HyperLink runat="server" ID="hypCookiePolicy" NavigateUrl="https://www.paysafe.com/paysafegroup/cookie-policy/" Target="_blank">Cookie Notice</asp:HyperLink>
+                                        </div>
+                                        <div class="col-lg-13 text-right">
+                                            <!-- OneTrust Cookies Settings button start -->
+                                            <a class="optanon-show-settings">Cookie Settings</a>
+                                            <!-- OneTrust Cookies Settings button end -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <%-- END Update design for PXP-6982 By Ali Khan --%>
+    </form>
+
+</body>
+</html>

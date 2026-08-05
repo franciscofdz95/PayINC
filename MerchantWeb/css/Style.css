@@ -1,0 +1,81 @@
+﻿body
+{
+    font-family: calibri;
+}
+.Title
+{
+    font-size: 24px;
+    font-weight: bold;
+}
+.Header
+{
+    background-color: #B8CCE4;
+    border: 1px solid black;
+}
+DIV
+{
+    padding-left: 4px;
+    padding-right: 4px;
+}
+TD, TH
+{
+    padding: 1px 4px;
+}
+
+.internalflag
+{
+    text-align: right;
+    color: Red;
+    font-size: 12px;
+}
+.AdditionalInfoHeader
+{
+    border-bottom: 2px solid #B8CCE4;
+    font-weight: bolder;
+    color: #3A3232;
+}
+.instructions
+{
+    color: #4E4848;
+}
+.url
+{
+    color: Navy;
+    font-size: 16px;
+}
+a:link
+{
+    /* Applies to all unvisited links */
+    text-decoration: none;
+    font-weight: normal;
+    background-color: white;
+    color: red;
+    font-size: 16px;
+}
+a:visited
+{
+    /* Applies to all visited links */
+    text-decoration: none;
+    font-weight: normal;
+    background-color: white;
+    color: red;
+    font-size: 16px;
+}
+a:hover
+{
+    /* Applies to links under the pointer */
+    text-decoration: underline;
+    font-weight: normal;
+    background-color: white;
+    color: red;
+    font-size: 16px;
+}
+a:active
+{
+    /* Applies to activated links */
+    text-decoration: underline;
+    font-weight: normal;
+    background-color: white;
+    color: red;
+    font-size: 16px;
+}

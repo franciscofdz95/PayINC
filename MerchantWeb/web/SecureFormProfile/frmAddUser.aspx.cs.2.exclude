@@ -1,0 +1,580 @@
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
+
+using Infragistics.WebUI.WebDataInput;
+using Infragistics.WebUI.UltraWebNavigator;
+using Infragistics.WebUI.UltraWebGrid;
+
+using PaymentXP.BusinessObjects;
+using PaymentXP.Facade;
+
+public partial class frmAddUser : frmBaseDataEntry
+{
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (!this.IsPostBack)
+        {
+            this.CurrentObject = null;
+            this.LoadUsers();
+        }
+    }
+
+    private void LoadUsers()
+    {
+        Node ParentNode = null;
+
+        uwtUsers.Nodes.Clear();
+        IList<User> parents = this.GetUserParents();
+
+        if (parents.Count == 0)
+        {
+            Response.Redirect("~/frmNoAccess.aspx");
+            return;
+        }
+
+        this.LoadTree(parents);
+        this.SelectFirstNode();
+    }
+
+    private void SelectFirstNode()
+    {
+        if (uwtUsers.Nodes.Count > 0)
+        {
+            uwtUsers.Nodes[0].Selected = true;
+            this.FormShow(uwtUsers.SelectedNode.Tag.ToString());
+        }
+    }
+
+    private IList<User> GetUserParents()
+    {
+        UserFacade facade = new UserFacade();
+        Hashtable prms = new Hashtable();
+        IList<User> users = new List<User>();
+
+        prms.Add("@UserName", UserSessions.CurrentMerchant.ID);
+        User superuser = facade.GetUser(prms);
+
+        if (superuser != null)
+        {
+            users.Add(superuser);
+            this.GetChildUsers(users);
+        }
+
+        return users;
+    }
+
+    private void GetChildUsers(IList<User> users)
+    {
+        UserFacade facade = new UserFacade();
+
+        foreach (User user in users)
+        {
+
+            facade.GetChildUsers(user);
+
+            if (user.Users.Count > 0)
+                this.GetChildUsers(user.Users);
+        }
+    }
+
+    private void LoadTree(IList<User> users)
+    {
+        Node node = null;
+        Node ParentNode = null;
+
+        foreach (User user in users)
+        {
+            if (user.ParentUID == string.Empty)
+            {
+                if (user.IsAgent)
+                    ParentNode = uwtUsers.Find("-3");
+                else if (user.IsMerchant)
+                    ParentNode = uwtUsers.Find("-2");
+                else
+                    ParentNode = uwtUsers.Find("-1");
+            }
+            else
+                ParentNode = uwtUsers.Find(user.ParentUID);
+
+            string Master = string.Empty;
+
+            if (user.ParentUID == string.Empty)
+                Master = " (Super User)";
+
+            if (user.IsAgent)
+                node = new Node(user.UserName + Master, user.UID, "~/images/agent.png", "", "");
+            else if (user.IsMerchant)
+                node = new Node(user.FirstLastName + Master, user.UID, "~/images/merchant.png", "", "");
+            else
+                node = new Node(user.FirstLastName, user.UID, "~/images/internal.png", "", "");
+
+            if (user.ParentUID == string.Empty)
+                node.ImageUrl = "~/images/folder.ico";
+
+            if (ParentNode != null)
+                ParentNode.Nodes.Add(node);
+            else
+                uwtUsers.Nodes.Add(node);
+
+            if (user.Users.Count > 0)
+                this.LoadTree(user.Users);
+        }
+
+        uwtUsers.ExpandAll();
+    }
+
+    public override void FormShow(string ID)
+    {
+        UserFacade facade = new UserFacade();
+        User user = facade.GetUser(ID);
+
+        FormBinding.BindObjectToControls(user, pnlDetail);
+        FormHandler.SetControlEditMode(pnlDetail, this.EditMode);
+
+        Password.Text = user.PasswordMask;
+
+        if (this.EditMode)
+        {
+            if (user.IsSuperUser)
+            {
+                HasDBAccess.Enabled = false;
+                UserName.Enabled = false;
+            }
+            else
+            {
+                HasDBAccess.Enabled = true;
+                UserName.Enabled = true;
+            }
+        }
+
+        this.LoadUserObjectPermissions(user);
+        lblError.Text = string.Empty;
+        this.CurrentObject = user;
+    }
+
+    public override void FormClear()
+    {
+        FormHandler.ClearAllControls(pnlDetail);
+        grdObjects.Rows.Clear();
+    }
+
+    public override bool FormSave()
+    {
+        string OrigPassword = string.Empty;
+
+        if (!this.FormDataCheck())
+            return false;
+
+        try
+        {
+            User user;
+            if (this.Adding)
+                user = new User();
+            else
+            {
+                user = (User)this.CurrentObject;
+                OrigPassword = user.Password;
+            }
+
+            FormBinding.BindControlsToObject(user, pnlDetail);
+            UserFacade facade = new UserFacade();
+            User user2 = UserSessions.CurrentUser;
+            user.UserModified = user2.UserName;
+            user.UserCreated = user2.UserName;
+
+            if (!this.Adding)
+            {
+                if (Password.Text.Trim().ToUpper() != user.PasswordMask.ToUpper())
+                    user.Password = Password.Text;
+                else
+                    user.Password = OrigPassword;
+
+                facade.UpdateUser(user);
+                this.SaveUserRoles(false);
+                this.SaveUserPortals(false);
+                this.UpdateUserObjectPermissions();
+            }
+            else
+            {
+                user.DefaultRoleUID = "A6A9EB47-6312-4E5A-8342-ACAF457D8322"; //Agent Role
+                user.AccessLevelUID = "7b824322-b5a6-4abf-8810-a29ff271d8b6"; //Local Access Level
+                facade.InsertUser(user);
+                this.CurrentObject = user;
+                if (user.UID != "-1")
+                {
+                    this.SaveUserRoles(true);
+                    this.SaveUserPortals(true);
+                    this.AddUserObjectPermissions(user.UID);
+                    this.Adding = false;
+                }
+            }
+
+            this.LoadUsers();
+
+            Node node = uwtUsers.Find(user.UID);
+            if (node != null)
+                uwtUsers.SelectedNode = node;
+
+            this.EditMode = false;
+            this.ToggleButtons();
+            return true;
+        }
+        catch (Exception exc)
+        {
+            throw exc;
+        }
+    }
+
+    public bool UpdateUserObjectPermissions()
+    {
+        try
+        {
+            UserFacade facade = new UserFacade();
+
+            //Update user object access
+            foreach (UltraGridRow row in grdObjects.Rows)
+            {
+                facade.UpdateUserRoleObject(row.Cells.FromKey("UserRoleObjectUID").Value.ToString(),
+                        Convert.ToBoolean(row.Cells.FromKey("Visible").Value),
+                        Convert.ToBoolean(row.Cells.FromKey("Enabled").Value));
+
+
+                if (row.Cells.FromKey("FormRefUID").Text != null && row.Cells.FromKey("FormRefUID").Text != string.Empty)
+                {
+                    facade.UpdateUserRoleForm2(row.Cells.FromKey("UserUID").Value.ToString(),
+                        row.Cells.FromKey("FormRefUID").Value.ToString(),
+                        Convert.ToBoolean(row.Cells.FromKey("Enabled").Value));
+                }
+            }
+
+            return true;
+        }
+        catch (Exception exc)
+        {
+            throw exc;
+        }
+    }
+
+    public bool AddUserObjectPermissions(string UserUID)
+    {
+        try
+        {
+            UserFacade facade = new UserFacade();
+
+            //Update user object access
+            foreach (UltraGridRow row in grdObjects.Rows)
+            {
+                facade.AddUserRoleObject(UserUID,
+                        row.Cells.FromKey("RoleUID").Value.ToString(),
+                        row.Cells.FromKey("ObjectUID").Value.ToString(),
+                        Convert.ToBoolean(row.Cells.FromKey("Visible").Value),
+                        Convert.ToBoolean(row.Cells.FromKey("Enabled").Value));
+            }
+
+            return true;
+        }
+        catch (Exception exc)
+        {
+            throw exc;
+        }
+    }
+
+    public bool SaveUserRoles(bool IsAdding)
+    {
+        bool perform = false;
+
+        try
+        {
+            UserFacade facade = new UserFacade();
+            if (IsAdding)
+            {
+                User user = (User)this.CurrentObject;
+                facade.InsertUserRoles(user.UID, "A6A9EB47-6312-4E5A-8342-ACAF457D8322", true); //Add Agent Role
+            }
+            perform = true;
+        }
+        catch (Exception exc)
+        {
+            perform = false;
+            throw exc;
+        }
+
+        return perform;
+    }
+
+    public bool SaveUserPortals(bool IsAdding)
+    {
+        bool perform = false;
+
+        try
+        {
+            UserFacade facade = new UserFacade();
+
+            if (IsAdding)
+            {
+                User user = (User)this.CurrentObject;
+                facade.InsertUserPortals(user.UID, "76411203-7F8E-4FC1-9CDC-9CF0C8084611", true); //Add Agent Website
+            }
+
+            perform = true;
+        }
+        catch (Exception exc)
+        {
+            perform = false;
+            throw exc;
+        }
+
+        return perform;
+    }
+
+    public override bool FormDelete()
+    {
+        User user = (User)this.CurrentObject;
+        if (user == null)
+            return false;
+
+        UserFacade facade = new UserFacade();
+        int rows = facade.DeleteUser(user.UID);
+        if (rows > 0)
+        {
+            return true;
+        }
+        else
+            return false;
+    }
+
+
+    public override void ToggleButtons()
+    {
+        btnEdit.Enabled = !btnEdit.Enabled;
+        btnNew.Enabled = !btnNew.Enabled;
+        btnSave.Enabled = !btnSave.Enabled;
+        btnCancel.Enabled = !btnCancel.Enabled;
+        uwtUsers.Enabled = !uwtUsers.Enabled;
+
+        foreach (UltraGridColumn col in grdObjects.Columns)
+        {
+            if (col.Type != ColumnType.NotSet)
+            {
+                if (btnSave.Enabled)
+                    col.AllowUpdate = AllowUpdate.Yes;
+                else
+                    col.AllowUpdate = AllowUpdate.No;
+            }
+        }
+    }
+
+    public override void FormNew()
+    {
+        this.FormClear();
+
+        Node node = uwtUsers.SelectedNode;
+        HasDBAccess.Checked = true;
+        this.Adding = true;
+        this.EditMode = true;
+        UserName.Enabled = true;
+
+        FormHandler.SetControlEditMode(pnlDetail, this.EditMode);
+        this.ToggleButtons();
+
+        this.LoadRoleObjectPermissions();
+
+        if (this.CurrentObject != null)
+        {
+            User user = (User)this.CurrentObject;
+            if (user.IsAgent || user.IsMerchant) //Agent and Merchant
+            {
+                ParentUserFullName.Text = node.Text;
+                ParentUID.Text = node.Tag.ToString();
+                HookTableUID.Text = user.HookTableUID;
+                HookTableKeyUID.Text = user.HookTableKeyUID;
+
+                HookTableUID.Enabled = false;
+                HookTableKeyUID.Enabled = false;
+            }
+            else
+            {
+                HookTableUID.Enabled = true;
+                HookTableKeyUID.Enabled = true;
+            }
+        }
+    }
+
+    public override void FormCancel()
+    {
+        this.EditMode = false;
+        FormShow(uwtUsers.SelectedNode.Tag.ToString());
+        this.Adding = false;
+        this.ToggleButtons();
+    }
+
+    public override bool FormDataCheck()
+    {
+        string message = string.Empty;
+
+        if (UserName.Text == string.Empty)
+            message += "User Name is required.<br />";
+
+        if (Password.Text == string.Empty)
+            message += "Password is required.<br />";
+
+        if (FirstName.Text == string.Empty)
+            message += "First Name is required.<br />";
+
+        if (Email.Text == string.Empty)
+            message += "Email is required.<br />";
+
+        if (ParentUserFullName.Text.Trim() != string.Empty)
+        {
+            Regex rx = new Regex(@"\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*");
+            if (!rx.IsMatch(UserName.Text))
+                message += "Please enter an email address as the User Name for sub users.<br />";
+        }
+
+        if (this.Adding)
+        {
+            UserFacade facade = new UserFacade();
+            Hashtable prms = new Hashtable();
+            prms.Add("@UserName", UserName.Text.Trim());
+            User user = facade.GetUser(prms);
+
+            if (user != null)
+                message += "User already exists in the system. Please enter a new user name.<br />";
+        }
+
+        if (message == string.Empty)
+            return true;
+        else
+        {
+            lblError.Text = message;
+            return false;
+        }
+    }
+
+    protected void tbrTools_ButtonClicked(object sender, EventArgs e)
+    {
+        Button btn = (Button)sender;
+
+        string url = string.Empty;
+        switch (btn.Text)
+        {
+            case "New":
+                this.SelectFirstNode();
+                this.FormNew();
+                break;
+
+            case "Save":
+                if (this.FormSave())
+                    this.FormShow(uwtUsers.SelectedNode.Tag.ToString());
+
+                break;
+            case "Refresh":
+                this.FormShow(uwtUsers.SelectedNode.Tag.ToString());
+
+                break;
+            case "Cancel":
+                if (this.CurrentObject == null)
+                {
+                    Response.Redirect("frmAddUser.aspx?");
+                }
+                else
+                    this.FormCancel();
+
+                break;
+            case "Close":
+                break;
+
+            case "Delete":
+                if (this.CurrentObject == null)
+                    return;
+
+                if (this.FormDelete())
+                {
+                    this.LoadUsers();
+                }
+
+                break;
+
+            case "Edit":
+                if (this.CurrentObject == null)
+                    return;
+
+                this.EditMode = true;
+                this.FormShow(uwtUsers.SelectedNode.Tag.ToString());
+                this.ToggleButtons();
+                break;
+        }
+    }
+
+    protected void uwtUsers_NodeSelectionChanged(object sender, WebTreeNodeEventArgs e)
+    {
+        switch (uwtUsers.SelectedNode.Tag.ToString())
+        {
+            case "-1":
+            case "-2":
+            case "-3":
+                this.SelectFirstNode();
+                break;
+
+            default:
+                this.FormShow(uwtUsers.SelectedNode.Tag.ToString());
+                break;
+        }
+    }
+
+    private void LoadUserObjectPermissions(User user)
+    {
+        UserFacade facade = new UserFacade();
+        Hashtable prms = new Hashtable();
+
+        prms.Add("@UserUID", user.UID);
+        prms.Add("@AllowAgent", true);
+
+        DataSet ds = facade.GetUserObjectPermissionsAll(prms);
+
+        grdObjects.DataSource = ds;
+        grdObjects.DataBind();
+        lblRecordCount.Text = "Total Objects: " + ds.Tables[0].Rows.Count.ToString();
+    }
+
+    private void LoadRoleObjectPermissions()
+    {
+        UserFacade facade = new UserFacade();
+        Hashtable prms = new Hashtable();
+
+        prms.Add("@RoleUID", "A6A9EB47-6312-4E5A-8342-ACAF457D8322"); //Merchant Role
+        prms.Add("@PortalUID", "76411203-7F8E-4FC1-9CDC-9CF0C8084611"); //Merchant Portals
+        prms.Add("@AllowAgent", true);
+
+        DataSet ds = facade.GetRoleObjects(prms);
+
+        grdObjects.DataSource = ds;
+        grdObjects.DataBind();
+
+        lblRecordCount.Text = "Total Objects: " + ds.Tables[0].Rows.Count.ToString();
+    }
+
+    protected void grd_InitializeLayout(object sender, Infragistics.WebUI.UltraWebGrid.LayoutEventArgs e)
+    {
+        e.Layout.ScrollBarView = ScrollBarView.Vertical;
+        e.Layout.StationaryMargins = Infragistics.WebUI.UltraWebGrid.StationaryMargins.HeaderAndFooter;
+        e.Layout.AutoGenerateColumns = false;
+        e.Layout.AllowAddNewDefault = Infragistics.WebUI.UltraWebGrid.AllowAddNew.No;
+        e.Layout.AllowDeleteDefault = Infragistics.WebUI.UltraWebGrid.AllowDelete.No;
+        e.Layout.AllowUpdateDefault = Infragistics.WebUI.UltraWebGrid.AllowUpdate.Yes;
+        e.Layout.CellClickActionDefault = CellClickAction.Edit;
+        e.Layout.CellClickActionDefault = Infragistics.WebUI.UltraWebGrid.CellClickAction.RowSelect;
+        e.Layout.AllowColSizingDefault = Infragistics.WebUI.UltraWebGrid.AllowSizing.Fixed;
+        e.Layout.AllowColumnMovingDefault = Infragistics.WebUI.UltraWebGrid.AllowColumnMoving.None;
+    }
+}

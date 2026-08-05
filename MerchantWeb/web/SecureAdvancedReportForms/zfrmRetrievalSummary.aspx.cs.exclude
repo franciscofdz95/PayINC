@@ -1,0 +1,315 @@
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.IO;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+
+using PaymentXP.BusinessObjects;
+using PaymentXP.DataObjects;
+
+public partial class frmRetrievalSummary : frmBaseSearch
+{
+    private decimal cbTTLAmount = 0.00M;
+    private int mtdTTLCount = 0;
+    private decimal mtdTTLAmount = 0.00M;
+    private int ytdTTLCount = 0;
+    private decimal ytdTTLAmount = 0.00M;
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        ((MasterPageReport)this.Master).SetTopMenu = Enums.eTopMenu.Reports;
+        ((MasterPageReport)this.Master).SetSideMenu = "Retrieval Summary";
+
+        this.ViewStateCardType = Request.QueryString["ct"];
+        this.ViewStateDateType = Request.QueryString["dt"];
+        this.ViewStateReportDate = Request.QueryString["rd"];
+
+        this.LoadRetrievalDetail(UserSessions.CurrentMerchant.SettlePlatformMid, this.ViewStateCardType, this.ViewStateDateType, this.ViewStateReportDate);
+    }
+
+    protected void btnSearch_Click(object sender, EventArgs e)
+    {
+        grdCCRetrievalDetail.PageIndex = 0;
+        this.LoadRetrievalDetail(UserSessions.CurrentMerchant.SettlePlatformMid, this.ViewStateCardType, this.ViewStateDateType, this.ViewStateReportDate);
+    }
+
+    private void LoadRetrievalDetail(string SettlePlatformMID, string ct, string dt, string rd)
+    {
+        int retrievalRows = 0;
+        DateTime reportDate = DataLayer.Field2Date(rd);
+
+        Hashtable prms = new Hashtable();
+
+        //prms.Add("@CardNoLastFour", string.IsNullOrEmpty(this.tbxLastFour.Text.Trim()) ? null : this.tbxLastFour.Text.Trim());
+        //prms.Add("@Amount", string.IsNullOrEmpty(this.wceTransAmount.Text.Trim()) ? null : this.wceTransAmount.Text.Trim());
+
+        //if (this.ddlCardType.SelectedIndex != 0)
+        //    prms.Add("@CardTypeList", this.ddlCardType.SelectedValue);
+
+        prms.Add("@Date", "10/2/2009");//this.wdcFromDate.Value.ToString());
+        prms.Add("@MerchantID", SettlePlatformMID);
+        //prms.Add("@ToDate", this.wdcToDate.Value.ToString());
+
+        DataSet ds = DataCCBatchDeposits.GetRetrievalSummaryReport(prms);
+        grdCCRetrievalDetail.DataSource = ds.Tables[0];
+        this.grdCCRetrievalDetail.DataBind();
+
+        GridView1.DataSource = ds.Tables[1];
+        GridView1.DataBind();
+
+        GridView2.DataSource = ds.Tables[2];
+        GridView2.DataBind();
+
+        GridView3.DataSource = ds.Tables[3];
+        GridView3.DataBind();
+
+        GridView4.DataSource = ds.Tables[4];
+        GridView4.DataBind();
+
+        GridView5.DataSource = ds.Tables[5];
+        GridView5.DataBind();
+
+        GridView6.DataSource = ds.Tables[6];
+        GridView6.DataBind();
+
+        rptTransCount.DataSource = ds.Tables[8];
+        rptTransCount.DataBind();
+
+        rptTransAmount.DataSource = ds.Tables[9];
+        rptTransAmount.DataBind();
+
+        this.pnlRetrievalDay.Visible = (grdCCRetrievalDetail.Rows.Count > 0);
+        this.pnlNoRecords.Visible = (grdCCRetrievalDetail.Rows.Count == 0);
+
+        lblRecordCount.Text += retrievalRows.ToString();
+    }
+
+    protected void grdCCRetrievalDetail_RowDataBound(object sender, GridViewRowEventArgs e)
+    {
+        switch (e.Row.RowType)
+        {
+            case DataControlRowType.Header:
+
+                this.cbTTLAmount = 0.00M;
+                break;
+
+            case DataControlRowType.DataRow:
+                ////e.Row.Cells[3].Attributes.Add("class", "text");
+
+                ////this.cbTTLAmount += Convert.ToDecimal(DataBinder.Eval(e.Row.DataItem, "Amount"));
+                ////Label link1 = ((Label)e.Row.Cells[8].FindControl("btnAmount"));
+                ////link1.Text = Convert.ToDecimal(DataBinder.Eval(e.Row.DataItem, "Amount")).ToString("c");
+
+                ////if (link1.Text.IndexOf('(') != -1)
+                ////{
+                ////    link1.ForeColor = System.Drawing.Color.Red;
+                ////}
+                ////else
+                ////{
+                ////    link1.ForeColor = System.Drawing.Color.Green;
+                ////}
+
+                break;
+
+            case DataControlRowType.Footer:
+
+                //e.Row.Cells[0].Text = "Totals:";
+                //e.Row.Cells[7].Text = this.cbTTLAmount.ToString("c");
+                //if (e.Row.Cells[7].Text.IndexOf('(') != -1)
+                //{
+                //    e.Row.Cells[7].ForeColor = System.Drawing.Color.Red;
+                //}
+                //else
+                //{
+                //    e.Row.Cells[7].ForeColor = System.Drawing.Color.Green;
+                //}
+
+                break;
+
+            default:
+
+                break;
+        }
+    }
+
+    protected void grdCCRetrievalDetail_RowCommand(object sender, GridViewCommandEventArgs e)
+    {
+        GridViewRow grdRow = null;
+
+        if (!(e.CommandSource is LinkButton))
+            return;
+
+        switch (e.CommandName)
+        {
+            case "Amount":
+                if (grdCCRetrievalDetail != null)
+                {
+                    grdRow = (GridViewRow)((LinkButton)e.CommandSource).NamingContainer;
+                    //lblDate.Text = grdRow.Cells[1].Text;
+                    //lblPDate.Text = grdRow.Cells[2].Text;
+                    //lblReqType.Text = grdRow.Cells[4].Text;
+                    //lblCardType.Text = grdRow.Cells[5].Text;
+                    //lblCardNumber.Text = grdCCRetrievalDetail.DataKeys[grdRow.RowIndex].Values["CardNo"].ToString();
+                    //lblAmount.Text = ((LinkButton)e.CommandSource).Text;
+                }
+                break;
+            default:
+                break;
+        }
+    }
+
+    private string ViewStateCardType
+    {
+        get
+        {
+            return ViewState["ct"].ToString();
+        }
+        set
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                ViewState["ct"] = "1"; // this is for invalid ct parameter (defaults to visa)
+            }
+            else
+            {
+                if (!DataLayer.IsNumeric(value))
+                    ViewState["ct"] = "1"; // this is for invalid dt parameter (defaults to visa)
+                else
+                    ViewState["ct"] = value;
+            }
+        }
+    }
+
+    private string ViewStateDateType
+    {
+        get
+        {
+            return ViewState["dt"].ToString();
+        }
+        set
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                ViewState["dt"] = "1"; // this is for invalid dt parameter (defaults to daily)
+            }
+            else
+            {
+                if (!DataLayer.IsNumeric(value))
+                    ViewState["dt"] = "1"; // this is for invalid dt parameter (defaults to daily)
+                else
+                    ViewState["dt"] = value;
+            }
+        }
+    }
+
+    private string ViewStateReportDate
+    {
+        get
+        {
+            return ViewState["rd"].ToString();
+        }
+        set
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                ViewState["rd"] = DateTime.Now.AddDays(-1).Date.ToString();  // this is for invalid rd parameter (defaults to day - 1)        
+            }
+            else
+            {
+                if (!DataLayer.IsDate(value))
+                    ViewState["rd"] = DateTime.Now.AddDays(-1).Date.ToString();  // this is for invalid rd parameter (defaults to day - 1)
+                else
+                    ViewState["rd"] = value;
+            }
+        }
+    }
+
+    private string GetMonthString(int month)
+    {
+        switch (month)
+        {
+            case 1: return "January";
+            case 2: return "February";
+            case 3: return "March";
+            case 4: return "April";
+            case 5: return "May";
+            case 6: return "June";
+            case 7: return "July";
+            case 8: return "August";
+            case 9: return "September";
+            case 10: return "October";
+            case 11: return "November";
+            case 12: return "December";
+            default: return "Unknown";
+        }
+    }
+
+    public override void VerifyRenderingInServerForm(Control control)
+    {
+        /* Confirms that an HtmlForm control is rendered for the specified ASP.NET
+           server control at run time. */
+    }
+
+    protected void btnExpExcelRetrievalsDay_Click(object sender, EventArgs e)
+    {
+        string file = string.Empty;
+        file = "RetrievalSummary from " + this.wdcFromDate.Text.Trim().Replace("/", "-") + ".xls";
+
+        this.LoadRetrievalDetail(UserSessions.CurrentMerchant.SettlePlatformMid, this.ViewStateCardType, this.ViewStateDateType, this.ViewStateReportDate);
+        FormHandler.Export2Excel(file, grdCCRetrievalDetail);
+    }
+
+    protected void grdCCRetrievalDetail_PageIndexChanging(object sender, GridViewPageEventArgs e)
+    {
+        this.cbTTLAmount = 0.00M;
+        this.CurrentPage = e.NewPageIndex + 1;
+        this.LoadRetrievalDetail(UserSessions.CurrentMerchant.SettlePlatformMid, this.ViewStateCardType, this.ViewStateDateType, this.ViewStateReportDate);
+    }
+
+    protected void grdCCRetrievalDetail_Sorting(object sender, GridViewSortEventArgs e)
+    {
+        this.CurrentPage = 1;
+        this.SortOrder = e.SortExpression;
+        this.SortDirectionSearch = e.SortDirection;
+        this.LoadRetrievalDetail(UserSessions.CurrentMerchant.SettlePlatformMid, this.ViewStateCardType, this.ViewStateDateType, this.ViewStateReportDate);
+    }
+
+    private int ConvertSortDirectionToSql(SortDirection direction)
+    {
+        int newSortDirection;
+
+        switch (direction)
+        {
+            case SortDirection.Descending:
+                newSortDirection = 1;
+                this.SortDirectionSearch = SortDirection.Descending;
+                break;
+
+            default:
+                newSortDirection = 0;
+                this.SortDirectionSearch = SortDirection.Ascending;
+                break;
+        }
+
+        return newSortDirection;
+    }
+
+    protected void cboPageSize_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        grdCCRetrievalDetail.PageIndex = 0;
+        this.LoadRetrievalDetail(UserSessions.CurrentMerchant.SettlePlatformMid, this.ViewStateCardType, this.ViewStateDateType, this.ViewStateReportDate);
+    }
+
+    protected void btnReset_Click(object sender, EventArgs e)
+    {
+        this.wdcFromDate.Value = DateTime.Now.Date;
+        pnlRetrievalDay.Visible = false;
+        pnlNoRecords.Visible = true;
+    }
+}

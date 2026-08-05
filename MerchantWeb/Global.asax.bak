@@ -1,0 +1,72 @@
+<%@ Application Language="C#" %>
+<%@ Import Namespace="System.Diagnostics" %>
+<script runat="server">
+    
+    void Application_Start(object sender, EventArgs e) 
+    {
+        // Code that runs on application startup
+
+    }
+    
+    void Application_End(object sender, EventArgs e) 
+    {
+        //  Code that runs on application shutdown
+
+    }
+        
+    void Application_Error(object sender, EventArgs e) 
+    {
+        /* */
+         
+        //get reference to the source of the exception chain
+        Exception ex = Server.GetLastError().GetBaseException();
+
+        string MerchantID = string.Empty;
+        if (UserSessions.CurrentMerchant != null)
+            MerchantID = UserSessions.CurrentMerchant.ID;
+
+
+        string UserName = string.Empty;
+        if (UserSessions.CurrentUser != null)
+            UserName = UserSessions.CurrentUser.UserName;
+
+        string error = "MERCHANT WEBSITE<br>MESSAGE: " + ex.Message +
+          "<br>SERVER: " + HttpContext.Current.Server.MachineName +
+          "<br>TIME: " + DateTime.Now.ToString() +
+          "<br>MERCHANT ID: " + MerchantID +
+          "<br>USER NAME: " + UserName +
+          "<br>BROWSER: " + Request.Browser.Browser +
+          "<br>SOURCE: " + ex.Source +
+          "<br>FORM: " + Request.Form.ToString() +
+          "<br>QUERYSTRING: " + Request.QueryString.ToString() +
+          "<br>TARGETSITE: " + ex.TargetSite +
+          "<br>STACKTRACE: " + ex.StackTrace;
+        
+        //log the details of the exception and page state to the
+        //Windows 2000 Event Log
+        //EventLog.WriteEntry("PaymentXP",error, EventLogEntryType.Error);
+
+        CommonUtility.Email.SendEmail("Merchant Website Error", error, "admin@merituspayment.com", "ckumbaji@merituspayment.com");
+        //Insert optional email notification here...
+
+
+        Server.ClearError();
+        Server.Execute("~/frmError.aspx");
+        
+        
+    }
+
+    void Session_Start(object sender, EventArgs e) 
+    {
+    }
+
+    void Session_End(object sender, EventArgs e) 
+    {
+        // Code that runs when a session ends. 
+        // Note: The Session_End event is raised only when the sessionstate mode
+        // is set to InProc in the Web.config file. If session mode is set to StateServer 
+        // or SQLServer, the event is not raised.
+
+    }
+       
+</script>

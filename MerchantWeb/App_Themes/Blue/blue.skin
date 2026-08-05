@@ -1,0 +1,59 @@
+﻿<%--
+Default skin template. The following skins are provided as examples only.
+
+1. Named control skin. The SkinId should be uniquely defined because
+   duplicate SkinId's per control type are not allowed in the same theme.
+
+<asp:GridView runat="server" SkinId="gridviewSkin" BackColor="White" >
+   <AlternatingRowStyle BackColor="Blue" />
+</asp:GridView>
+
+2. Default skin. The SkinId is not defined. Only one default 
+   control skin per control type is allowed in the same theme.
+
+<asp:Image runat="server" ImageUrl="~/images/image1.jpg" />
+--%>
+<%@ Register Assembly="Infragistics45.WebUI.WebDataInput.v19.2, Version=19.2.20192.8, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.WebUI.WebDataInput" TagPrefix="igtxt" %>
+<%@ Register Assembly="Infragistics45.Web.v19.2, Version=19.2.20192.8, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.Web.UI.EditorControls" TagPrefix="ig" %>
+
+<asp:GridView SkinID="grid" runat="server" AutoGenerateColumns="False" BackColor="White" BorderColor="#999999" BorderStyle="None" BorderWidth="1px" CellPadding="3" GridLines="Vertical" ShowFooter="True">        
+        <FooterStyle BackColor="#CCCCCC" ForeColor="Black" Font-Bold="True" Font-Italic="True" HorizontalAlign="Right" />
+        <RowStyle BackColor="white" ForeColor="Black" />
+        <SelectedRowStyle BackColor="#008A8C" Font-Bold="True" ForeColor="White" />
+        <PagerStyle BackColor="#999999" ForeColor="Black" HorizontalAlign="Center" />
+        <HeaderStyle BackColor="Gray" Font-Bold="True" ForeColor="White" Font-Size="90%"/>
+        <AlternatingRowStyle BackColor="Gainsboro" />    
+    </asp:GridView>
+    
+<asp:GridView SkinID="gridsummary" runat="server" AutoGenerateColumns="False" BackColor="White" BorderColor="#999999" BorderStyle="None" BorderWidth="1px" CellPadding="3" GridLines="Vertical" ShowFooter="True">        
+        <FooterStyle BackColor="#CCCCCC" ForeColor="Black" Font-Bold="True" Font-Italic="True" HorizontalAlign="Right" />
+        <RowStyle BackColor="white" ForeColor="Black" />
+        <SelectedRowStyle BackColor="#008A8C" Font-Bold="True" ForeColor="White" />
+        <PagerStyle BackColor="#999999" ForeColor="Black" HorizontalAlign="Center" />
+        <HeaderStyle BackColor="Gray" Font-Bold="True" ForeColor="White" Font-Size="90%"/>
+        <AlternatingRowStyle BackColor="white" />    
+    </asp:GridView>
+    
+
+
+<asp:Image runat="server" SkinID="SaveExcel" ImageUrl="~/images/save_excel.png" />
+
+<asp:Image runat="server" SkinID="SavePDF" ImageUrl="~/images/save_html.png" />
+
+<asp:TextBox runat="server"  BackColor="#f9f9f9" BorderStyle="solid" BorderWidth="1px" BorderColor="#adc3de" Font-Names="Tahoma" Font-Size="8.5pt"/>
+
+<asp:DropDownList runat="server" BackColor="#f9f9f9" Font-Names="Tahoma" Font-Size="8.5pt" BorderColor="#adc3de" BorderStyle="solid" BorderWidth="1px"></asp:DropDownList>
+
+
+<asp:FileUpload runat="server"  BorderStyle="solid" BorderWidth="1px" BorderColor="#adc3de" Font-Names="Tahoma" Font-Size="8.5pt" />
+<asp:Image runat="server" SkinId="Required" Visible="True" ImageUrl="~/images/delete.png" />
+                                            
+<ig:WebPercentEditor runat="server" BackColor="#f9f9f9" BorderStyle="Solid" BorderWidth="1px" BorderColor="#adc3de" Font-Names="Tahoma" Font-Size="8.5pt"></ig:WebPercentEditor>
+<ig:WebCurrencyEditor runat="server" BackColor="#f9f9f9" BorderStyle="Solid" BorderWidth="1px" BorderColor="#adc3de" Font-Names="Tahoma" Font-Size="8.5pt"></ig:WebCurrencyEditor>
+<ig:WebNumericEditor runat="server" BackColor="#f9f9f9" BorderStyle="Solid" BorderWidth="1px" BorderColor="#adc3de" Font-Names="Tahoma" Font-Size="8.5pt"></ig:WebNumericEditor>
+<ig:WebDateTimeEditor runat="server" BackColor="#f9f9f9" BorderStyle="Solid" BorderWidth="1px" BorderColor="#adc3de" Font-Names="Tahoma" Font-Size="8.5pt"></ig:WebDateTimeEditor>
+<ig:WebMaskEditor runat="server" BackColor="#f9f9f9" BorderStyle="Solid" BorderWidth="1px" BorderColor="#adc3de" Font-Names="Tahoma" Font-Size="8.5pt"></ig:WebMaskEditor>
+<ig:WebDatePicker runat="server" BackColor="#f9f9f9" BorderStyle="Solid" BorderWidth="1px" BorderColor="#adc3de" Font-Names="Tahoma" Font-Size="8.5pt"></ig:WebDatePicker>
+<ig:WebTextEditor runat="server" BackColor="#f9f9f9" BorderStyle="Solid" BorderWidth="1px" BorderColor="#adc3de" Font-Names="Tahoma" Font-Size="8.5pt"></ig:WebTextEditor>
+<asp:ValidationSummary runat="server" CssClass="error" DisplayMode="list">
+    </asp:ValidationSummary>

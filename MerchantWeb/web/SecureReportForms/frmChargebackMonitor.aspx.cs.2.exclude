@@ -1,0 +1,281 @@
+using System;
+using System.Data;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+
+using PaymentXP.BusinessObjects;
+using PaymentXP.DataObjects;
+
+public partial class frmChargebackMonitor : frmBaseSearch
+{
+    private decimal mtdTTLAmount = 0.00M;
+    private string breadCrumb = string.Empty;
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (!IsPostBack)
+        {
+            this.Master.SetTopMenu = Enums.eTopMenu.Reports;
+
+            this.Master.SetSideMenu = "Chargeback Monitor";
+            //this.PageSize = Convert.ToInt32(cboPageSize.SelectedValue);
+            this.CurrentPage = grdVisa.PageIndex + 1;
+            //Set the current page
+            LoadDate();
+            txtTarget.Text = "0.01";
+            UserSessions.CurrentPage = "> " + UserSessions.CurrentModule + " > Chargeback Monitor";
+            this.ViewStateFromDate = Request.QueryString["fd"];
+            LoadBatchSummary(this.ViewStateFromDate, this.ViewStateMerchant);
+        }
+    }
+
+    private void LoadBatchSummary(string fromDate, string SettlePlatformMid)
+    {
+        Hashtable prms = new Hashtable();
+        breadCrumb = string.Empty;
+
+        pnlVisa.Visible = false;
+        pnlNoVisa.Visible = true;
+
+        pnlMC.Visible = false;
+        pnlNoMC.Visible = true;
+
+        grdMC.PageSize = grdVisa.PageSize = this.PageSize;
+        //this.bcBreadCrumbs.SetBreadCrumbHome();
+
+        if (!(fromDate.Equals("0")))
+        {
+            if (!fromDate.Equals(DateTime.Today.ToShortDateString()))
+            {
+                breadCrumb = "Summary from ( " + Convert.ToDateTime(fromDate).ToShortDateString() + " )";
+                //this.bcBreadCrumbs.SetBreadCrumb(this.ViewStateFromDate, breadCrumb, "~/web/SecureReportForms/frmChargebackRatio.aspx?fd=" + HttpUtility.UrlEncode(fromDate) + "&td=", this.ViewStateFromDate);
+
+                prms.Add("@Date", fromDate);
+                prms.Add("@MID", SettlePlatformMid);
+                if (txtTarget.Text.Trim() == string.Empty) txtTarget.Text = "0.01";
+                prms.Add("@TargetRatioGoal", txtTarget.Text);
+                DataSet ds = DataCCBatchDeposits.GetChargebackMonitor(prms);
+
+                grdVisa.DataSource = ds.Tables[0];
+                this.grdVisa.DataBind();
+                this.pnlNoVisa.Visible = !(grdVisa.Rows.Count > 0);
+                this.pnlVisa.Visible = (grdVisa.Rows.Count > 0);
+
+                grdMC.DataSource = ds.Tables[1];
+                this.grdMC.DataBind();
+                this.pnlNoMC.Visible = !(grdMC.Rows.Count > 0);
+                this.pnlMC.Visible = (grdMC.Rows.Count > 0);
+            }
+            //else
+            //{
+            //    this.bcBreadCrumbs.SetBreadCrumb(this.ViewStateFromDate, "Summary", "~/web/SecureReportForms/frmChargebackRatio.aspx?fd=" + HttpUtility.UrlEncode(fromDate), this.ViewStateFromDate);
+            //}
+        }
+        //else
+        //{
+        //    this.bcBreadCrumbs.SetBreadCrumb(this.ViewStateFromDate, "Summary", "~/web/SecureReportForms/frmChargebackRatio.aspx?fd=" + HttpUtility.UrlEncode(fromDate), this.ViewStateFromDate);
+        //}
+    }
+
+    protected void grdVisa_RowDataBound(object sender, GridViewRowEventArgs e)
+    {
+        switch (e.Row.RowType)
+        {
+            case DataControlRowType.Header:
+
+                this.mtdTTLAmount = 0.00M;
+                break;
+
+            case DataControlRowType.DataRow:
+
+                //forecastmaxcbcnt = forecastsalescnt*targetsalesratio
+                //Average Additional Sales Needed Per Day = ((ForecastCBCnt/Convert(float,TargetRatioGoal)) - TransCnt)/Convert(float,DaysLeft)
+                //Additional Sales Needed by Month End = (ForecastCBCnt/Convert(float,TargetRatioGoal)) - TransCnt
+
+                break;
+            case DataControlRowType.Footer:
+
+
+                break;
+
+            default:
+
+                break;
+        }
+    }
+
+    protected void btnExpExcelRetrievalsDay_Click(object sender, EventArgs e)
+    {
+        string file = string.Empty;
+        //if (Session["BreadCrumbs"] != null)
+        //{
+        //    Stack stack = (Stack)Session["BreadCrumbs"];
+
+        //    HyperLink link = (HyperLink)stack.Peek();
+
+        file = "Visa Chargeback from " + this.ViewStateFromDate.Trim().Replace("/", "-") + ".xls";
+        //if (rdExport.SelectedValue.Equals("1"))
+        //{
+        //    this.PageSize = 5000;
+        //    this.CurrentPage = 1;
+        //}
+        //else
+        //{
+        //    this.PageSize = Convert.ToInt32(cboPageSize.SelectedValue);
+        //    this.CurrentPage = grdVisa.PageIndex + 1;
+        //}
+
+        //this.LoadBatchSummary(this.ViewStateFromDate, this.ViewStateMerchant);
+        //this.PageSize = Convert.ToInt32(cboPageSize.SelectedValue);
+        FormHandler.Export2Excel(file, grdVisa);
+        //}
+    }
+
+    protected void btnExp_Click(object sender, EventArgs e)
+    {
+        string file = string.Empty;
+        //if (Session["BreadCrumbs"] != null)
+        //{
+        //    Stack stack = (Stack)Session["BreadCrumbs"];
+
+        //    HyperLink link = (HyperLink)stack.Peek();
+
+        file = "Mastercard Chargeback from " + this.ViewStateFromDate.Trim().Replace("/", "-") + ".xls";
+        //if (rdExport.SelectedValue.Equals("1"))
+        //{
+        //    this.PageSize = 5000;
+        //    this.CurrentPage = 1;
+        //}
+        //else
+        //{
+        //    this.PageSize = Convert.ToInt32(cboPageSize.SelectedValue);
+        //    this.CurrentPage = grdVisa.PageIndex + 1;
+        //}
+
+        //this.LoadBatchSummary(this.ViewStateFromDate, this.ViewStateMerchant);
+        //this.PageSize = Convert.ToInt32(cboPageSize.SelectedValue);
+        FormHandler.Export2Excel(file, grdMC);
+        //}
+    }
+
+    private string ViewStateFromDate
+    {
+        get
+        {
+            if (Session[this.Page.ToString() + "_fd"] != null)
+                return Session[this.Page.ToString() + "_fd"].ToString();
+            else
+                return DateTime.Today.ToShortDateString();
+        }
+        set
+        {
+            Session[this.Page.ToString() + "_fd"] = value;
+        }
+    }
+
+    private string ViewStateMerchant
+    {
+        get
+        {
+            if (Session[this.Page.ToString() + "_merchant"] != null)
+                return Session[this.Page.ToString() + "_merchant"].ToString();
+            else
+                return UserSessions.CurrentMerchant.SettlePlatformMid;
+        }
+    }
+
+    private int ConvertSortDirectionToSql(SortDirection direction)
+    {
+        int newSortDirection;
+
+        switch (direction)
+        {
+            case SortDirection.Descending:
+                newSortDirection = 1;
+                this.SortDirectionSearch = SortDirection.Descending;
+                break;
+
+            default:
+                newSortDirection = 0;
+                this.SortDirectionSearch = SortDirection.Ascending;
+                break;
+        }
+
+        return newSortDirection;
+    }
+
+    private void LoadDate()
+    {
+        DateTime dt = DateTime.Today.AddDays(-1);
+
+        int i = 1;
+        ddpRun.Items.Clear();
+
+        while (i < 13)
+        {
+            string month = dt.Month.ToString();
+            string year = dt.Year.ToString();
+            ddpRun.Items.Add(new ListItem(month + "/" + year, month + "/" + year));
+            dt = dt.AddMonths(-1);
+            i++;
+        }
+
+        if (!(string.IsNullOrEmpty(ViewStateFromDate)))
+        {
+            dt = Convert.ToDateTime(ViewStateFromDate);
+            ListHandler.ListFindItem(ddpRun, dt.Month.ToString() + "/" + dt.Year.ToString());
+        }
+        else
+            ddpRun.SelectedIndex = 0;
+
+        ViewStateFromDate = ddpRun.SelectedValue.Insert(ddpRun.SelectedValue.IndexOf('/') + 1, "1/");
+    }
+
+    protected void btnSearch_Click(object sender, EventArgs e)
+    {
+        pnlVisa.Visible = false;
+        this.pnlNoVisa.Visible = true;
+        DateTime dt = Convert.ToDateTime(ddpRun.SelectedValue.Insert(ddpRun.SelectedValue.IndexOf('/') + 1, "1/"));
+
+        this.ViewStateFromDate = dt.ToShortDateString();
+
+        lblText.Text = "The month of (" + ddpRun.SelectedItem.Text + ") is " +
+           Convert.ToDecimal(Convert.ToDecimal(DateTime.Today.Day) / DateTime.Today.AddDays((DateTime.Today.Day * -1) + 1).AddMonths(1).AddDays(-1).Day).ToString("0.00")
+                        + "% complete as of today, (" + DateTime.Today.ToShortDateString() + "). (x = today’s date/total days).<br/>Today's Date <b>" +
+                        DateTime.Today.Day.ToString() + "</b>.<br/>Total Days in Current Month <b>" +
+                        DateTime.Today.AddDays((DateTime.Today.Day * -1) + 1).AddMonths(1).AddDays(-1).Day.ToString()
+                        + "</b>.<br/>Days Left in Current Month <b>" +
+                        Convert.ToString(DateTime.Today.AddDays((DateTime.Today.Day * -1) + 1).AddMonths(1).AddDays(-1).Day - DateTime.Today.Day) + "</b>";
+        this.LoadBatchSummary(dt.ToShortDateString(), UserSessions.CurrentMerchant.SettlePlatformMid);
+    }
+
+    protected void btnReset_Click(object sender, EventArgs e)
+    {
+        ddpRun.SelectedIndex = 0;
+        pnlVisa.Visible = false;
+        pnlNoVisa.Visible = true;
+        this.ViewStateFromDate = null;
+        txtTarget.Text = "0.01";
+    }
+
+    protected void cboPageSize_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        grdVisa.PageIndex = 0;
+        grdVisa.PageSize = this.PageSize;
+        this.LoadBatchSummary(this.ViewStateFromDate, this.ViewStateMerchant);
+    }
+
+    protected void grdVisa_PageIndexChanging(object sender, GridViewPageEventArgs e)
+    {
+        grdVisa.PageIndex = e.NewPageIndex;
+        this.CurrentPage = e.NewPageIndex + 1;
+        LoadBatchSummary(this.ViewStateFromDate, this.ViewStateMerchant);
+    }
+
+}

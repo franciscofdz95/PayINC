@@ -1,0 +1,671 @@
+﻿<%@ Page Language="C#" MasterPageFile="~/MasterPageReport.master" AutoEventWireup="true"
+    CodeFile="frmRetrievalSummary.aspx.cs" Inherits="frmRetrievalSummary" Title="Retrieval Summary" %>
+
+<%@ Register Assembly="Infragistics2.WebUI.UltraWebChart.v10.3, Version=10.3.20103.1013, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.UltraChart.Data" TagPrefix="igchartdata" %>
+<%@ Register Assembly="Infragistics2.WebUI.UltraWebChart.v10.3, Version=10.3.20103.1013, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.WebUI.UltraWebChart" TagPrefix="igchart" %>
+<%@ Register Assembly="Infragistics2.WebUI.UltraWebChart.v10.3, Version=10.3.20103.1013, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.UltraChart.Resources.Appearance" TagPrefix="igchartprop" %>
+<%@ Register Assembly="Infragistics2.Web.v10.3, Version=10.3.20103.1013, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.Web.UI.LayoutControls" TagPrefix="ig" %>
+<%@ Register Assembly="Infragistics2.WebUI.WebDataInput.v10.3, Version=10.3.20103.1013, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.WebUI.WebDataInput" TagPrefix="igtxt" %>
+<%@ Register Assembly="Infragistics2.WebUI.WebDateChooser.v10.3, Version=10.3.20103.1013, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.WebUI.WebSchedule" TagPrefix="igsch" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
+    <%--<div class="page">
+        <uc1:BreadCrumb ID="bcBreadCrumbs" runat="server" />
+    </div>--%>
+    <div class="pageheader">
+        Retrieval Summary
+    </div>
+    <div style="padding-left: 8px;">
+        <asp:Panel ID="pnlDetail" runat="server" Width="100%">
+            <table width="100%">
+                <tr>
+                    <td valign="top">
+                        <table cellpadding="2" cellspacing="2" border="0" style="text-align: left">
+                            <tr>
+                                <th class="lblEdit">
+                                    Report Date:</th>
+                                <td>
+                                    <igsch:WebDateChooser ID="wdcFromDate" runat="server"  ToolTip="From Date"
+                                        Width="130px">
+                                    </igsch:WebDateChooser>
+                                </td>
+                            </tr>
+                            <%--<tr>
+                                <th class="lblEdit">
+                                    Card Type:</th>
+                                <td>
+                                    <asp:DropDownList ID="ddlCardType" runat="server" Width="130px">
+                                        <asp:ListItem Value="-1" Selected="True">All</asp:ListItem>
+                                        <asp:ListItem Value="1">Visa</asp:ListItem>
+                                        <asp:ListItem Value="2">Mastercard</asp:ListItem>
+                                        <asp:ListItem Value="4">Discover/Novus</asp:ListItem>
+                                    </asp:DropDownList>
+                                </td>
+                            </tr>--%>
+                            <tr>
+                                <th class="lblEdit">
+                                </th>
+                                <td>
+                                    <asp:Button ID="btnSearch" runat="server" Text="Search" OnClick="btnSearch_Click" />&nbsp;
+                                    <asp:Button ID="btnReset" runat="server" Text="Clear" CausesValidation="False" OnClick="btnReset_Click" /></td>
+                            </tr>
+                        </table>
+                    </td>
+                    <td valign="top" style="width: 50%; text-align: left;">
+                        <%-- <fieldset>
+                            <legend>Advanced Options</legend>
+                            <asp:Panel ID="Panel1" runat="server" Height="90px">
+                                <table>
+                                    <tr>
+                                        <th class="lblEdit">
+                                            Last 4 Digit of Card No:</th>
+                                        <td>
+                                            <asp:TextBox ID="tbxLastFour" runat="server" MaxLength="4" Width="125px"></asp:TextBox></td>
+                                    </tr>
+                                </table>
+                            </asp:Panel>
+                        </fieldset>--%>
+                    </td>
+                </tr>
+            </table>
+            <br />
+        </asp:Panel>
+        <br />
+        <asp:Panel runat="server" ID="pnlGraphs">
+            <table>
+                <tr>
+                    <td>
+                        <igchart:UltraChart ID="rptTransCount" runat="server" EmptyChartText="Data Not Available. Please call UltraChart.Data.DataBind() after setting valid Data.DataSource"
+                            Version="10.3" BackgroundImageFileName="" Border-Color="Black" Border-Thickness="1"
+                            Height="180px" Width="245px">
+                            <Data>
+                                <EmptyStyle>
+                                    <LineStyle DrawStyle="Dash"></LineStyle>
+                                </EmptyStyle>
+                            </Data>
+                            <ColorModel AlphaLevel="150" ModelStyle="CustomSkin">
+                                <Skin ApplyRowWise="False">
+                                    <PEs>
+                                        <igchartprop:PaintElement FillGradientStyle="Horizontal" ElementType="Gradient" Fill="108, 162, 36"
+                                            FillStopColor="148, 244, 17" StrokeWidth="0">
+                                        </igchartprop:PaintElement>
+                                        <igchartprop:PaintElement FillGradientStyle="Horizontal" ElementType="Gradient" Fill="7, 108, 176"
+                                            FillStopColor="53, 200, 255" StrokeWidth="0">
+                                        </igchartprop:PaintElement>
+                                        <igchartprop:PaintElement FillGradientStyle="Horizontal" ElementType="Gradient" Fill="230, 190, 2"
+                                            FillStopColor="255, 255, 81" StrokeWidth="0">
+                                        </igchartprop:PaintElement>
+                                        <igchartprop:PaintElement FillGradientStyle="Horizontal" ElementType="Gradient" Fill="215, 0, 5"
+                                            FillStopColor="254, 117, 16" StrokeWidth="0">
+                                        </igchartprop:PaintElement>
+                                        <igchartprop:PaintElement FillGradientStyle="Horizontal" ElementType="Gradient" Fill="252, 122, 10"
+                                            FillStopColor="255, 108, 66" StrokeWidth="0">
+                                        </igchartprop:PaintElement>
+                                    </PEs>
+                                </Skin>
+                            </ColorModel>
+                            <ColumnChart>
+                                <ChartText>
+                                    <igchartprop:ChartTextAppearance ChartTextFont="Arial, 7pt" Column="0" ItemFormatString="&lt;DATA_VALUE:###,#00&gt;"
+                                        Row="-2" Visible="True" VerticalAlign="Far" HorizontalAlign="Center">
+                                    </igchartprop:ChartTextAppearance>
+                                    <igchartprop:ChartTextAppearance ChartTextFont="Arial, 7pt" Column="1" ItemFormatString="&lt;DATA_VALUE:###,#00.00&gt;"
+                                        Row="-2" Visible="True" VerticalAlign="Far" PositionFromRadius="0">
+                                    </igchartprop:ChartTextAppearance>
+                                </ChartText>
+                            </ColumnChart>
+                            <Axis>
+                                <Y LineEndCapStyle="Flat" Visible="True" TickmarkInterval="100" LineThickness="1"
+                                    Extent="45" TickmarkStyle="Smart">
+                                    <Labels ItemFormatString="&lt;DATA_VALUE:###,#00&gt;" VerticalAlign="Center" Font="Verdana, 7pt"
+                                        Orientation="Horizontal" HorizontalAlign="Far">
+                                        <SeriesLabels HorizontalAlign="Center" Orientation="VerticalLeftFacing" VerticalAlign="Center">
+                                        </SeriesLabels>
+                                    </Labels>
+                                    <MajorGridLines AlphaLevel="255" DrawStyle="Dot" Color="Gainsboro" Visible="True"
+                                        Thickness="1"></MajorGridLines>
+                                    <MinorGridLines AlphaLevel="255" DrawStyle="Dot" Color="LightGray" Visible="False"
+                                        Thickness="1"></MinorGridLines>
+                                </Y>
+                                <Y2 Visible="False" TickmarkInterval="0">
+                                    <Labels ItemFormatString="&lt;DATA_VALUE:00&gt;" VerticalAlign="Center" Orientation="Horizontal"
+                                        HorizontalAlign="Near">
+                                        <SeriesLabels HorizontalAlign="Near" Orientation="VerticalLeftFacing" VerticalAlign="Center">
+                                        </SeriesLabels>
+                                    </Labels>
+                                    <MajorGridLines AlphaLevel="255" DrawStyle="Dot" Color="Gainsboro" Visible="True"
+                                        Thickness="1"></MajorGridLines>
+                                    <MinorGridLines AlphaLevel="255" DrawStyle="Dot" Color="LightGray" Visible="False"
+                                        Thickness="1"></MinorGridLines>
+                                </Y2>
+                                <X2 Visible="False" TickmarkInterval="0">
+                                    <Labels ItemFormatString="&lt;ITEM_LABEL&gt;" VerticalAlign="Center" Orientation="VerticalLeftFacing"
+                                        HorizontalAlign="Near">
+                                        <SeriesLabels HorizontalAlign="Near" Orientation="Horizontal" VerticalAlign="Center">
+                                        </SeriesLabels>
+                                    </Labels>
+                                    <MajorGridLines AlphaLevel="255" DrawStyle="Dot" Color="Gainsboro" Visible="True"
+                                        Thickness="1"></MajorGridLines>
+                                    <MinorGridLines AlphaLevel="255" DrawStyle="Dot" Color="LightGray" Visible="False"
+                                        Thickness="1"></MinorGridLines>
+                                </X2>
+                                <Z2 Visible="False" TickmarkInterval="0">
+                                    <Labels ItemFormatString="" VerticalAlign="Center" Orientation="Horizontal" HorizontalAlign="Near">
+                                        <SeriesLabels HorizontalAlign="Near" Orientation="Horizontal" VerticalAlign="Center">
+                                        </SeriesLabels>
+                                    </Labels>
+                                    <MajorGridLines AlphaLevel="255" DrawStyle="Dot" Color="Gainsboro" Visible="True"
+                                        Thickness="1"></MajorGridLines>
+                                    <MinorGridLines AlphaLevel="255" DrawStyle="Dot" Color="LightGray" Visible="False"
+                                        Thickness="1"></MinorGridLines>
+                                </Z2>
+                                <Z Visible="False" TickmarkInterval="0">
+                                    <Labels ItemFormatString="" VerticalAlign="Center" Orientation="Horizontal" HorizontalAlign="Near">
+                                        <SeriesLabels HorizontalAlign="Near" Orientation="VerticalLeftFacing" VerticalAlign="Center">
+                                        </SeriesLabels>
+                                    </Labels>
+                                    <MajorGridLines AlphaLevel="255" DrawStyle="Dot" Color="Gainsboro" Visible="True"
+                                        Thickness="1"></MajorGridLines>
+                                    <MinorGridLines AlphaLevel="255" DrawStyle="Dot" Color="LightGray" Visible="False"
+                                        Thickness="1"></MinorGridLines>
+                                </Z>
+                                <X LineEndCapStyle="Flat" Visible="True" TickmarkInterval="0" LineThickness="1" Extent="25">
+                                    <MajorGridLines AlphaLevel="255" DrawStyle="Dot" Color="Gainsboro" Visible="True"
+                                        Thickness="1"></MajorGridLines>
+                                    <MinorGridLines AlphaLevel="255" DrawStyle="Dot" Color="LightGray" Visible="False"
+                                        Thickness="1"></MinorGridLines>
+                                    <Labels HorizontalAlign="Near" ItemFormatString="" Orientation="Horizontal" VerticalAlign="Center">
+                                        <SeriesLabels HorizontalAlign="Center" Orientation="Horizontal" VerticalAlign="Center">
+                                        </SeriesLabels>
+                                    </Labels>
+                                </X>
+                                <PE ElementType="None" Fill="Cornsilk" />
+                            </Axis>
+                            <TitleBottom Text="CardType" Extent="33" VerticalAlign="near" HorizontalAlign="center">
+                            </TitleBottom>
+                            <DeploymentScenario ImageURL="../../ChartImages/Chart_#SEQNUM(100).png" FilePath="..\..\ChartImages">
+                            </DeploymentScenario>
+                            <Tooltips Font-Bold="False" Font-Italic="False" Font-Overline="False" Font-Strikeout="False"
+                                Font-Underline="False"></Tooltips>
+                            <Legend SpanPercentage="10" Visible="True" Location="Bottom">
+                                <Margins Bottom="0" Right="740" Left="0" Top="0" />
+                            </Legend>
+                        </igchart:UltraChart>
+                    </td>
+                    <td>
+                        <igchart:UltraChart ID="rptTransAmount" runat="server" EmptyChartText="Data Not Available. Please call UltraChart.Data.DataBind() after setting valid Data.DataSource"
+                            Version="10.3" BackgroundImageFileName="" Border-Color="Black"  Border-Thickness="1"
+                            Height="180px" Width="245px">
+                            <Data>
+                                <EmptyStyle>
+                                    <LineStyle DrawStyle="Dash"></LineStyle>
+                                </EmptyStyle>
+                            </Data>
+                            <ColorModel AlphaLevel="150" ModelStyle="CustomSkin">
+                                <Skin ApplyRowWise="False">
+                                    <PEs>
+                                        <igchartprop:PaintElement FillGradientStyle="Horizontal" ElementType="Gradient" Fill="108, 162, 36"
+                                            FillStopColor="148, 244, 17" StrokeWidth="0">
+                                        </igchartprop:PaintElement>
+                                        <igchartprop:PaintElement FillGradientStyle="Horizontal" ElementType="Gradient" Fill="7, 108, 176"
+                                            FillStopColor="53, 200, 255" StrokeWidth="0">
+                                        </igchartprop:PaintElement>
+                                        <igchartprop:PaintElement FillGradientStyle="Horizontal" ElementType="Gradient" Fill="230, 190, 2"
+                                            FillStopColor="255, 255, 81" StrokeWidth="0">
+                                        </igchartprop:PaintElement>
+                                        <igchartprop:PaintElement FillGradientStyle="Horizontal" ElementType="Gradient" Fill="215, 0, 5"
+                                            FillStopColor="254, 117, 16" StrokeWidth="0">
+                                        </igchartprop:PaintElement>
+                                        <igchartprop:PaintElement FillGradientStyle="Horizontal" ElementType="Gradient" Fill="252, 122, 10"
+                                            FillStopColor="255, 108, 66" StrokeWidth="0">
+                                        </igchartprop:PaintElement>
+                                    </PEs>
+                                </Skin>
+                            </ColorModel>
+                            <ColumnChart>
+                                <ChartText>
+                                    <igchartprop:ChartTextAppearance ChartTextFont="Arial, 7pt" Column="0" ItemFormatString="&lt;DATA_VALUE:###,#00&gt;"
+                                        Row="-2" Visible="True" VerticalAlign="Far" HorizontalAlign="Center">
+                                    </igchartprop:ChartTextAppearance>
+                                    <igchartprop:ChartTextAppearance ChartTextFont="Arial, 7pt" Column="1" ItemFormatString="&lt;DATA_VALUE:###,#00.00&gt;"
+                                        Row="-2" Visible="True" VerticalAlign="Far" PositionFromRadius="0">
+                                    </igchartprop:ChartTextAppearance>
+                                </ChartText>
+                            </ColumnChart>
+                            <Axis>
+                                <Y LineEndCapStyle="Flat" Visible="True" TickmarkInterval="100" LineThickness="1"
+                                    Extent="45" TickmarkStyle="Smart">
+                                    <Labels ItemFormatString="&lt;DATA_VALUE:###,#00.##&gt;" VerticalAlign="Center" Font="Verdana, 7pt"
+                                        Orientation="Horizontal" HorizontalAlign="Far">
+                                        <SeriesLabels HorizontalAlign="Center" Orientation="VerticalLeftFacing" VerticalAlign="Center">
+                                        </SeriesLabels>
+                                    </Labels>
+                                    <MajorGridLines AlphaLevel="255" DrawStyle="Dot" Color="Gainsboro" Visible="True"
+                                        Thickness="1"></MajorGridLines>
+                                    <MinorGridLines AlphaLevel="255" DrawStyle="Dot" Color="LightGray" Visible="False"
+                                        Thickness="1"></MinorGridLines>
+                                </Y>
+                                <Y2 Visible="False" TickmarkInterval="0">
+                                    <Labels ItemFormatString="&lt;DATA_VALUE:00.##&gt;" VerticalAlign="Center" Orientation="Horizontal"
+                                        HorizontalAlign="Near">
+                                        <SeriesLabels HorizontalAlign="Near" Orientation="VerticalLeftFacing" VerticalAlign="Center">
+                                        </SeriesLabels>
+                                    </Labels>
+                                    <MajorGridLines AlphaLevel="255" DrawStyle="Dot" Color="Gainsboro" Visible="True"
+                                        Thickness="1"></MajorGridLines>
+                                    <MinorGridLines AlphaLevel="255" DrawStyle="Dot" Color="LightGray" Visible="False"
+                                        Thickness="1"></MinorGridLines>
+                                </Y2>
+                                <X2 Visible="False" TickmarkInterval="0">
+                                    <Labels ItemFormatString="&lt;ITEM_LABEL&gt;" VerticalAlign="Center" Orientation="VerticalLeftFacing"
+                                        HorizontalAlign="Near">
+                                        <SeriesLabels HorizontalAlign="Near" Orientation="Horizontal" VerticalAlign="Center">
+                                        </SeriesLabels>
+                                    </Labels>
+                                    <MajorGridLines AlphaLevel="255" DrawStyle="Dot" Color="Gainsboro" Visible="True"
+                                        Thickness="1"></MajorGridLines>
+                                    <MinorGridLines AlphaLevel="255" DrawStyle="Dot" Color="LightGray" Visible="False"
+                                        Thickness="1"></MinorGridLines>
+                                </X2>
+                                <Z2 Visible="False" TickmarkInterval="0">
+                                    <Labels ItemFormatString="" VerticalAlign="Center" Orientation="Horizontal" HorizontalAlign="Near">
+                                        <SeriesLabels HorizontalAlign="Near" Orientation="Horizontal" VerticalAlign="Center">
+                                        </SeriesLabels>
+                                    </Labels>
+                                    <MajorGridLines AlphaLevel="255" DrawStyle="Dot" Color="Gainsboro" Visible="True"
+                                        Thickness="1"></MajorGridLines>
+                                    <MinorGridLines AlphaLevel="255" DrawStyle="Dot" Color="LightGray" Visible="False"
+                                        Thickness="1"></MinorGridLines>
+                                </Z2>
+                                <Z Visible="False" TickmarkInterval="0">
+                                    <Labels ItemFormatString="" VerticalAlign="Center" Orientation="Horizontal" HorizontalAlign="Near">
+                                        <SeriesLabels HorizontalAlign="Near" Orientation="VerticalLeftFacing" VerticalAlign="Center">
+                                        </SeriesLabels>
+                                    </Labels>
+                                    <MajorGridLines AlphaLevel="255" DrawStyle="Dot" Color="Gainsboro" Visible="True"
+                                        Thickness="1"></MajorGridLines>
+                                    <MinorGridLines AlphaLevel="255" DrawStyle="Dot" Color="LightGray" Visible="False"
+                                        Thickness="1"></MinorGridLines>
+                                </Z>
+                                <X LineEndCapStyle="Flat" Visible="True" TickmarkInterval="0" LineThickness="1" Extent="25">
+                                    <MajorGridLines AlphaLevel="255" DrawStyle="Dot" Color="Gainsboro" Visible="True"
+                                        Thickness="1"></MajorGridLines>
+                                    <MinorGridLines AlphaLevel="255" DrawStyle="Dot" Color="LightGray" Visible="False"
+                                        Thickness="1"></MinorGridLines>
+                                    <Labels HorizontalAlign="Near" ItemFormatString="" Orientation="Horizontal" VerticalAlign="Center">
+                                        <SeriesLabels HorizontalAlign="Center" Orientation="Horizontal" VerticalAlign="Center">
+                                        </SeriesLabels>
+                                    </Labels>
+                                </X>
+                                <PE ElementType="None" Fill="Cornsilk" />
+                            </Axis>
+                            <TitleBottom Text="CardType" Extent="33" VerticalAlign="near" HorizontalAlign="center">
+                            </TitleBottom>
+                            <DeploymentScenario ImageURL="../../ChartImages/Chart_#SEQNUM(100).png" FilePath="..\..\ChartImages">
+                            </DeploymentScenario>
+                            <Tooltips Font-Bold="False" Font-Italic="False" Font-Overline="False" Font-Strikeout="False"
+                                Font-Underline="False"></Tooltips>
+                            <Legend SpanPercentage="10" Visible="True" Location="Bottom">
+                                <Margins Bottom="0" Right="740" Left="0" Top="0" />
+                            </Legend>
+                        </igchart:UltraChart>
+                    </td>
+                </tr>
+            </table>
+        </asp:Panel>
+        <br />
+        <asp:Panel ID="pnlRetrievalDay" runat="server" Visible="False">
+            <fieldset>
+                <legend>Retrieval Summary</legend>
+                <table width="100%">
+                    <tr>
+                        <td class="lblRight">
+                            <asp:Label ID="lblRecordCount" runat="server" Text="Total Records Found: "></asp:Label></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <asp:GridView ID="grdCCRetrievalDetail" runat="server" AutoGenerateColumns="false"
+                                AllowPaging="true" AllowSorting="true" OnSorting="grdCCRetrievalDetail_Sorting"
+                                OnRowCommand="grdCCRetrievalDetail_RowCommand" ShowFooter="True" CssClass="mGrid"
+                                Font-Names="Verdana" Font-Size="x-small" CellPadding="3" OnRowDataBound="grdCCRetrievalDetail_RowDataBound"
+                                OnPageIndexChanging="grdCCRetrievalDetail_PageIndexChanging">
+                                <FooterStyle CssClass="footer" />
+                                <PagerStyle CssClass="pgr" />
+                                <AlternatingRowStyle CssClass="alt" />
+                                <PagerSettings Mode="NumericFirstLast" FirstPageText="&#171;" LastPageText="&#187;" />
+                                <Columns>
+                                    <asp:BoundField DataField="CardType" HtmlEncode="False" HeaderText="Payment Type"
+                                        SortExpression="CardType" />
+                                    <asp:BoundField DataField="RetCount" HtmlEncode="False" HeaderText="Retrieval Cnt"
+                                        SortExpression="RetCount" />
+                                    <asp:BoundField DataField="RetAmount" HtmlEncode="False" HeaderText="Retreival Amt"
+                                        SortExpression="RetAmount" />
+                                    <asp:BoundField DataField="TransCount" HeaderText="Trans Cnt" SortExpression="TransCount" />
+                                    <asp:BoundField DataField="TransVolume" HeaderText="Trans Amount" SortExpression="TransVolume" />
+                                    <asp:BoundField DataField="RetrievalRatio" HeaderText="Retrieval Ratio" SortExpression="RetrievalRatio" />
+                                    <asp:BoundField DataField="% of Sales Amount" HeaderText="% of Retrieval Amount"
+                                        SortExpression="% of Sales Amount" />
+                                </Columns>
+                            </asp:GridView>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="bucketfooter">
+                                <table width="100%">
+                                    <tr>
+                                        <td align="left" style="width: 33%;">
+                                            <asp:LinkButton ID="btnExpExcelRetrievalsDay" runat="server" OnClick="btnExpExcelRetrievalsDay_Click">
+                                                <span style="height: 25px; vertical-align: middle;">
+                                                    <asp:Image ID="Image2" runat="server" SkinID="SaveExcel" /></span><span style="margin-left: 5px;">Save
+                                                        Excel</span></asp:LinkButton>&nbsp;&nbsp;
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </fieldset>
+            <fieldset>
+                <legend>Retrievals by Reason Code</legend>
+                <table width="100%">
+                    <tr>
+                        <td class="lblRight">
+                            <asp:Label ID="Label6" runat="server" Text="Total Records Found: "></asp:Label></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <asp:GridView ID="GridView1" runat="server" AutoGenerateColumns="false" ShowFooter="True"
+                                CssClass="mGrid" Font-Names="Verdana" Font-Size="x-small" CellPadding="3" OnRowDataBound="grdCCRetrievalDetail_RowDataBound">
+                                <FooterStyle CssClass="footer" />
+                                <PagerStyle CssClass="pgr" />
+                                <AlternatingRowStyle CssClass="alt" />
+                                <PagerSettings Mode="NumericFirstLast" FirstPageText="&#171;" LastPageText="&#187;" />
+                                <Columns>
+                                    <asp:BoundField DataField="ReasonID" HtmlEncode="False" HeaderText="ReasonID" SortExpression="ReasonID" />
+                                    <asp:BoundField DataField="RetCount" HtmlEncode="False" HeaderText="Retrieval Cnt"
+                                        SortExpression="RetCount" />
+                                    <asp:BoundField DataField="RetAmount" HtmlEncode="False" HeaderText="Retreival Amt"
+                                        SortExpression="RetAmount" />
+                                    <asp:BoundField DataField="RetrievalRatio" HeaderText="Retrieval Ratio" SortExpression="RetrievalRatio" />
+                                    <asp:BoundField DataField="% of Sales Amount" HeaderText="% of Retrieval Amount"
+                                        SortExpression="% of Sales Amount" />
+                                </Columns>
+                            </asp:GridView>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="bucketfooter">
+                                <table width="100%">
+                                    <tr>
+                                        <td align="left" style="width: 33%;">
+                                            <asp:LinkButton ID="LinkButton6" runat="server" OnClick="btnExpExcelRetrievalsDay_Click">
+                                                <span style="height: 25px; vertical-align: middle;">
+                                                    <asp:Image ID="Image7" runat="server" SkinID="SaveExcel" /></span><span style="margin-left: 5px;">Save
+                                                        Excel</span></asp:LinkButton>&nbsp;&nbsp;
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </fieldset>
+            <fieldset>
+                <legend>Visa Retrievals by Reason Code</legend>
+                <table width="100%">
+                    <tr>
+                        <td class="lblRight">
+                            <asp:Label ID="Label1" runat="server" Text="Total Records Found: "></asp:Label></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <asp:GridView ID="GridView2" runat="server" AutoGenerateColumns="false" AllowPaging="true"
+                                AllowSorting="true" OnSorting="grdCCRetrievalDetail_Sorting" OnRowCommand="grdCCRetrievalDetail_RowCommand"
+                                ShowFooter="True" CssClass="mGrid" Font-Names="Verdana" Font-Size="x-small" CellPadding="3"
+                                OnRowDataBound="grdCCRetrievalDetail_RowDataBound" OnPageIndexChanging="grdCCRetrievalDetail_PageIndexChanging">
+                                <FooterStyle CssClass="footer" />
+                                <PagerStyle CssClass="pgr" />
+                                <AlternatingRowStyle CssClass="alt" />
+                                <PagerSettings Mode="NumericFirstLast" FirstPageText="&#171;" LastPageText="&#187;" />
+                                <Columns>
+                                    <asp:BoundField DataField="ReasonID" HtmlEncode="False" HeaderText="ReasonID" SortExpression="ReasonID" />
+                                    <asp:BoundField DataField="RetCount" HtmlEncode="False" HeaderText="Retrieval Cnt"
+                                        SortExpression="RetCount" />
+                                    <asp:BoundField DataField="RetAmount" HtmlEncode="False" HeaderText="Retreival Amt"
+                                        SortExpression="RetAmount" />
+                                    <asp:BoundField DataField="RetrievalRatio" HeaderText="Retrieval Ratio" SortExpression="RetrievalRatio" />
+                                    <asp:BoundField DataField="% of Sales Amount" HeaderText="% of Retrieval Amount"
+                                        SortExpression="% of Sales Amount" />
+                                </Columns>
+                            </asp:GridView>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="bucketfooter">
+                                <table width="100%">
+                                    <tr>
+                                        <td align="left" style="width: 33%;">
+                                            <asp:LinkButton ID="LinkButton1" runat="server" OnClick="btnExpExcelRetrievalsDay_Click">
+                                                <span style="height: 25px; vertical-align: middle;">
+                                                    <asp:Image ID="Image1" runat="server" SkinID="SaveExcel" /></span><span style="margin-left: 5px;">Save
+                                                        Excel</span></asp:LinkButton>&nbsp;&nbsp;
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </fieldset>
+            <fieldset>
+                <legend>MasterCard Retrievals by Reason Code</legend>
+                <table width="100%">
+                    <tr>
+                        <td class="lblRight">
+                            <asp:Label ID="Label2" runat="server" Text="Total Records Found: "></asp:Label></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <asp:GridView ID="GridView3" runat="server" AutoGenerateColumns="false" AllowPaging="true"
+                                AllowSorting="true" OnSorting="grdCCRetrievalDetail_Sorting" OnRowCommand="grdCCRetrievalDetail_RowCommand"
+                                ShowFooter="True" CssClass="mGrid" Font-Names="Verdana" Font-Size="x-small" CellPadding="3"
+                                OnRowDataBound="grdCCRetrievalDetail_RowDataBound" OnPageIndexChanging="grdCCRetrievalDetail_PageIndexChanging">
+                                <FooterStyle CssClass="footer" />
+                                <PagerStyle CssClass="pgr" />
+                                <AlternatingRowStyle CssClass="alt" />
+                                <PagerSettings Mode="NumericFirstLast" FirstPageText="&#171;" LastPageText="&#187;" />
+                                <Columns>
+                                    <asp:BoundField DataField="ReasonID" HtmlEncode="False" HeaderText="ReasonID" SortExpression="ReasonID" />
+                                    <asp:BoundField DataField="RetCount" HtmlEncode="False" HeaderText="Retrieval Cnt"
+                                        SortExpression="RetCount" />
+                                    <asp:BoundField DataField="RetAmount" HtmlEncode="False" HeaderText="Retreival Amt"
+                                        SortExpression="RetAmount" />
+                                    <asp:BoundField DataField="RetrievalRatio" HeaderText="Retrieval Ratio" SortExpression="RetrievalRatio" />
+                                    <asp:BoundField DataField="% of Sales Amount" HeaderText="% of Retrieval Amount"
+                                        SortExpression="% of Sales Amount" />
+                                </Columns>
+                            </asp:GridView>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="bucketfooter">
+                                <table width="100%">
+                                    <tr>
+                                        <td align="left" style="width: 33%;">
+                                            <asp:LinkButton ID="LinkButton2" runat="server" OnClick="btnExpExcelRetrievalsDay_Click">
+                                                <span style="height: 25px; vertical-align: middle;">
+                                                    <asp:Image ID="Image3" runat="server" SkinID="SaveExcel" /></span><span style="margin-left: 5px;">Save
+                                                        Excel</span></asp:LinkButton>&nbsp;&nbsp;
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </fieldset>
+            <fieldset>
+                <legend>Amex Retrievals by Reason Code</legend>
+                <table width="100%">
+                    <tr>
+                        <td class="lblRight">
+                            <asp:Label ID="Label3" runat="server" Text="Total Records Found: "></asp:Label></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <asp:GridView ID="GridView4" runat="server" AutoGenerateColumns="false" AllowPaging="true"
+                                AllowSorting="true" OnSorting="grdCCRetrievalDetail_Sorting" OnRowCommand="grdCCRetrievalDetail_RowCommand"
+                                ShowFooter="True" CssClass="mGrid" Font-Names="Verdana" Font-Size="x-small" CellPadding="3"
+                                OnRowDataBound="grdCCRetrievalDetail_RowDataBound" OnPageIndexChanging="grdCCRetrievalDetail_PageIndexChanging">
+                                <FooterStyle CssClass="footer" />
+                                <PagerStyle CssClass="pgr" />
+                                <AlternatingRowStyle CssClass="alt" />
+                                <PagerSettings Mode="NumericFirstLast" FirstPageText="&#171;" LastPageText="&#187;" />
+                                <Columns>
+                                    <asp:BoundField DataField="ReasonID" HtmlEncode="False" HeaderText="ReasonID" SortExpression="ReasonID" />
+                                    <asp:BoundField DataField="RetCount" HtmlEncode="False" HeaderText="Retrieval Cnt"
+                                        SortExpression="RetCount" />
+                                    <asp:BoundField DataField="RetAmount" HtmlEncode="False" HeaderText="Retreival Amt"
+                                        SortExpression="RetAmount" />
+                                    <asp:BoundField DataField="RetrievalRatio" HeaderText="Retrieval Ratio" SortExpression="RetrievalRatio" />
+                                    <asp:BoundField DataField="% of Sales Amount" HeaderText="% of Retrieval Amount"
+                                        SortExpression="% of Sales Amount" />
+                                </Columns>
+                            </asp:GridView>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="bucketfooter">
+                                <table width="100%">
+                                    <tr>
+                                        <td align="left" style="width: 33%;">
+                                            <asp:LinkButton ID="LinkButton3" runat="server" OnClick="btnExpExcelRetrievalsDay_Click">
+                                                <span style="height: 25px; vertical-align: middle;">
+                                                    <asp:Image ID="Image4" runat="server" SkinID="SaveExcel" /></span><span style="margin-left: 5px;">Save
+                                                        Excel</span></asp:LinkButton>&nbsp;&nbsp;
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </fieldset>
+            <fieldset>
+                <legend>Discover Retrievals by Reason Code</legend>
+                <table width="100%">
+                    <tr>
+                        <td class="lblRight">
+                            <asp:Label ID="Label4" runat="server" Text="Total Records Found: "></asp:Label></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <asp:GridView ID="GridView5" runat="server" AutoGenerateColumns="false" AllowPaging="true"
+                                AllowSorting="true" OnSorting="grdCCRetrievalDetail_Sorting" OnRowCommand="grdCCRetrievalDetail_RowCommand"
+                                ShowFooter="True" CssClass="mGrid" Font-Names="Verdana" Font-Size="x-small" CellPadding="3"
+                                OnRowDataBound="grdCCRetrievalDetail_RowDataBound" OnPageIndexChanging="grdCCRetrievalDetail_PageIndexChanging">
+                                <FooterStyle CssClass="footer" />
+                                <PagerStyle CssClass="pgr" />
+                                <AlternatingRowStyle CssClass="alt" />
+                                <PagerSettings Mode="NumericFirstLast" FirstPageText="&#171;" LastPageText="&#187;" />
+                                <Columns>
+                                    <asp:BoundField DataField="ReasonID" HtmlEncode="False" HeaderText="ReasonID" SortExpression="ReasonID" />
+                                    <asp:BoundField DataField="RetCount" HtmlEncode="False" HeaderText="Retrieval Cnt"
+                                        SortExpression="RetCount" />
+                                    <asp:BoundField DataField="RetAmount" HtmlEncode="False" HeaderText="Retreival Amt"
+                                        SortExpression="RetAmount" />
+                                    <asp:BoundField DataField="RetrievalRatio" HeaderText="Retrieval Ratio" SortExpression="RetrievalRatio" />
+                                    <asp:BoundField DataField="% of Sales Amount" HeaderText="% of Retrieval Amount"
+                                        SortExpression="% of Sales Amount" />
+                                </Columns>
+                            </asp:GridView>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="bucketfooter">
+                                <table width="100%">
+                                    <tr>
+                                        <td align="left" style="width: 33%;">
+                                            <asp:LinkButton ID="LinkButton4" runat="server" OnClick="btnExpExcelRetrievalsDay_Click">
+                                                <span style="height: 25px; vertical-align: middle;">
+                                                    <asp:Image ID="Image5" runat="server" SkinID="SaveExcel" /></span><span style="margin-left: 5px;">Save
+                                                        Excel</span></asp:LinkButton>&nbsp;&nbsp;
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </fieldset>
+            <fieldset>
+                <legend>Retrievals by Transaction Amount</legend>
+                <table width="100%">
+                    <tr>
+                        <td class="lblRight">
+                            <asp:Label ID="Label5" runat="server" Text="Total Records Found: "></asp:Label></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <asp:GridView ID="GridView6" runat="server" AutoGenerateColumns="false" AllowPaging="true"
+                                AllowSorting="true" OnSorting="grdCCRetrievalDetail_Sorting" OnRowCommand="grdCCRetrievalDetail_RowCommand"
+                                ShowFooter="True" CssClass="mGrid" Font-Names="Verdana" Font-Size="x-small" CellPadding="3"
+                                OnRowDataBound="grdCCRetrievalDetail_RowDataBound" OnPageIndexChanging="grdCCRetrievalDetail_PageIndexChanging">
+                                <FooterStyle CssClass="footer" />
+                                <PagerStyle CssClass="pgr" />
+                                <AlternatingRowStyle CssClass="alt" />
+                                <PagerSettings Mode="NumericFirstLast" FirstPageText="&#171;" LastPageText="&#187;" />
+                                <Columns>
+                                    <asp:BoundField DataField="RetAmount" HeaderText="Amount" SortExpression="RetAmount" />
+                                    <asp:BoundField DataField="VisaCount" HeaderText="Visa" SortExpression="VisaCount" />
+                                    <asp:BoundField DataField="MCCount" HtmlEncode="False" HeaderText="MC" SortExpression="MCCount" />
+                                    <asp:BoundField DataField="AmexCount" HeaderText="Amex" SortExpression="AmexCount" />
+                                    <asp:BoundField DataField="DiscoverCount" HeaderText="Discover" SortExpression="DiscoverCount" />
+                                    <asp:BoundField DataField="BankCardCount" HeaderText="V/MC (B)" SortExpression="BankCardCount" />
+                                    <asp:BoundField HeaderText="Total" />
+                                    <asp:BoundField DataField="VisaAmount" HeaderText="Visa" SortExpression="VisaAmount" />
+                                    <asp:BoundField DataField="MCAmount" HtmlEncode="False" HeaderText="MC" SortExpression="MCAmount" />
+                                    <asp:BoundField DataField="AmexAmount" HeaderText="Amex" SortExpression="AmexAmount" />
+                                    <asp:BoundField DataField="DiscoverAmount" HeaderText="Discover" SortExpression="DiscoverAmount" />
+                                    <asp:BoundField DataField="BankCardAmount" HeaderText="V/MC (B)" SortExpression="BankCardAmount" />
+                                    <asp:BoundField HeaderText="Total" />
+                                    <asp:BoundField DataField="VisaPercent" HeaderText="Visa" SortExpression="VisaPercent" />
+                                    <asp:BoundField DataField="MCPercent" HeaderText="MC" SortExpression="MCPercent" />
+                                    <asp:BoundField DataField="AmexPercent" HeaderText="Amex" SortExpression="AmexPercent" />
+                                    <asp:BoundField DataField="DiscoverPercent" HeaderText="Discover" SortExpression="DiscoverPercent" />
+                                    <asp:BoundField DataField="BankCardPercent" HeaderText="V/MC (B)" SortExpression="BankCardPercent" />
+                                    <asp:BoundField HeaderText="Total" />
+                                </Columns>
+                            </asp:GridView>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="bucketfooter">
+                                <table width="100%">
+                                    <tr>
+                                        <td align="left" style="width: 33%;">
+                                            <asp:LinkButton ID="LinkButton5" runat="server" OnClick="btnExpExcelRetrievalsDay_Click">
+                                                <span style="height: 25px; vertical-align: middle;">
+                                                    <asp:Image ID="Image6" runat="server" SkinID="SaveExcel" /></span><span style="margin-left: 5px;">Save
+                                                        Excel</span></asp:LinkButton>&nbsp;&nbsp;
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </fieldset>
+        </asp:Panel>
+        <asp:Panel ID="pnlNoRecords" runat="server" Height="" Width="" Visible="false">
+            No Records Found...
+        </asp:Panel>
+    </div>
+</asp:Content>

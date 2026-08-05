@@ -1,0 +1,356 @@
+﻿<%@ Page Language="C#" MasterPageFile="~/MasterPage.master" EnableEventValidation="false"
+    AutoEventWireup="true" CodeFile="frmAddUser.aspx.cs" Inherits="frmAddUser" Title="Add Users" %>
+
+<%@ Register Assembly="Infragistics2.WebUI.UltraWebGrid.v10.3, Version=10.3.20103.1013, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.WebUI.UltraWebGrid" TagPrefix="igtbl" %>
+<%@ Register Assembly="Infragistics2.WebUI.UltraWebNavigator.v10.3, Version=10.3.20103.1013, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb" Namespace="Infragistics.WebUI.UltraWebNavigator" TagPrefix="ignav" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
+    <div class="page">
+    </div>
+    <div class="pageheader">
+        Users
+    </div>
+    <asp:Label ID="lblError" SkinID="ErrorLabel" runat="server" Text=""></asp:Label>
+    <div id="wrapper">
+        <div style="width: 40%; float: left; vertical-align: top;">
+            <fieldset style="height: 546px;">
+                <legend>User List</legend>
+                <ignav:UltraWebTree ID="uwtUsers" runat="server" OnNodeSelectionChanged="uwtUsers_NodeSelectionChanged"
+                    DefaultImage="" HiliteClass="" HoverClass="" Indentation="20">
+                </ignav:UltraWebTree>
+            </fieldset>
+        </div>
+        <div style="width: 60%; float: right; vertical-align: top;">
+            <fieldset>
+                <legend>User Information</legend>
+                <asp:Panel ID="pnlDetail" runat="server" Height="" Width="">
+                    <table cellspacing="5">
+                        <tbody>
+                            <tr>
+                                <td class="lblEditRight">
+                                    Parent User:</td>
+                                <td>
+                                    <asp:Label ID="ParentUserFullName" runat="server"></asp:Label>
+                                    <asp:Label ID="ParentUID" runat="server" Visible="False"></asp:Label></td>
+                                <td>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="lblEditRight">
+                                    Active:</td>
+                                <td>
+                                    <asp:CheckBox ID="HasDBAccess" runat="server" /></td>
+                                <td>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="lblEditRight">
+                                    User Name:</td>
+                                <td>
+                                    <asp:TextBox ID="UserName" runat="server" Width="250px"></asp:TextBox></td>
+                                <td>
+                                    <asp:Image ID="Image1" runat="server" SkinID="Required" /></td>
+                            </tr>
+                            <tr>
+                                <td class="lblEditRight" colspan="2">
+                                    <asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server" ControlToValidate="Password"
+                                        Display="Dynamic" ErrorMessage="Password must be 8 characters long, contains letters and numbers, and at least 1 uppercase letter."
+                                        ValidationExpression="^(?=.{8,})(?=.*[a-z])(?=.*[A-Z])(?!.*\s).*$"></asp:RegularExpressionValidator></td>
+                                <td class="lblEditRight" colspan="1">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="lblEditRight">
+                                    Password:</td>
+                                <td>
+                                    <asp:TextBox ID="Password" runat="server" Width="250px"></asp:TextBox></td>
+                                <td>
+                                    <asp:Image ID="Image2" runat="server" SkinID="Required" /></td>
+                            </tr>
+                            <tr>
+                                <td class="lblEditRight">
+                                    First Name:</td>
+                                <td>
+                                    <asp:TextBox ID="FirstName" runat="server" Width="250px"></asp:TextBox></td>
+                                <td>
+                                    <asp:Image ID="Image3" runat="server" SkinID="Required" /></td>
+                            </tr>
+                            <tr>
+                                <td class="lblEditRight">
+                                    Last Name:</td>
+                                <td>
+                                    <asp:TextBox ID="LastName" runat="server" Width="250px"></asp:TextBox></td>
+                                <td>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="lblEditRight" colspan="2">
+                                    <asp:RegularExpressionValidator ID="RegularExpressionValidator3" runat="server" ControlToValidate="Email"
+                                        Display="Dynamic" ErrorMessage="Please enter a valid email address" ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*"></asp:RegularExpressionValidator></td>
+                                <td class="lblEditRight" colspan="1">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="lblEditRight">
+                                    Email:</td>
+                                <td>
+                                    <asp:TextBox ID="Email" runat="server" Width="250px"></asp:TextBox></td>
+                                <td>
+                                    <asp:Image ID="Image4" runat="server" SkinID="Required" /></td>
+                            </tr>
+                            <tr>
+                                <td class="lblEditRight">
+                                </td>
+                                <td>
+                                    <asp:TextBox ID="HookTableKeyUID" runat="server" Visible="False"></asp:TextBox>
+                                    <asp:TextBox ID="HookTableUID" runat="server" Visible="False"></asp:TextBox></td>
+                                <td>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </asp:Panel>
+            </fieldset>
+            <br />
+            <fieldset>
+                <legend>User Permissions</legend>
+                <div class="buckethdrright" align="right">
+                    <asp:Label ID="lblRecordCount" runat="server" Text=""></asp:Label>&nbsp;</div>
+                <igtbl:UltraWebGrid ID="grdObjects" runat="server" Height="250px" OnInitializeLayout="grd_InitializeLayout"
+                    Width="100%">
+                    <Bands>
+                        <igtbl:UltraGridBand>
+                            <AddNewRow View="NotSet" Visible="NotSet">
+                            </AddNewRow>
+                            <Columns>
+                                <igtbl:UltraGridColumn AllowUpdate="No" BaseColumnName="UserRoleObjectUID" Hidden="True"
+                                    Key="UserRoleObjectUID">
+                                    <Header Caption="UserRoleObjectUID">
+                                    </Header>
+                                </igtbl:UltraGridColumn>
+                                <igtbl:UltraGridColumn AllowUpdate="No" BaseColumnName="UserUID" Hidden="True" Key="UserUID">
+                                    <Header Caption="UserUID">
+                                        <RowLayoutColumnInfo OriginX="1" />
+                                    </Header>
+                                    <Footer>
+                                        <RowLayoutColumnInfo OriginX="1" />
+                                    </Footer>
+                                </igtbl:UltraGridColumn>
+                                <igtbl:UltraGridColumn AllowUpdate="No" BaseColumnName="ObjectUID" Hidden="True"
+                                    Key="ObjectUID">
+                                    <Header Caption="ObjectUID">
+                                        <RowLayoutColumnInfo OriginX="2" />
+                                    </Header>
+                                    <Footer>
+                                        <RowLayoutColumnInfo OriginX="2" />
+                                    </Footer>
+                                </igtbl:UltraGridColumn>
+                                <igtbl:UltraGridColumn AllowUpdate="No" BaseColumnName="RoleUID" Hidden="True" Key="RoleUID">
+                                    <Header Caption="RoleUID">
+                                        <RowLayoutColumnInfo OriginX="3" />
+                                    </Header>
+                                    <Footer>
+                                        <RowLayoutColumnInfo OriginX="3" />
+                                    </Footer>
+                                </igtbl:UltraGridColumn>
+                                <igtbl:UltraGridColumn AllowUpdate="No" BaseColumnName="FormUID" Hidden="True" Key="FormUID">
+                                    <Header Caption="FormUID">
+                                        <RowLayoutColumnInfo OriginX="4" />
+                                    </Header>
+                                    <Footer>
+                                        <RowLayoutColumnInfo OriginX="4" />
+                                    </Footer>
+                                </igtbl:UltraGridColumn>
+                                <igtbl:UltraGridColumn AllowUpdate="No" BaseColumnName="ParentUID" Hidden="True"
+                                    Key="ParentUID">
+                                    <Header Caption="ParentUID">
+                                        <RowLayoutColumnInfo OriginX="5" />
+                                    </Header>
+                                    <Footer>
+                                        <RowLayoutColumnInfo OriginX="5" />
+                                    </Footer>
+                                </igtbl:UltraGridColumn>
+                                <igtbl:UltraGridColumn AllowUpdate="No" BaseColumnName="FormID" Hidden="True" Key="FormID">
+                                    <Header Caption="Form ID">
+                                        <RowLayoutColumnInfo OriginX="6" />
+                                    </Header>
+                                    <Footer>
+                                        <RowLayoutColumnInfo OriginX="6" />
+                                    </Footer>
+                                </igtbl:UltraGridColumn>
+                                <igtbl:UltraGridColumn AllowUpdate="No" BaseColumnName="ID" Hidden="True" Key="ID"
+                                    Width="150px">
+                                    <Header Caption="Control ID">
+                                        <RowLayoutColumnInfo OriginX="7" />
+                                    </Header>
+                                    <Footer>
+                                        <RowLayoutColumnInfo OriginX="7" />
+                                    </Footer>
+                                </igtbl:UltraGridColumn>
+                                <igtbl:UltraGridColumn AllowUpdate="No" BaseColumnName="PortalName" Key="PortalName"
+                                    Hidden="True" Width="75px">
+                                    <Header Caption="Portal">
+                                        <RowLayoutColumnInfo OriginX="8" />
+                                    </Header>
+                                    <Footer>
+                                        <RowLayoutColumnInfo OriginX="8" />
+                                    </Footer>
+                                </igtbl:UltraGridColumn>
+                                <igtbl:UltraGridColumn AllowUpdate="No" BaseColumnName="RoleName" Key="RoleName"
+                                    Hidden="True" Width="75px">
+                                    <Header Caption="Role">
+                                        <RowLayoutColumnInfo OriginX="9" />
+                                    </Header>
+                                    <Footer>
+                                        <RowLayoutColumnInfo OriginX="9" />
+                                    </Footer>
+                                </igtbl:UltraGridColumn>
+                                <igtbl:UltraGridColumn AllowUpdate="No" BaseColumnName="FormDesc" Key="FormDesc"
+                                    Hidden="True" Width="75px">
+                                    <Header Caption="Form">
+                                        <RowLayoutColumnInfo OriginX="10" />
+                                    </Header>
+                                    <Footer>
+                                        <RowLayoutColumnInfo OriginX="10" />
+                                    </Footer>
+                                </igtbl:UltraGridColumn>
+                                <igtbl:UltraGridColumn AllowUpdate="No" BaseColumnName="FormRef" Key="FormRef" Width="75px"
+                                    Hidden="True">
+                                    <Header Caption="Form Ref">
+                                        <RowLayoutColumnInfo OriginX="11" />
+                                    </Header>
+                                    <Footer>
+                                        <RowLayoutColumnInfo OriginX="11" />
+                                    </Footer>
+                                </igtbl:UltraGridColumn>
+                                <igtbl:UltraGridColumn AllowUpdate="No" BaseColumnName="FormRefUID" Hidden="True"
+                                    Key="FormRefUID" Width="75px">
+                                    <Header Caption="FormRefUID">
+                                        <RowLayoutColumnInfo OriginX="12" />
+                                    </Header>
+                                    <Footer>
+                                        <RowLayoutColumnInfo OriginX="12" />
+                                    </Footer>
+                                </igtbl:UltraGridColumn>
+                                <igtbl:UltraGridColumn AllowUpdate="No" BaseColumnName="ControlDesc" Key="ControlDesc"
+                                    Width="350px">
+                                    <Header Caption="Control">
+                                        <RowLayoutColumnInfo OriginX="13" />
+                                    </Header>
+                                    <Footer>
+                                        <RowLayoutColumnInfo OriginX="13" />
+                                    </Footer>
+                                </igtbl:UltraGridColumn>
+                                <igtbl:UltraGridColumn AllowUpdate="No" Hidden="True" BaseColumnName="ItemKey" Key="ItemKey">
+                                    <Header Caption="Item Key">
+                                        <RowLayoutColumnInfo OriginX="14" />
+                                    </Header>
+                                    <Footer>
+                                        <RowLayoutColumnInfo OriginX="14" />
+                                    </Footer>
+                                </igtbl:UltraGridColumn>
+                                <igtbl:UltraGridColumn AllowUpdate="No" BaseColumnName="Visible" Hidden="True" Key="Visible"
+                                    Type="CheckBox" Width="50px">
+                                    <Header Caption="Visible">
+                                        <RowLayoutColumnInfo OriginX="15" />
+                                    </Header>
+                                    <Footer>
+                                        <RowLayoutColumnInfo OriginX="15" />
+                                    </Footer>
+                                </igtbl:UltraGridColumn>
+                                <igtbl:UltraGridColumn AllowUpdate="No" BaseColumnName="Enabled" Key="Enabled" Type="CheckBox"
+                                    Width="75px">
+                                    <Header Caption="Enabled">
+                                        <RowLayoutColumnInfo OriginX="16" />
+                                    </Header>
+                                    <Footer>
+                                        <RowLayoutColumnInfo OriginX="16" />
+                                    </Footer>
+                                </igtbl:UltraGridColumn>
+                            </Columns>
+                        </igtbl:UltraGridBand>
+                    </Bands>
+                    <DisplayLayout ViewType="OutlookGroupBy" Version="4.00" AllowSortingDefault="OnClient"
+                        StationaryMargins="Header" AllowColSizingDefault="Free" AllowUpdateDefault="Yes"
+                        GridLinesDefault="NotSet" StationaryMarginsOutlookGroupBy="True" CellClickActionDefault="RowSelect"
+                        HeaderClickActionDefault="SortMulti" Name="grdObjects" BorderCollapseDefault="Separate"
+                        AllowDeleteDefault="Yes" RowSelectorsDefault="No" TableLayout="Fixed" CompactRendering="False"
+                        RowHeightDefault="20px" AllowColumnMovingDefault="OnServer" SelectTypeRowDefault="Extended"
+                        AutoGenerateColumns="False">
+                        <GroupByBox Hidden="True">
+                            <BandLabelStyle CssClass="igwgGrpBoxBandLblBlue2k7">
+                            </BandLabelStyle>
+                            <BoxStyle CssClass="igwgGrpBoxBlue2k7">
+                            </BoxStyle>
+                        </GroupByBox>
+                        <GroupByRowStyleDefault CssClass="igwgGrpRowBlue2k7">
+                        </GroupByRowStyleDefault>
+                        <ActivationObject BorderWidth="" BorderColor="181, 196, 223">
+                            <BorderDetails WidthRight="0px" WidthLeft="0px"></BorderDetails>
+                        </ActivationObject>
+                        <RowExpAreaStyleDefault CssClass="igwgRowExpBlue2k7">
+                        </RowExpAreaStyleDefault>
+                        <FooterStyleDefault CssClass="igwgFooterBlue2k7">
+                        </FooterStyleDefault>
+                        <SelectedGroupByRowStyleDefault CssClass="igwgGrpRowSelBlue2k7">
+                        </SelectedGroupByRowStyleDefault>
+                        <RowStyleDefault CssClass="igwgRowBlue2k7">
+                            <BorderDetails WidthTop="1px" WidthBottom="1px"></BorderDetails>
+                            <Padding Left="3px"></Padding>
+                        </RowStyleDefault>
+                        <FilterOptionsDefault DropDownRowCount="15">
+                            <FilterHighlightRowStyle CssClass="igwgFltrRowHiLtBlue2k7">
+                            </FilterHighlightRowStyle>
+                            <FilterDropDownStyle CssClass="igwgFltrDrpDwnBlue2k7">
+                            </FilterDropDownStyle>
+                        </FilterOptionsDefault>
+                        <RowSelectorStyleDefault CssClass="igwgRowSlctrBlue2k7">
+                        </RowSelectorStyleDefault>
+                        <FixedHeaderStyleDefault CssClass="igwgHdrFxdBlue2k7">
+                        </FixedHeaderStyleDefault>
+                        <SelectedRowStyleDefault CssClass="igwgRowSelBlue2k7">
+                        </SelectedRowStyleDefault>
+                        <HeaderStyleDefault CssClass="igwgHdrBlue2k7" Height="23px">
+                        </HeaderStyleDefault>
+                        <RowAlternateStyleDefault CssClass="igwgRowAltBlue2k7">
+                        </RowAlternateStyleDefault>
+                        <SelectedHeaderStyleDefault CssClass="igwgHdrSelBlue2k7">
+                        </SelectedHeaderStyleDefault>
+                        <FormulaErrorStyleDefault CssClass="igwgFormulaErrBlue2k7">
+                        </FormulaErrorStyleDefault>
+                        <EditCellStyleDefault CssClass="igwgCellEdtBlue2k7">
+                        </EditCellStyleDefault>
+                        <FrameStyle CssClass="igwgFrameBlue2k7" Height="250px" BorderStyle="None" Width="100%">
+                        </FrameStyle>
+                        <FixedCellStyleDefault CssClass="igwgCellFxdBlue2k7">
+                        </FixedCellStyleDefault>
+                        <FixedFooterStyleDefault CssClass="igwgFtrFxdBlue2k7">
+                        </FixedFooterStyleDefault>
+                        <Pager>
+                            <PagerStyle CssClass="igwgPgrBlue2k7"></PagerStyle>
+                        </Pager>
+                        <AddNewBox Hidden="False">
+                            <BoxStyle CssClass="igwgAddNewBoxBlue2k7">
+                            </BoxStyle>
+                            <ButtonStyle CssClass="igwgAddNewBtnBlue2k7">
+                            </ButtonStyle>
+                        </AddNewBox>
+                    </DisplayLayout>
+                </igtbl:UltraWebGrid>
+            </fieldset>
+            <center>
+                <asp:Button ID="btnNew" runat="server" Text="New" CausesValidation="False" OnClick="tbrTools_ButtonClicked" />&nbsp;
+                <asp:Button ID="btnEdit" runat="server" Text="Edit" CausesValidation="False" OnClick="tbrTools_ButtonClicked" />
+                &nbsp;
+                <asp:Button ID="btnSave" runat="server" Text="Save" Enabled="False" OnClick="tbrTools_ButtonClicked" />
+                &nbsp;
+                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CausesValidation="False"
+                    Enabled="False" OnClick="tbrTools_ButtonClicked" />&nbsp;
+                <asp:Button ID="btnReset" runat="server" Text="Reset" CausesValidation="False" OnClick="tbrTools_ButtonClicked"
+                    Enabled="False" />
+            </center>
+            <br />
+        </div>
+        <br />
+        <br />
+    </div>
+</asp:Content>

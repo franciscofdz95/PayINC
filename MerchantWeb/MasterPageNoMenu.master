@@ -1,0 +1,37 @@
+<%@ Master Language="C#" AutoEventWireup="true"
+    Inherits="MasterPageNoMenu" Codebehind="~/MasterPageNoMenu.master.cs" %>
+<%@ Register Src="ucontrol/HeadInit.ascx" TagName="HeadInit" TagPrefix="uc4" %>
+<%@ Register Src="ucontrol/TopMenu.ascx" TagName="TopMenu" TagPrefix="uc3" %>
+<%@ Register Src="~/ucontrol/masterheader.ascx" TagName="masterheader" TagPrefix="uc1" %>
+<%@ Register Src="~/ucontrol/masterfooter.ascx" TagName="masterfooter" TagPrefix="uc2" %>
+<%@ Register Assembly="System.Web.Extensions, Version=1.0.61025.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+    Namespace="System.Web.UI" TagPrefix="asp" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title></title>
+    <uc4:HeadInit ID="HeadInit1" runat="server" />
+
+    <script type="text/javascript">
+    
+        function OpenNewWindow(page)
+        {
+            window.open(page,null,'toolbar=no, location=no, directories=no, status=no, menubar=no, scrollbars=yes, resizable=no, copyhistory=no');
+        }
+    </script>
+
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server">
+        </asp:ScriptManager>
+        <center>
+            <uc1:masterheader ID="Masterheader1" runat="server" isUserVisible="true" isSelect="false" />
+            <uc3:TopMenu ID="TopMenu1" ShowPublic="false" runat="server" />
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+            <uc2:masterfooter ID="masterfooter1" runat="server" isFooter="true" />
+        </center>
+    </form>
+</body>
+</html>

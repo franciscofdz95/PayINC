@@ -1,0 +1,31 @@
+<%@ Page Language="C#" MasterPageFile="~/MasterPage.master" AutoEventWireup="true" CodeFile="frmMerchantClub.aspx.cs" Inherits="frmMerchantClub" Title="Untitled Page" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
+<div class="page">
+<h4 class="pageheader">Merchant Club</h4>
+</div>
+<br />
+<div style="padding-left:10px;padding-top:5px;width:450px">
+
+<p>
+Effective January 1, 2009, Meritus will begin offering a merchant club program for those merchants that process credit and debit cards through Meritus.  Members of the merchant club will be entitled to submit one order every two months for up to nine (9) rolls of paper and two (2) ribbons.  In addition, merchants will be able to receive additional card association signage and two (2) packages of imprinter slips per order.
+</p>
+
+<p>In addition, to the free supplies, a member of the merchant club will be entitled to an enhanced warranty program for all equipment that has been purchased from Meritus Payment Solutions.  </p>
+<p>Equipment purchased from Meritus Payment Solutions and manufacture warranty has not lapsed, will be replaced free of charge including overnight shipping to merchant. If the equipment warranty has lapsed, we will repair/replace terminal for a nominal fee.*</p>
+
+<p>
+<b>
+<table cellspacing="3">
+<tr><td><span class="defaultmenu">Dial only terminal - $150</span></td></tr>
+<tr><td><span class="defaultmenu">IP & Dial terminal - $300</span></td></tr>
+<tr><td><span class="defaultmenu">Wireless terminal  - $600</span></td></tr>
+</table>
+
+</b>
+</p>
+<p>*Equipment will be replaced with refurbished equipment if cost of repair exceeds fee noted for each terminal class. *</p>
+<p>All Supplies will be shipped via Ground shipping.  Expedited services are available for a nominal fee.</p>
+</div>
+
+</asp:Content>
+
