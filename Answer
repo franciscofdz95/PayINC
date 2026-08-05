@@ -1,0 +1,37 @@
+Transaction 373243853 shows an "Unknown" status (StatusID = 99) in PXP because the platform response-code mapping step threw an unhandled exception after
+  the issuing bank had already approved the transaction, but before the response details (ResponseCode, ResponseMsg, AuthCode, SettleDatetime, etc.) were
+  persisted. This is not a data-corruption or configuration issue — it is a thread-safety bug (race condition) in a shared in-memory cache used by the
+  transaction-processing service.
+
+  Root Cause
+
+  DataCreditCardTransaction.PlatformDeclineCodes (Library\DataObjects\Transaction\DataCreditCardTransaction.cs:3274-3316) is a static, process-wide
+  dictionary that is lazily built the first time it's accessed after being null/empty:
+
+  private static Dictionary<string, Dictionary<string, string>> _PlatformDeclineCodes;
+
+  public static Dictionary<string, Dictionary<string, string>> PlatformDeclineCodes
+  {
+      get
+      {
+          if (_PlatformDeclineCodes == null || _PlatformDeclineCodes.Count == 0)
+          {
+              // ... query DB, build dictionary, .Add() entries ...
+          }
+          return _PlatformDeclineCodes;
+      }
+  }
+
+  The rebuild block is not synchronized (no lock). When two or more concurrent transactions hit this property at the moment the cache is empty (most likely
+  right after an IIS app-pool recycle or a deployment), multiple threads race to rebuild the same shared static Dictionary object simultaneously.
+  Dictionary<TKey,TValue> is not thread-safe for concurrent writes, so this produces exactly the exception seen in production:
+
+  System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+    at PaymentXP.DataObjects.DataCreditCardTransaction.get_PlatformDeclineCodes()
+    at PaymentXP.Facade.CreditCardTransactionFacade.MapPlatformResponseCodes(CreditCardTransaction trans)
+    at PaymentXP.Facade.CreditCardTransactionFacade.AddTransaction(CreditCardTransaction trans)
+    at PaymentXP.Facade.WebHostCreditCard.ExecuteTransaction(Transaction request)
+
+  Notably, the method already contains a ContainsKey() guard before every .Add() call — so this is not a case of missing defensive code. A ContainsKey()
+  check is a check-then-act pattern; it is not atomic across threads, so it cannot prevent a race condition. No duplicate database row is required to
+  reproduce this — confirmed by the fact that a direct query for a duplicate PlatformUID + Code on this merchant's platform returned zero rows

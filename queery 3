@@ -1,0 +1,24 @@
+ SELECT COLUMN_NAME, DATA_TYPE, IS_NULLABLE
+  FROM TransDB.INFORMATION_SCHEMA.COLUMNS
+  WHERE TABLE_NAME = 'PlatformResponse'
+  ORDER BY ORDINAL_POSITION;
+
+  Y en paralelo, intenta ubicar las filas ligadas a esta transacción
+  específica usando las llaves que ya tenemos del Transaction (TransID
+  373243853, UID 6CAC3500-99ED-4C1A-A84C-D2EC971A9FB1, AuthPlatformUID
+  84449083-E94A-4C4D-94D7-C021B9DA2003, ReferenceNumber TM24695286-04) —
+  prueba estas variantes (una fallará según cómo esté modelada la FK, no
+  pasa nada, solo dime cuál corrió):
+
+  -- Opción A: si liga por TransID
+  SELECT * FROM TransDB.dbo.PlatformResponse WHERE TransID = 373243853;
+
+  -- Opción B: si liga por el UID de la transacción
+  SELECT * FROM TransDB.dbo.PlatformResponse WHERE TransactionUID =
+  '6CAC3500-99ED-4C1A-A84C-D2EC971A9FB1';
+
+  -- Opción C: si liga por PlatformUID (el mismo AuthPlatformUID del
+  merchant) + fecha/hora cercana al 2026-07-03 12:39:46
+  SELECT * FROM TransDB.dbo.PlatformResponse
+  WHERE PlatformUID = '84449083-E94A-4C4D-94D7-C021B9DA2003'
+    AND CreatedDate BETWEEN '2026-07-03 12:39:00' AND '2026-07-03 12:41:00';

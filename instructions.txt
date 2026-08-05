@@ -1,34 +1,25 @@
-ZID 243928 (Traders General Agency Inc - Additional Location) reported that transaction ID 373243853 is displaying an "Unknown" status in PXP and is unable to determine why the transaction resulted in this status.
+ -- 1) Encontrar el PlatformUID de esta transacción/merchant
+  SELECT TOP 20 *
+  FROM Merchant
+  WHERE MID = '243928' OR ZID = '243928';
+  -- anota el valor de AuthPlatformUID / PlatformUID
 
-Transaction Details:
+  -- 2) Buscar duplicados en PlatformResponse para ese PlatformUID + Code 100
+  SELECT PlatformUID, Code, COUNT(*) AS Dupes
+  FROM PlatformResponse
+  WHERE PlatformUID = '<valor_del_paso_1>'
+    AND Code = '100'
+  GROUP BY PlatformUID, Code
+  HAVING COUNT(*) > 1;
 
-Merchant: Traders General Agency Inc
+  -- 3) Ver el detalle de esas filas duplicadas (timestamps, para saber si fue race condition)
+  SELECT *
+  FROM PlatformResponse
+  WHERE PlatformUID = '<valor_del_paso_1>'
+    AND Code = '100'
+  ORDER BY CreatedDate;  -- o la columna de fecha que exista
 
-MID/ZID: 243928
-
-Transaction ID: 373243853
-
-Transaction Type: Sale
-
-Amount: $404.95
-
-Posted Date/Time: 07/03/2026 12:39:46 PM
-
-Card: VISA ****5764
-
-Customer: Jefferson A Portillo
-
-Reference Number: TM24695286-04
-
-Current Status in PXP: Unknown
-
-Recur ID: 0
-
-
-As per my understanding:
-
--In logs we see the processor had already returned (bankApproved = True), and the failure occurred during platform response code mapping.
-
-Checked the database and found duplicate entries in the PlatformResponse table for the same PlatformUID and response Code (100).
-
-The code currently available to me contains a ContainsKey() check before adding entries to the dictionary. But this code was deployed after the incident, so it needs to be confirmed whether the July 3 production build contained the same logic.
+  -- 4) Confirmar que esta transacción específica cae en ese PlatformUID/Code
+  SELECT *
+  FROM [Transaction]  -- o el nombre real de la tabla de transacciones
+  WHERE TransactionID = '373243853' OR ReferenceNumber = 'TM24695286-04';
