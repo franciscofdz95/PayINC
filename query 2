@@ -1,0 +1,35 @@
+(No column name)	TABLE_SCHEMA	TABLE_NAME
+PrimusPayments	dbo	3DEResponse
+PrimusPayments	dbo	3DEVendorResponse
+PrimusPayments	dbo	MFAResponse
+PrimusPayments	dbo	NMIMerchantAPIResponse
+PrimusPayments	dbo	PlatformCompass
+PrimusPayments	dbo	Platforms
+PrimusPayments	dbo	PlatformTypes
+PrimusPayments	dbo	REF_3DEResponseStatus
+PrimusPayments	dbo	REF_3DEVendorResponseStatus
+PrimusPayments	dbo	REF_MFAResponseCodes
+
+(No column name)	TABLE_SCHEMA	TABLE_NAME
+TransDB	dbo	FraudXPTransactionResponse
+TransDB	dbo	MicroBiltResponseTransaction
+TransDB	dbo	MicroBiltResponse
+TransDB	dbo	PlatformAVSResponse
+TransDB	dbo	PlatformCVVResponse
+TransDB	dbo	PlatformResponse
+TransDB	dbo	PlatformTransactionResponse
+TransDB	dbo	TransactionResponse
+TransDB	dbo	zPlatformPost
+TransDB	dbo	zPlatformPost_BKP
+TransDB	dbo	zPlatformPost_test
+TransDB	dbo	AUResponseStatusType
+TransDB	dbo	PlatformCompass
+TransDB	dbo	CBDefCaseResponse
+TransDB	dbo	TransactionsResponseBuffer
+TransDB	dbo	PlatformTypes
+TransDB	dbo	Platforms
+TransDB	dbo	zPlatformPostVP_20200331
+TransDB	dbo	PlatformPost
+TransDB	dbo	PlatformCard
+TransDB	dbo	AUResponseStatus
+TransDB	dbo	PlatformCardCurrency
