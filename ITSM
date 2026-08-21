@@ -1,0 +1,86 @@
+Find root cause of PXP ITSM-371 Transaction "Unknown" Status – Trans ID 373243853
+
+
+
+Key details
+Description
+
+ZID 243928 (Traders General Agency Inc - Additional Location) reported that transaction ID 373243853 is displaying an "Unknown" status in PXP and is unable to determine why the transaction resulted in this status.
+
+Transaction Details:
+
+Merchant: Traders General Agency Inc
+
+MID/ZID: 243928
+
+Transaction ID: 373243853
+
+Transaction Type: Sale
+
+Amount: $404.95
+
+Posted Date/Time: 07/03/2026 12:39:46 PM
+
+Card: VISA ****5764
+
+Customer: Jefferson A Portillo
+
+Reference Number: TM24695286-04
+
+Current Status in PXP: Unknown
+
+Recur ID: 0
+
+Please investigate and provide confirmation.
+
+User details:
+-In logs we see the processor had already returned (bankApproved = True), and the failure occurred during platform response code mapping.
+- Checked the database and found duplicate entries in the PlatformResponse table for the same PlatformUID and response Code (100).
+- The code currently available to me contains a ContainsKey() check before adding entries to the dictionary. But this code was deployed after the incident, so it needs to be confirmed whether the July 3 production build contained the same logic.
+I’d need help from developer to review :
+- the code version that was running during the incident.
+- If the duplicate PlatformResponse mappings could have caused the dictionary exception that we see in the logs.
+
+My First finding:
+After reviewing this incident this is what I found:
+
+Transaction 373243853 shows an "Unknown" status (StatusID = 99) in PXP because the platform response-code mapping step threw an unhandled exception after
+  the issuing bank had already approved the transaction, but before the response details (ResponseCode, ResponseMsg, AuthCode, SettleDatetime, etc.) were
+  persisted. This is not a data-corruption or configuration issue — it is a thread-safety bug (race condition) in a shared in-memory cache used by the
+  transaction-processing service.
+
+  Root Cause
+
+  DataCreditCardTransaction.PlatformDeclineCodes (Library\DataObjects\Transaction\DataCreditCardTransaction.cs:3274-3316) is a static, process-wide
+  dictionary that is lazily built the first time it's accessed after being null/empty.
+
+
+
+private static Dictionary<string, Dictionary<string, string>> _PlatformDeclineCodes;
+  public static Dictionary<string, Dictionary<string, string>> PlatformDeclineCodes
+  {
+      get
+      {
+          if (_PlatformDeclineCodes == null || _PlatformDeclineCodes.Count == 0)
+          {
+              // ... query DB, build dictionary, .Add() entries ...
+          }
+          return _PlatformDeclineCodes;
+      }
+  }
+The rebuild block is not synchronized (no lock). When two or more concurrent transactions hit this property at the moment the cache is empty (most likely
+  right after an IIS app-pool recycle or a deployment), multiple threads race to rebuild the same shared static Dictionary object simultaneously.
+
+Dictionary<TKey,TValue> is not thread-safe for concurrent writes, so this produces exactly the exception seen in production:
+
+  System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+    at PaymentXP.DataObjects.DataCreditCardTransaction.get_PlatformDeclineCodes()
+    at PaymentXP.Facade.CreditCardTransactionFacade.MapPlatformResponseCodes(CreditCardTransaction trans)
+    at PaymentXP.Facade.CreditCardTransactionFacade.AddTransaction(CreditCardTransaction trans)
+    at PaymentXP.Facade.WebHostCreditCard.ExecuteTransaction(Transaction request)
+
+  Notably, the method already contains a ContainsKey() guard before every .Add() call — so this is not a case of missing defensive code. A ContainsKey()
+  check is a check-then-act pattern; it is not atomic across threads, so it cannot prevent a race condition. No duplicate database row is required to
+  reproduce this — confirmed by the fact that a direct query for a duplicate PlatformUID + Code on this merchant's platform returned zero rows.
+
+Basically, this was a weird situation when we processed the transactions while the memory cache was empty.
