@@ -1,0 +1,181 @@
+Transaction 373243853 was left in "Unknown" status (StatusID = 99) because
+the issuing bank DID approve the transaction (bankApproved = True), but the
+step that maps the processor's response codes threw an unhandled exception
+BEFORE the final step that persists the approved result (ResponseCode,
+AuthCode, SettleDatetime, etc.) could run.
+
+This is not a data-corruption or configuration issue. It is a thread-safety
+bug (race condition) in a shared, in-memory static cache used by the
+transaction-processing service.
+
+Exact mechanism:
+
+1. DataCreditCardTransaction.PlatformDeclineCodes (and the same twin
+   patterns AVSMappedCodes, CVV2MappedCodes and GetDeclineCodes(), in
+   DataObjects\Transaction\DataCreditCardTransaction.cs) are static
+   dictionaries, shared by ALL threads/requests in the IIS worker process,
+   that are lazily built the first time a request needs them while they
+   are empty.
+
+2. The rebuild block had no lock. When two or more transactions hit this
+   property at the same moment the cache is empty (typically right after
+   an IIS app-pool recycle or a deployment), multiple threads race to
+   rebuild the SAME shared Dictionary object at the same time.
+
+3. .NET's Dictionary<TKey,TValue> is not thread-safe for concurrent
+   writes. When two threads call .Add() on the same dictionary at the same
+   time, the internal bucket structure can become corrupted, creating an
+   infinite loop inside Dictionary.Insert(). The request hangs in that loop
+   until IIS kills it via the execution timeout, throwing a
+   ThreadAbortException. This is exactly what production logs show:
+
+   2026-07-03 12:39:46.704 PM -> request comes in normally
+   2026-07-03 12:41:43.301 PM -> (1m 57s later) the error is logged:
+
+     ERROR - Stack Trace:
+        at System.Collections.Generic.Dictionary`2.Insert(...)
+        at PaymentXP.DataObjects.DataCreditCardTransaction.get_PlatformDeclineCodes()
+             in DataCreditCardTransaction.cs:line 3307
+        at PaymentXP.Facade.CreditCardTransactionFacade.MapPlatformResponseCodes(...)
+             in CreditCardTransactionFacade.cs:line 5222
+        at PaymentXP.Facade.CreditCardTransactionFacade.AddTransaction(...)
+             in CreditCardTransactionFacade.cs:line 1608
+        at PaymentXP.Facade.WebHostCreditCard.ExecuteTransaction(...)
+             in WebHostCreditCard.cs:line 1936
+
+     ERROR - A ThreadAbortException was thrown in
+        WebHostCreditCard.ExecuteTransaction: Thread was being aborted.
+
+   The ~2 minute gap between the request start and the logged error is the
+   classic signature of this Dictionary corruption (a normal exception
+   would be logged almost instantly, not after a 2-minute hang).
+
+4. Sequence that explains why the transaction stays "Unknown" forever:
+   a) The row is inserted into the database BEFORE the bank is called,
+      with the default StatusID (RESULT_UNKNOWN = 99).
+   b) The processor is called -> the bank approves (bankApproved = True).
+   c) MapPlatformResponseCodes() is called -> this is where it throws due
+      to the Dictionary corruption.
+   d) The code that updates that same row with the final result
+      (transactiondao.UpdateTransactionResponse(), line 1760 of
+      CreditCardTransactionFacade.cs) NEVER runs, because the exception
+      has already unwound out of the method.
+   e) The row is permanently left at StatusID = 99 ("Unknown"), even
+      though the bank did approve the transaction.
+
+   Confirmed directly against the database (TransDB.dbo.Transactions,
+   TransID = 373243853): StatusID = 99, TransTypeID = 312 (Sale/Charge),
+   TransDate = 2026-07-03 12:39:46.767 -> matches the ticket exactly.
+
+5. The method already had a ContainsKey() guard before every .Add() call
+   -- this is not a case of missing defensive code. ContainsKey() + Add()
+   is a "check-then-act" pattern: between the moment a thread checks
+   whether a key exists and the moment it adds it, another thread can
+   interleave. This is NOT atomic across threads, so it cannot prevent the
+   corruption.
+
+6. No duplicate rows in the PlatformResponse table are needed to
+   reproduce this -- it was confirmed there are no duplicate
+   PlatformUID + Code rows for this merchant/platform. The cause is 100%
+   in-memory concurrency, not duplicate data in the database.
+
+
+--------------------------------------------------------------------------------
+SOLUTION APPLIED
+--------------------------------------------------------------------------------
+
+File modified:
+  DataObjects\Transaction\DataCreditCardTransaction.cs
+
+Fixed all 4 static properties/methods that shared the same unsafe pattern:
+  - PlatformDeclineCodes   (the one that caused this incident)
+  - AVSMappedCodes
+  - CVV2MappedCodes
+  - GetDeclineCodes()      (same bug, found during this review; used in
+                             the SAME execution path, right after
+                             MapPlatformResponseCodes)
+
+Change applied to each one (double-checked locking):
+
+  1. Added a dedicated, static lock object for each cache
+     (e.g. _PlatformDeclineCodesLock).
+
+  2. If the cache is empty, the thread enters the lock. Inside the lock,
+     it re-checks whether the cache is still empty (in case another
+     thread already built it while this thread was waiting for the lock)
+     -- this avoids rebuilding the cache unnecessarily.
+
+  3. The dictionary is built into a LOCAL variable (not directly on the
+     shared static field). It is only published to the static field once
+     it is fully built, inside the lock. This way no other thread can
+     ever observe a half-built dictionary.
+
+  4. The SqlDataReader is now wrapped in "using" in every case (previously
+     only CVV2MappedCodes did this), guaranteeing the connection is
+     released even if an exception occurs while reading.
+
+Example (applies the same way to all 4 properties/methods):
+
+  private static readonly object _PlatformDeclineCodesLock = new object();
+  private static Dictionary<string, Dictionary<string, string>> _PlatformDeclineCodes;
+
+  public static Dictionary<string, Dictionary<string, string>> PlatformDeclineCodes
+  {
+      get
+      {
+          if (_PlatformDeclineCodes == null || _PlatformDeclineCodes.Count == 0)
+          {
+              lock (_PlatformDeclineCodesLock)
+              {
+                  if (_PlatformDeclineCodes == null || _PlatformDeclineCodes.Count == 0)
+                  {
+                      // ... query DB, build the dictionary into a local variable ...
+                      _PlatformDeclineCodes = platformDeclineCodesLocal; // publish once complete
+                  }
+              }
+          }
+          return _PlatformDeclineCodes;
+      }
+  }
+
+This exact pattern (lock around a lazily-built static cache) already exists
+and runs in production elsewhere in this same codebase -- e.g.
+Facade\WebHostFacade.cs (IPAccess, CRMList, MIDMigrationList) and
+DataObjects\Collection\CacheDictionary.cs. This is not a new or
+experimental technique for this project.
+
+--------------------------------------------------------------------------------
+WHY YOU SHOULD MAKE THIS CHANGE
+--------------------------------------------------------------------------------
+
+1. It removes the confirmed root cause, not a symptom. The evidence
+   (production stack trace + log timing + the actual database row) points
+   consistently and specifically to this concurrent-write Dictionary
+   corruption. The fix targets exactly that mechanism: a lock guarantees
+   .NET never lets two threads write to the same Dictionary at the same
+   time.
+
+2. Without this change, the bug is still live. This is not a one-time
+   event -- it can be triggered again every time the app pool recycles or
+   a deployment happens, if 2+ "Sale/Charge" transactions land at nearly
+   the same moment. Every time it happens, another merchant will see
+   another "Unknown" transaction despite the bank having approved the
+   charge -- i.e., the customer's card was charged but the merchant
+   doesn't see it reflected correctly in PXP.
+
+3. Regression risk is minimal and bounded:
+   - On the normal path (cache already built, which is 99.9% of
+     requests), the code never enters the lock at all -- behavior and
+     performance are identical to today, zero added overhead.
+   - The business logic (which codes get mapped, how trimming/dedup with
+     ContainsKey works, which stored procedures are called) did not
+     change at all. Only HOW and WHEN the shared static field gets
+     written changed.
+   - No other file that consumes these dictionaries was touched
+     (MapPlatformResponseCodes, etc.) -- the public contract of these
+     properties/methods is exactly the same.
+
+4. It is consistent with patterns already proven in this same codebase
+   (this is not a new or unproven technique being introduced into PXP).
+
+
